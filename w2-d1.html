@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Day 1 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 2 <span aria-hidden="true">&rsaquo;</span> Day 1</p>
+
+  <div class="lesson" data-lesson="w2-d1.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 2, Day 1: The Toolchain</h1>
+      <p class="lede">This week you start writing React. React code doesn't run in a browser as it is, so first you'll meet the tools that turn it into code that does.</p>
+      <p>Last week you set up every project by hand. Today one command makes a whole React project, with a dev server, live reload and a build step. That's a <strong>toolchain</strong>: a set of tools that work together to turn the code you write into a website.</p>
+      <p><strong>Today's commands:</strong></p>
+      <ul>
+        <li><code>npm create vite@latest</code>, to make a React project</li>
+        <li><code>npm run dev</code>, to work on it in the browser</li>
+        <li><code>npm run build</code> and <code>npm run preview</code>, to make and check the finished site</li>
+      </ul>
+      <p><strong>Today's computer science ideas:</strong></p>
+      <ul>
+        <li><strong>transpiling</strong>: translating code into a different kind of code that does the same thing</li>
+        <li><strong>bundling</strong>: joining many files and packages into a few files a browser can load fast</li>
+      </ul>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Can a Browser Read This?">
+      <h2>Can a Browser Read This?</h2>
+      <p>This is a React component. The part that looks like HTML is called <strong>JSX</strong>:</p>
+      <div class="code"><pre>function App() {
+  return &lt;h1 className=&quot;title&quot;&gt;Hello, Level 3!&lt;/h1&gt;;
+}</pre></div>
+      <p><strong>Predict:</strong> you put this in a <code>&lt;script&gt;</code> tag on a plain web page. What happens?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">It works. Browsers understand JSX.</button>
+        <button type="button" class="choice">It works, but only in Chrome.</button>
+        <button type="button" class="choice">The browser stops with a syntax error at the <code>&lt;</code>.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>JSX isn't JavaScript. No browser can run it. A tool has to translate it into plain JavaScript first, and that's the first job of a toolchain.</p>
+      </div>
+    </section>
+
+    <section class="step" id="see-the-translation" data-kind="Do This" data-title="See the Translation">
+      <h2>See the Translation</h2>
+      <p>The Playground's React mode uses <strong>Babel</strong>, the best-known tool for this job. You can see exactly what it makes.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've seen the plain JavaScript that your JSX turns into.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open the <a href="playground.html" target="_blank" rel="noopener">Playground</a> in a new tab, and click <strong>React</strong>.</li>
+          <li>Replace the code with this, and click <strong>Run</strong>:</li>
+        </ol>
+        <div class="code"><pre>function App() {
+  return &lt;h1 className=&quot;title&quot;&gt;Hello, Level 3!&lt;/h1&gt;;
+}</pre></div>
+        <ol start="3"><li>Under the console, open <strong>What Babel turned your code into</strong>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">import { jsx as _jsx } from &quot;react/jsx-runtime&quot;;
+function App() {
+  return /*#__PURE__*/_jsx(&quot;h1&quot;, {
+    className: &quot;title&quot;,
+    children: &quot;Hello, Level 3!&quot;
+  });
+}</pre>
+        <p>The <code>&lt;h1&gt;</code> tag became a function call, <code>_jsx("h1", ...)</code>. Its <code>className</code> and its text became an object. That's all JSX is: a shorter way to write these calls.</p>
+      </div>
+      <div class="do"><span class="label">Try it</span>
+        <p>Add a second tag inside, like <code>&lt;h1&gt;Hello, &lt;em&gt;Level 3&lt;/em&gt;!&lt;/h1&gt;</code>, and run it again. How did the translation change?</p>
+      </div>
+    </section>
+
+    <section class="step" id="transpile-and-bundle" data-kind="Read" data-title="Two Jobs: Transpile and Bundle">
+      <h2>Two Jobs: Transpile and Bundle</h2>
+      <p>Every React toolchain does two jobs before your code reaches a browser.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Job</th><th>What it does</th><th>The classic tool</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Transpile</strong></td><td>Translates code the browser can't run, like JSX, into plain JavaScript. It can also turn new JavaScript into older JavaScript for old browsers.</td><td>Babel</td></tr>
+          <tr><td><strong>Bundle</strong></td><td>Follows every <code>import</code>, then joins your files and packages into a few files, made as small as possible.</td><td>Webpack</td></tr>
+        </tbody>
+      </table></div>
+      <p>Here's Babel turning this week's newer JavaScript into JavaScript an old browser understands:</p>
+      <div class="code"><pre>// what you write
+const greet = (name) =&gt; `Hi, ${name}!`;
+
+// what Babel makes for an old browser
+var greet = function greet(name) {
+  return &quot;Hi, &quot;.concat(name, &quot;!&quot;);
+};</pre></div>
+      <p><strong>Vite</strong>, the tool you'll use, does both jobs, with newer and faster tools inside: <strong>Oxc</strong> transpiles and <strong>Rolldown</strong> bundles. They do the same jobs as Babel and Webpack, so when you read about either one, you'll know what it's for.</p>
+      <div class="quiz" data-answer="1">
+        <p><strong>Your app has 30 component files and uses React. The browser gets one JavaScript file. Which job did that?</strong></p>
+        <button type="button" class="choice">Transpiling</button>
+        <button type="button" class="choice">Bundling</button>
+        <button type="button" class="choice">Neither: browsers always join files.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Joining many files into one is bundling. Transpiling changes what the code looks like, not how many files there are.</p>
+      </div>
+    </section>
+
+    <section class="step" id="make-a-vite-project" data-kind="Do This" data-title="Make a React Project with Vite">
+      <h2>Make a React Project with Vite</h2>
+      <div class="goal"><span class="label">Goal</span><p>The Vite starter page is open in your browser.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <div class="code"><pre>cd ~/codex-level-3
+mkdir week-2
+cd week-2
+npm create vite@latest my-first-react -- --template react --no-interactive
+cd my-first-react
+npm install
+code .
+npm run dev</pre></div>
+        <p>The <code>--</code> passes the rest of the line to Vite. <code>--template react</code> picks React, and <code>--no-interactive</code> skips the questions.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The last command starts a <strong>dev server</strong> and prints its address:</p>
+        <pre class="out">  VITE v8.4.4  ready in 236 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose</pre>
+        <p>Hold <kbd>Ctrl</kbd> (<kbd>Command</kbd> on a Mac) and click the address, or type it into your browser. You see the Vite and React logos, <strong>Get started</strong>, and a <strong>Count is 0</strong> button. Click it a few times.</p>
+      </div>
+      <details class="show-me"><summary>My address says 5174, not 5173</summary>
+        <p>Something else is already using 5173, maybe another Vite project, so Vite picked the next one. Use the address Vite prints.</p>
+      </details>
+      <details class="show-me"><summary>The terminal is busy now. How do I type commands?</summary>
+        <p>The dev server keeps running until you stop it. Open a second terminal in VS Code with the <strong>+</strong> in the terminal panel, and type there. To stop the server, click in its terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="tour-the-files" data-kind="Read" data-title="Tour the Files">
+      <h2>Tour the Files</h2>
+      <p>Open each of these in VS Code as you read.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>File</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>index.html</code></td><td>The only HTML page. It has an empty <code>&lt;div id="root"&gt;</code> and loads <code>/src/main.jsx</code>.</td></tr>
+          <tr><td><code>src/main.jsx</code></td><td>Finds <code>#root</code> and tells React to draw <code>&lt;App /&gt;</code> inside it. You'll rarely change it.</td></tr>
+          <tr><td><code>src/App.jsx</code></td><td>The <code>App</code> component: everything you see on the page. This is where you'll work.</td></tr>
+          <tr><td><code>src/App.css</code>, <code>src/index.css</code></td><td>Styles. A <code>.jsx</code> file can <code>import</code> a CSS file, and the bundler adds it to the page.</td></tr>
+          <tr><td><code>package.json</code></td><td>Already says <code>"type": "module"</code>. Its scripts are <code>dev</code>, <code>build</code>, <code>preview</code> and <code>lint</code>.</td></tr>
+          <tr><td><code>vite.config.js</code></td><td>Vite's settings. The <code>react()</code> plugin is what teaches Vite to read JSX.</td></tr>
+          <tr><td><code>.gitignore</code></td><td>Already lists <code>node_modules</code>, and <code>dist</code>, which you'll make soon.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="quiz" data-answer="0">
+        <p><strong><code>index.html</code>'s body is just an empty <code>&lt;div id="root"&gt;</code>. So where does the page you see come from?</strong></p>
+        <button type="button" class="choice">React draws <code>App</code> into that div with JavaScript, when the page loads.</button>
+        <button type="button" class="choice">Vite copies <code>App.jsx</code> into the HTML file.</button>
+        <button type="button" class="choice">From <code>App.css</code>.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>main.jsx</code> runs <code>createRoot(document.getElementById("root")).render(&lt;App /&gt;)</code>. Everything on the page is made by JavaScript. Like the DOM in Level 2, but React does the work.</p>
+      </div>
+    </section>
+
+    <section class="step" id="live-reload" data-kind="Do This" data-title="Change It Live">
+      <h2>Change It Live</h2>
+      <div class="goal"><span class="label">Goal</span><p>The page changes the moment you save, without reloading.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Click the <strong>Count</strong> button until it says 5.</li>
+          <li>In <code>src/App.jsx</code>, change <code>&lt;h1&gt;Get started&lt;/h1&gt;</code> to <code>&lt;h1&gt;Hello, Level 3!&lt;/h1&gt;</code>.</li>
+          <li>Save, and look at the browser. Don't reload it.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The heading changed right away, and the button still says 5. Vite swapped in only the code you changed, so the page kept its place. This is called <strong>hot module replacement</strong>, or HMR. The starter page even mentions it.</p>
+      </div>
+    </section>
+
+    <section class="step" id="break-jsx" data-kind="Break It" data-title="Break It on Purpose: An Unclosed Tag">
+      <h2>Break It on Purpose: An Unclosed Tag</h2>
+      <p>HTML forgives a missing closing tag. JSX doesn't.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can read Vite's error screen and find the line.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Delete the <code>&lt;/h1&gt;</code> after <code>Hello, Level 3!</code>, and save.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>A dark error screen covers the page. Find this part:</p>
+        <pre class="out">[plugin:vite:oxc] Transform failed with 3 errors:
+...
+[PARSE_ERROR] Expected corresponding JSX closing tag for &#x27;h1&#x27;.
+   ╭─[ src/App.jsx:23:11 ]
+19 │   &lt;h1&gt;Hello, Level 3!
+   │    ─┬
+   │     ╰── Opened here</pre>
+        <p><code>vite:oxc</code> is the transpiler. It couldn't translate your JSX, so there's nothing to show. One missing tag made 3 errors, so read the one that names a tag. <strong>Opened here</strong> points at line 19, the <code>&lt;h1&gt;</code> that never closed. <code>src/App.jsx:23</code> is line 23, where Vite noticed something was missing.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put <code>&lt;/h1&gt;</code> back, and save. The error screen goes away by itself. Every tag in JSX must close, even ones that don't in HTML: <code>&lt;img /&gt;</code>, <code>&lt;br /&gt;</code>, <code>&lt;input /&gt;</code>.</p>
+    </section>
+
+    <section class="step" id="build" data-kind="Do This" data-title="Build the Real Site">
+      <h2>Build the Real Site</h2>
+      <p>The dev server is for working. To put a site online, you <strong>build</strong> it: Vite transpiles and bundles everything into a <code>dist</code> folder.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <code>dist</code> folder with your finished site in it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>In your second terminal, in the <code>my-first-react</code> folder:</p>
+        <div class="code"><pre>npm run build</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">vite v8.4.4 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/react-CHdo91hT.svg    4.12 kB │ gzip:  2.06 kB
+dist/assets/vite-BF8QNONU.svg     8.70 kB │ gzip:  1.60 kB
+dist/assets/hero-CLDdwZDr.png    13.05 kB
+dist/assets/index-DykytF2W.css    4.10 kB │ gzip:  1.47 kB
+dist/assets/index-CsNJ6U1e.js   221.29 kB │ gzip: 68.88 kB
+
+✓ built in 188ms</pre>
+        <p>Your letters and numbers in the file names will be different.</p>
+      </div>
+      <ul>
+        <li><strong>20 modules</strong> went in: your files and React's. <strong>One <code>.js</code> file</strong> came out. That's bundling.</li>
+        <li>Open <code>dist/assets/index-....js</code> in VS Code. It's one enormous line with short names like <code>e</code> and <code>t</code>. Vite removed every space and shortened every name to make it small. That's called <strong>minifying</strong>.</li>
+        <li>The letters in the file names change whenever the file changes, so browsers never use an old copy.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="preview" data-kind="Break It" data-title="Break It on Purpose: Open dist by Itself">
+      <h2>Break It on Purpose: Open dist by Itself</h2>
+      <div class="goal"><span class="label">Goal</span><p>You've seen why a built site needs a server, and checked yours with one.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Find <code>dist/index.html</code> in your file explorer, not VS Code, and double-click it to open it in your browser.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>A blank page. The browser's console (<kbd>F12</kbd>) says the script was <code>blocked by CORS policy</code>. A page opened from a file, with an address starting <code>file://</code>, isn't allowed to load the bundled script. The site needs a web server, like the one it'll have online.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> run <code>npm run preview</code> in your second terminal. It serves <code>dist</code> like a real web server would:</p>
+      <pre class="out">  ➜  Local:   http://localhost:4173/
+  ➜  Network: use --host to expose</pre>
+      <p>Open that address. Your built site works. Stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd> when you're done.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Command</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td><code>npm run dev</code></td><td>While you work. Fast, with live reload.</td></tr>
+          <tr><td><code>npm run build</code></td><td>When you're ready to put it online. Makes <code>dist</code>.</td></tr>
+          <tr><td><code>npm run preview</code></td><td>To check <code>dist</code> before it goes online.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A New React Project">
+      <h2>Puzzle: A New React Project</h2>
+      <p>Put these commands in order to make a new React project named <code>practice</code> in your Week 2 folder, and see it in the browser.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>cd ~/codex-level-3/week-2</code></li>
+        <li><code>npm create vite@latest practice -- --template react --no-interactive</code></li>
+        <li><code>cd practice</code></li>
+        <li><code>npm install</code></li>
+        <li><code>npm run dev</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="make-it-yours" data-kind="Practice" data-title="Practice: Make It Yours">
+      <h2>Practice: Make It Yours</h2>
+      <p>Clear out the starter, so the page is yours, and save it in Git.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your page shows your own heading and sentence, and it's committed.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Replace <strong>everything</strong> in <code>src/App.jsx</code> with this, then change the words to your own:</li></ol>
+        <div class="code"><pre>function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Hello, Level 3!&lt;/h1&gt;
+      &lt;p&gt;This page was built with Vite and React.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;</pre></div>
+        <ol start="2"><li>Save, and check the browser. Then commit:</li></ol>
+        <div class="code"><pre>git init
+git add .
+git commit -m &quot;My first React page&quot;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The page shows your words. <code>git status</code> says <code>nothing to commit</code>, and neither <code>node_modules</code> nor <code>dist</code> was committed. Vite's <code>.gitignore</code> already lists both.</p>
+      </div>
+      <details class="learn-more"><summary>Why the parentheses after <code>return</code>?</summary>
+        <p>When JSX takes more than one line, wrap it in <code>( )</code>. Without them, JavaScript ends the <code>return</code> at the end of its line, and the component gives back nothing.</p>
+      </details>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Read Like a Toolchain">
+      <h2>Challenge: Read Like a Toolchain</h2>
+      <p>Two questions that check you can think like the tools.</p>
+      <div class="quiz" data-answer="2">
+        <p><strong>1. Babel made this. Which JSX did it come from?</strong></p>
+        <pre class="out">_jsx(&quot;button&quot;, {
+  className: &quot;big&quot;,
+  children: &quot;Go&quot;
+})</pre>
+        <button type="button" class="choice"><code>&lt;big&gt;Go&lt;/big&gt;</code></button>
+        <button type="button" class="choice"><code>&lt;button big="Go" /&gt;</code></button>
+        <button type="button" class="choice"><code>&lt;button className="big"&gt;Go&lt;/button&gt;</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The first part is the tag name, and the object holds its attributes. <code>children</code> is whatever's between the opening and closing tags. Check your answer in the Playground.</p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p><strong>2. You changed <code>App.jsx</code>. <code>npm run dev</code> shows the change, but <code>npm run preview</code> shows the old page. Why?</strong></p>
+        <button type="button" class="choice">The preview server is broken.</button>
+        <button type="button" class="choice"><code>dist</code> was built before your change. Run <code>npm run build</code> again.</button>
+        <button type="button" class="choice">You need to reinstall with <code>npm install</code>.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>preview</code> serves whatever is in <code>dist</code>, and <code>dist</code> only changes when you build. The dev server reads your source files directly.</p>
+      </div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>You know what a toolchain does, you've made a React project with Vite, and you've built it into a real site.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>npm run dev</code> shows your own heading and sentence.</label></li>
+        <li><label><input type="checkbox"> <code>npm run build</code> makes a <code>dist</code> folder, and <code>npm run preview</code> shows it.</label></li>
+        <li><label><input type="checkbox"> You can say what transpiling and bundling each do.</label></li>
+        <li><label><input type="checkbox"> Your project is committed, without <code>node_modules</code> or <code>dist</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 2 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>In your <code>my-first-react</code> folder, run <code>npm run build</code>.</li>
+          <li>Copy everything it printed: <kbd>Ctrl</kbd> + <kbd>C</kbd> (Windows), <kbd>Command</kbd> + <kbd>C</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> (Chromebook).</li>
+          <li>Paste it into the Moodle answer box. Under it, write one sentence: what does the build do to your code?</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>Why can't a browser run JSX?</summary><p>JSX isn't JavaScript. A transpiler, like Babel or Oxc, turns each tag into a function call first.</p></details>
+      <details class="show-me"><summary>What's in <code>dist</code>?</summary><p>The finished site: an HTML page plus bundled, minified JavaScript and CSS. It's what goes online.</p></details>
+      <details class="show-me"><summary>Why doesn't <code>dist</code> go on GitHub?</summary><p>Anyone can make it again with <code>npm run build</code>, just like <code>node_modules</code> with <code>npm install</code>.</p></details>
+      <p><strong>Tomorrow:</strong> you'll split the page into components of your own, each in its own file, with its own CSS.</p>
+      <div class="links">
+        <a class="lk" href="https://vite.dev/guide/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Getting started</span><span class="lk-host">vite.dev</span></span><p class="lk-desc">What Vite is, and why it's fast</p></a>
+        <a class="lk" href="https://react.dev/learn/writing-markup-with-jsx" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Writing markup with JSX</span><span class="lk-host">react.dev</span></span><p class="lk-desc">JSX's rules, and how it differs from HTML</p></a>
+        <a class="lk" href="https://babeljs.io/docs/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">What is Babel?</span><span class="lk-host">babeljs.io</span></span><p class="lk-desc">The classic transpiler</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

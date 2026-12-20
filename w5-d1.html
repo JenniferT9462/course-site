@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5, Day 1 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 5 <span aria-hidden="true">&rsaquo;</span> Day 1</p>
+
+  <div class="lesson" data-lesson="w5-d1.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 5, Day 1: A Real Database</h1>
+      <p class="lede">Add a pet to Happy Paws, then refresh the page. The pet is gone. This week you fix that. Today you make a real database for the shelter, put all six pets in it, and ask it questions.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>what a database, a table, a row and a column are</li>
+        <li>how to make a table with SQL, the language databases understand</li>
+        <li><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code></li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>a schema</strong>: the plan for your data. It says which columns a table has, and what kind of value goes in each one. The database checks every row against it.</li>
+      </ul>
+      <p>You won't touch your React code today. Tomorrow, you connect it to the database.</p>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Where Did the Pet Go?">
+      <h2>Where Did the Pet Go?</h2>
+      <p>In Week 3, your form added a pet with <code>setPets([...pets, newPet])</code>.</p>
+      <p><strong>Predict:</strong> you add a pet, and a friend opens the same site on their own computer. What do they see?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Your new pet, right away</button>
+        <button type="button" class="choice">Only the six pets from <code>pets.js</code></button>
+        <button type="button" class="choice">Your new pet, after they refresh</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>State lives in the memory of one browser tab. Nobody else can see it, and it's gone when that tab refreshes. A database lives on a server, so everyone sees the same data, and it stays.</p>
+      </div>
+    </section>
+
+    <section class="step" id="make-project" data-kind="Do This" data-title="Make a Supabase Project">
+      <h2>Make a Supabase Project</h2>
+      <p><strong>Supabase</strong> gives you a real database on a server, with a website for managing it. The free plan is enough for this course, and you don't need a credit card.</p>
+      <div class="goal"><span class="label">Goal</span><p>You have a project called <code>happy-paws</code> on Supabase.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Go to <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a>. Sign up, or sign in. Using your GitHub account is the quickest way.</li>
+          <li>If it asks you to make an <strong>organization</strong>, use your own name, and choose the <strong>Free</strong> plan.</li>
+          <li>Make a new project. Name it <code>happy-paws</code>.</li>
+          <li>Let it make a strong <strong>database password</strong>, and save that password somewhere safe. You won't need it this week, but you can't look it up later.</li>
+          <li>Choose the <strong>region</strong> closest to you. Leave the other options as they are, and create the project.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>After a minute or two, you see your project's home page, with a menu on the left that has <strong>Table Editor</strong> and <strong>SQL Editor</strong> in it.</p></div>
+      <details class="show-me"><summary>It says I've reached the limit for free projects</summary>
+        <p>The free plan gives you two active projects. Pause one you aren't using in its settings, then try again.</p>
+      </details>
+      <details class="show-me"><summary>My project says it's paused</summary>
+        <p>A free project is paused when nobody uses it for about a week. Your data is kept. Open the project in the dashboard and restore it, then wait a few minutes.</p>
+      </details>
+    </section>
+
+    <section class="step" id="tables" data-kind="Quiz" data-title="Tables, Rows and Columns">
+      <h2>Tables, Rows and Columns</h2>
+      <p>A database keeps data in <strong>tables</strong>. You already know the shape. It's your <code>pets</code> array:</p>
+      <div class="tbl"><table><thead><tr><th>id</th><th>name</th><th>kind</th><th>age</th></tr></thead><tbody><tr><td>1</td><td>Biscuit</td><td>Dog</td><td>3</td></tr><tr><td>2</td><td>Mochi</td><td>Cat</td><td>2</td></tr><tr><td>3</td><td>Pepper</td><td>Rabbit</td><td>4</td></tr></tbody></table></div>
+      <div class="tbl"><table><thead><tr><th>JavaScript</th><th>Database</th></tr></thead><tbody><tr><td>The array, <code>pets</code></td><td>A <strong>table</strong></td></tr><tr><td>One object</td><td>A <strong>row</strong></td></tr><tr><td>One property, like <code>age</code></td><td>A <strong>column</strong></td></tr><tr><td><code>id</code></td><td>The <strong>primary key</strong>: a value no other row has</td></tr></tbody></table></div>
+      <p>There's one big difference. In JavaScript, an object can have any properties it likes. In a table, every row has the same columns, and each column holds one <strong>type</strong> of value:</p>
+      <div class="tbl"><table><thead><tr><th>Type</th><th>Holds</th><th>Example</th></tr></thead><tbody><tr><td><code>text</code></td><td>Words</td><td><code>'Biscuit'</code></td></tr><tr><td><code>integer</code></td><td>Whole numbers</td><td><code>3</code></td></tr><tr><td><code>boolean</code></td><td>True or false</td><td><code>false</code></td></tr><tr><td><code>bigint</code></td><td>Whole numbers that can get very big. Good for ids.</td><td><code>1</code></td></tr></tbody></table></div>
+      <p><strong>Quiz:</strong> two pets are both called Luna. How does the database tell them apart?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">It can't, so names have to be different</button>
+        <button type="button" class="choice">By the order they were added</button>
+        <button type="button" class="choice">By their <code>id</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The primary key is different for every row, even when everything else is the same. It's the same reason your list uses <code>key={pet.id}</code>.</p>
+      </div>
+    </section>
+
+    <section class="step" id="create-table" data-kind="Do This" data-title="Make the pets Table">
+      <h2>Make the pets Table</h2>
+      <p><strong>SQL</strong> is the language you use to talk to a database. A command you send it is called a <strong>query</strong>. Your first one makes a table.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your database has an empty <code>pets</code> table.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In the menu on the left, open the <strong>SQL Editor</strong>.</li>
+          <li>Paste this in, and click <strong>Run</strong>:</li>
+        </ol>
+        <div class="code"><pre>CREATE TABLE pets (
+  id bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name text NOT NULL,
+  kind text NOT NULL,
+  age integer NOT NULL,
+  about text,
+  fee integer NOT NULL DEFAULT 25,
+  adopted boolean NOT NULL DEFAULT false,
+  interested integer NOT NULL DEFAULT 0,
+  liked boolean NOT NULL DEFAULT false,
+  photo text
+);
+
+ALTER TABLE pets ENABLE ROW LEVEL SECURITY;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>It says it worked, with no rows to show. Open the <strong>Table Editor</strong>: there's a <code>pets</code> table, with ten columns and no rows.</p></div>
+      <p>Each line is a column: its name, its type, and any rules.</p>
+      <ul>
+        <li><code>NOT NULL</code> means it can't be left empty. <code>about</code> and <code>photo</code> don't have it, so they can be.</li>
+        <li><code>DEFAULT 25</code> is the value it gets when you don't give one, like <code>fee = 25</code> in <code>PetCard</code>.</li>
+        <li><code>GENERATED BY DEFAULT AS IDENTITY</code> means the database counts up and fills in the <code>id</code> for you.</li>
+        <li>The last line turns on <strong>Row Level Security</strong>. It locks the table, so nobody can reach it from a website until you allow it. You'll open it a little tomorrow.</li>
+      </ul>
+      <details class="show-me"><summary>It says <code>relation "pets" already exists</code></summary>
+        <p>You ran it twice. That's fine: the table is already there, so go to the next step. A <strong>relation</strong> is the database's word for a table.</p>
+      </details>
+      <details class="show-me"><summary>It says <code>syntax error at or near ...</code></summary>
+        <p>A piece is missing, often a comma or the last <code>;</code>. Empty the editor, and copy the whole block again with the <strong>Copy</strong> button.</p>
+      </details>
+    </section>
+
+    <section class="step" id="insert" data-kind="Do This" data-title="Put the Pets In">
+      <h2>Put the Pets In</h2>
+      <p><code>INSERT</code> adds rows. The first part lists the columns. Then each <code>( )</code> is one pet, with its values in the same order.</p>
+      <div class="goal"><span class="label">Goal</span><p>All six pets are in the table.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In the SQL Editor, open a new query, or empty the old one. Paste this in, and click <strong>Run</strong> once:</li></ol>
+        <div class="code"><pre>INSERT INTO pets
+  (name, kind, age, about, fee, adopted, interested, photo)
+VALUES
+  (&#x27;Biscuit&#x27;, &#x27;Dog&#x27;, 3, &#x27;Loves fetch and belly rubs.&#x27;,
+    50, false, 3, &#x27;/pets/biscuit.svg&#x27;),
+  (&#x27;Mochi&#x27;, &#x27;Cat&#x27;, 2, &#x27;Naps in sunny windows.&#x27;,
+    35, true, 0, &#x27;/pets/mochi.svg&#x27;),
+  (&#x27;Pepper&#x27;, &#x27;Rabbit&#x27;, 4, &#x27;Gentle, and loves carrots.&#x27;,
+    25, false, 1, &#x27;/pets/pepper.svg&#x27;),
+  (&#x27;Ziggy&#x27;, &#x27;Dog&#x27;, 7, &#x27;A calm old gentleman.&#x27;,
+    25, false, 0, &#x27;/pets/ziggy.svg&#x27;),
+  (&#x27;Luna&#x27;, &#x27;Cat&#x27;, 5, &#x27;Talks a lot. Loves laps.&#x27;,
+    35, true, 0, &#x27;/pets/luna.svg&#x27;),
+  (&#x27;Sprout&#x27;, &#x27;Guinea pig&#x27;, 2, &#x27;Squeaks when you open the fridge.&#x27;,
+    25, false, 2, &#x27;/pets/sprout.svg&#x27;);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>In the <strong>Table Editor</strong>, <code>pets</code> has six rows, from Biscuit to Sprout. You didn't give them an <code>id</code>, but they have one: 1 to 6.</p></div>
+      <ul>
+        <li>Text goes in <strong>single quotes</strong>: <code>'Dog'</code>. Numbers, <code>true</code> and <code>false</code> don't.</li>
+        <li><code>liked</code> isn't in the list, so every pet gets the default, <code>false</code>.</li>
+        <li>The photos stay in your project's <code>public/pets</code> folder. The database only keeps their paths.</li>
+      </ul>
+      <details class="show-me"><summary>I clicked Run twice, and now I have twelve pets</summary>
+        <p>Run this to empty the table and start the ids at 1 again. Then run the <code>INSERT</code> once.</p>
+        <div class="code"><pre>TRUNCATE pets RESTART IDENTITY;</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="select" data-kind="Do This" data-title="Ask Questions with SELECT">
+      <h2>Ask Questions with SELECT</h2>
+      <p><code>SELECT</code> reads rows. It never changes anything, so you can't break your data with it.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can ask for the columns, the rows and the order you want.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Run these one at a time. Guess what comes back before you click <strong>Run</strong>.</p>
+        <ol><li>Every column of every pet. <code>*</code> means all columns:</li></ol>
+        <div class="code"><pre>SELECT * FROM pets;</pre></div>
+        <ol start="2"><li>Two columns, and only the dogs:</li></ol>
+        <div class="code"><pre>SELECT name, age
+FROM pets
+WHERE kind = &#x27;Dog&#x27;;</pre></div>
+        <ol start="3"><li>Two tests at once:</li></ol>
+        <div class="code"><pre>SELECT name
+FROM pets
+WHERE adopted = false AND age &lt; 5;</pre></div>
+        <ol start="4"><li>The three oldest. <code>DESC</code> means biggest first:</li></ol>
+        <div class="code"><pre>SELECT name, age
+FROM pets
+ORDER BY age DESC
+LIMIT 3;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Question 2 gives <strong>Biscuit, 3</strong> and <strong>Ziggy, 7</strong>. Question 3 gives <strong>Biscuit, Pepper, Sprout</strong>. Question 4 gives:</p>
+        <div class="tbl"><table><thead><tr><th>name</th><th>age</th></tr></thead><tbody><tr><td>Ziggy</td><td>7</td></tr><tr><td>Luna</td><td>5</td></tr><tr><td>Pepper</td><td>4</td></tr></tbody></table></div>
+      </div>
+      <p>You've written all of this before, in JavaScript:</p>
+      <div class="tbl"><table><thead><tr><th>SQL</th><th>JavaScript</th></tr></thead><tbody><tr><td><code>WHERE kind = 'Dog'</code></td><td><code>.filter((pet) =&gt; pet.kind === "Dog")</code></td></tr><tr><td><code>ORDER BY age</code></td><td><code>.sort((a, b) =&gt; a.age - b.age)</code></td></tr><tr><td><code>SELECT name</code></td><td><code>.map((pet) =&gt; pet.name)</code></td></tr><tr><td><code>LIMIT 3</code></td><td><code>.slice(0, 3)</code></td></tr></tbody></table></div>
+      <p>In SQL, one <code>=</code> compares. There's no <code>===</code>.</p>
+    </section>
+
+    <section class="step" id="break-quotes" data-kind="Break It" data-title="Break It on Purpose: The Wrong Quotes">
+      <h2>Break It on Purpose: The Wrong Quotes</h2>
+      <p>In JavaScript, <code>"Dog"</code> and <code>'Dog'</code> are the same. See what SQL thinks.</p>
+      <div class="goal"><span class="label">Goal</span><p>You know what a "column does not exist" error is telling you.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Run this, with double quotes:</li></ol>
+        <div class="code"><pre>SELECT name
+FROM pets
+WHERE kind = &quot;Dog&quot;;</pre></div>
+        <ol start="2"><li>Now run it with single quotes, but a small <code>d</code>:</li></ol>
+        <div class="code"><pre>SELECT name
+FROM pets
+WHERE kind = &#x27;dog&#x27;;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The first one gives an error with this in it:</p>
+        <pre class="out">column &quot;Dog&quot; does not exist</pre>
+        <p>In SQL, double quotes are for the names of columns and tables. So the database looked for a <em>column</em> called Dog.</p>
+        <p>The second one gives no error, and no rows. That's harder to spot. <code>'dog'</code> and <code>'Dog'</code> are different text, just like in JavaScript.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> use <code>'Dog'</code>, with single quotes and a capital D. Biscuit and Ziggy come back.</p>
+    </section>
+
+    <section class="step" id="break-rules" data-kind="Break It" data-title="Break It on Purpose: Break the Rules">
+      <h2>Break It on Purpose: Break the Rules</h2>
+      <p>In JavaScript, you could add a pet with no name, or with the age <code>"three"</code>, and find out much later. Try that here.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've seen the schema protect your data.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add a pet with no name:</li></ol>
+        <div class="code"><pre>INSERT INTO pets (kind, age)
+VALUES (&#x27;Dog&#x27;, 2);</pre></div>
+        <ol start="2"><li>Add a pet with a word for its age:</li></ol>
+        <div class="code"><pre>INSERT INTO pets (name, kind, age)
+VALUES (&#x27;Waffles&#x27;, &#x27;Dog&#x27;, &#x27;three&#x27;);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Both fail, and nothing is added. The errors have these lines in them:</p>
+        <pre class="out">null value in column &quot;name&quot; of relation &quot;pets&quot;
+  violates not-null constraint
+
+invalid input syntax for type integer: &quot;three&quot;</pre>
+        <p><code>null</code> is the database's word for "no value". A <strong>constraint</strong> is a rule, like <code>NOT NULL</code>.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> give Waffles a name <em>and</em> a number:</p>
+      <div class="code"><pre>INSERT INTO pets (name, kind, age)
+VALUES (&#x27;Waffles&#x27;, &#x27;Dog&#x27;, 1);</pre></div>
+      <p>Look at Waffles in the Table Editor. The <code>fee</code> is 25 and <code>adopted</code> is <code>false</code>, from the defaults. <code>about</code> and <code>photo</code> are empty. The <code>id</code> may skip a number, because the failed tries can use one up. That's normal: an id only has to be different, not next.</p>
+    </section>
+
+    <section class="step" id="update-delete" data-kind="Do This" data-title="Change and Remove Rows">
+      <h2>Change and Remove Rows</h2>
+      <div class="goal"><span class="label">Goal</span><p>Biscuit costs less, and Waffles is gone.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li><code>UPDATE</code> changes rows. Lower Biscuit's fee, then look at everyone's:</li></ol>
+        <div class="code"><pre>UPDATE pets
+SET fee = 40
+WHERE name = &#x27;Biscuit&#x27;;
+
+SELECT id, name, fee FROM pets;</pre></div>
+        <ol start="2"><li>Ask again, in order:</li></ol>
+        <div class="code"><pre>SELECT id, name, fee
+FROM pets
+ORDER BY id;</pre></div>
+        <ol start="3"><li><code>DELETE</code> removes rows. Waffles found a home:</li></ol>
+        <div class="code"><pre>DELETE FROM pets
+WHERE name = &#x27;Waffles&#x27;;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Biscuit's fee is 40. In the first list, Biscuit may have moved to the end! Without <code>ORDER BY</code>, a database can give you rows in any order. With it, Biscuit is first again. After the <code>DELETE</code>, the Table Editor has six pets.</p></div>
+      <p>Supabase may ask if you're sure before it runs a query that deletes. Read the query once more, then say yes.</p>
+      <p><strong>Quiz:</strong> what does this do?</p>
+      <pre class="out">UPDATE pets
+SET adopted = true;</pre>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">Nothing. It needs a <code>WHERE</code></button>
+        <button type="button" class="choice">It changes the first pet</button>
+        <button type="button" class="choice">It changes every pet in the table</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>No <code>WHERE</code> means every row. <code>DELETE FROM pets;</code> would remove every pet, with no undo. Write the <code>WHERE</code> first, and test it with a <code>SELECT</code>.</p>
+      </div>
+    </section>
+
+    <section class="step" id="crud" data-kind="Quiz" data-title="Four Things Every App Does">
+      <h2>Four Things Every App Does</h2>
+      <p>Nearly every app makes data, reads it, changes it and removes it. People call that <strong>CRUD</strong>:</p>
+      <div class="tbl"><table><thead><tr><th>Letter</th><th>Means</th><th>SQL</th><th>In Happy Paws</th></tr></thead><tbody><tr><td>C</td><td>Create</td><td><code>INSERT</code></td><td>Add a new arrival (Wednesday)</td></tr><tr><td>R</td><td>Read</td><td><code>SELECT</code></td><td>Show the pets (tomorrow)</td></tr><tr><td>U</td><td>Update</td><td><code>UPDATE</code></td><td>Like a pet, or mark it adopted (Thursday)</td></tr><tr><td>D</td><td>Delete</td><td><code>DELETE</code></td><td>Remove a pet (Thursday)</td></tr></tbody></table></div>
+      <p><strong>Quiz:</strong> Luna's family brings her back. Which query is right?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice"><code>UPDATE pets SET adopted = false WHERE id = 5;</code></button>
+        <button type="button" class="choice"><code>INSERT INTO pets (name, adopted) VALUES ('Luna', false);</code></button>
+        <button type="button" class="choice"><code>UPDATE pets SET adopted = false;</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Luna already has a row, so you change it. <code>WHERE id = 5</code> picks only her, even if there's another Luna. The last one would bring every pet back.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Ask the Shelter">
+      <h2>Practice: Ask the Shelter</h2>
+      <p>People call the shelter all day with questions. Write a query for each one in the SQL Editor, and run it. Open the answer after you've tried.</p>
+      <div class="goal"><span class="label">Goal</span><p>You get the same rows as each answer.</p></div>
+      <p><strong>1.</strong> "Which cats do you have, and how old are they?"</p>
+      <details class="show-me"><summary>The answer</summary>
+        <div class="code"><pre>SELECT name, age
+FROM pets
+WHERE kind = &#x27;Cat&#x27;;</pre></div>
+        <p>Mochi, 2 and Luna, 5.</p>
+      </details>
+      <p><strong>2.</strong> "I'd like an older pet. Who's 4 or over?" Give the names in A to Z order.</p>
+      <details class="show-me"><summary>The answer</summary>
+        <div class="code"><pre>SELECT name, age
+FROM pets
+WHERE age &gt;= 4
+ORDER BY name;</pre></div>
+        <p>Luna, 5, then Pepper, 4, then Ziggy, 7.</p>
+      </details>
+      <p><strong>3.</strong> "Which pets still need a home, and cost 25 or less?"</p>
+      <details class="show-me"><summary>The answer</summary>
+        <div class="code"><pre>SELECT name, fee
+FROM pets
+WHERE adopted = false AND fee &lt;= 25;</pre></div>
+        <p>Pepper, Ziggy and Sprout, all 25.</p>
+      </details>
+      <p><strong>4.</strong> "Two more families asked about Ziggy!" Ziggy's <code>interested</code> is 0 now. Make it 2, and change nobody else.</p>
+      <details class="show-me"><summary>The answer</summary>
+        <div class="code"><pre>UPDATE pets
+SET interested = 2
+WHERE name = &#x27;Ziggy&#x27;;</pre></div>
+        <p>Check it with a <code>SELECT</code>, or in the Table Editor.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: Put the Query in Order">
+      <h2>Puzzle: Put the Query in Order</h2>
+      <p>This asks for the two youngest pets that still need a home. The parts of a query always go in the same order. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>SELECT name, age</code></li>
+        <li><code>FROM pets</code></li>
+        <li><code>WHERE adopted = false</code></li>
+        <li><code>ORDER BY age</code></li>
+        <li><code>LIMIT 2;</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: A Table of Your Own">
+      <h2>Challenge: A Table of Your Own</h2>
+      <p>The shelter needs a list of its volunteers. This time, you write the schema.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <code>volunteers</code> table with at least three people in it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Write a <code>CREATE TABLE</code> with an <code>id</code>, a name that can't be empty, a day they come in, and how many hours they work, which is 2 if nobody says.</li>
+          <li>Turn on Row Level Security for it, like you did for <code>pets</code>.</li>
+          <li>Add three volunteers with one <code>INSERT</code>. Leave the hours out for one of them.</li>
+          <li>Write a query that gives the names of everyone who comes in on Saturday.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The volunteer with no hours has 2. Your last query gives only the Saturday people.</p></div>
+      <details class="show-me"><summary>A hint for the table</summary>
+        <div class="code"><pre>CREATE TABLE volunteers (
+  id bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name text NOT NULL,
+  day text NOT NULL,
+  hours integer NOT NULL DEFAULT 2
+);
+
+ALTER TABLE volunteers ENABLE ROW LEVEL SECURITY;</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>The shelter has a real database. You made a table with rules, filled it, asked it questions, and changed it.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> Your Supabase project has a <code>pets</code> table with six pets, Biscuit to Sprout.</label></li>
+        <li><label><input type="checkbox"> Row Level Security is on for <code>pets</code>.</label></li>
+        <li><label><input type="checkbox"> You can write a <code>SELECT</code> with <code>WHERE</code> and <code>ORDER BY</code> without copying it.</label></li>
+        <li><label><input type="checkbox"> You can say what happens to an <code>UPDATE</code> with no <code>WHERE</code>.</label></li>
+        <li><label><input type="checkbox"> Your database password is saved somewhere safe.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 5 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Paste one query you wrote yourself, and what it gave back.</li>
+          <li>Under it, write one sentence: what's the difference between a row and a column?</li>
+        </ol>
+        <p>Don't paste your database password anywhere.</p>
+      </div>
+      <p><strong>Next:</strong> on Day 2, Happy Paws reads its pets from this table, instead of from <code>pets.js</code>.</p>
+      <div class="links">
+        <a class="lk" href="https://supabase.com/docs/guides/database/tables" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Tables and data</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">Columns, types and primary keys</p></a>
+        <a class="lk" href="https://www.postgresql.org/docs/current/tutorial-sql.html" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">The SQL language</span><span class="lk-host">postgresql.org</span></span><p class="lk-desc">A tutorial for the database inside Supabase</p></a>
+        <a class="lk" href="https://sqlbolt.com/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">SQLBolt</span><span class="lk-host">sqlbolt.com</span></span><p class="lk-desc">More SQL practice, right in the browser</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

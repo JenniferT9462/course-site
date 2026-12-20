@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 Project | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 4 <span aria-hidden="true">&rsaquo;</span> Project</p>
+
+  <div class="lesson" data-lesson="w4-project.html">
+
+    <section class="step" id="start" data-kind="Project" data-title="Start">
+      <h1>Week 4 Project: Live Data and Pages</h1>
+      <p class="lede">Give your own site live data from an API, and more than one page. It uses something from every day this week.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Day</th><th>What your project uses from it</th></tr></thead>
+        <tbody>
+          <tr><td>Day 1</td><td><code>useEffect</code> and <code>fetch</code>, with a dependency list</td></tr>
+          <tr><td>Day 2</td><td>Loading, error and "nothing found" messages</td></tr>
+          <tr><td>Day 3</td><td>A search or choice that decides what gets fetched</td></tr>
+          <tr><td>Day 4</td><td>React Router, and a menu with <code>NavLink</code></td></tr>
+          <tr><td>Day 5</td><td>A page for each item with <code>useParams</code>, a not-found page, and CSS Grid</td></tr>
+        </tbody>
+      </table></div>
+      <p>The easiest start is your Week 3 Project. Your list stays as the home page, and you add pages around it.</p>
+      <p>Keep it small. One search that works every time is better than five that sometimes do.</p>
+      <p><strong>Due:</strong> Sunday night. The exact time is in Moodle. You hand in one link: your GitHub repo.</p>
+      <p><strong>You'll also show this project in your Week 4 Badge Interview</strong>, live, with a TA or instructor. The last steps help you get ready.</p>
+      <p>The next step is the list your project is checked against. Read it first, then build.</p>
+    </section>
+
+    <section class="step" id="done" data-kind="Checklist" data-title="What Counts as Done">
+      <h2>What Counts as Done</h2>
+      <p>Every line is something someone else can check by running your project or opening your repo. Tick each one when it's true. Your ticks are saved in this browser.</p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> A <code>useEffect</code> fetches data from an API other than the Dog API, and puts it in state. It has a dependency list, and the Network tab doesn't keep filling up. <em>(Day 1)</em></label></li>
+        <li><label><input type="checkbox"> There's a message while it loads, one when it fails, and one when nothing is found. The fetch uses <code>try</code>, <code>catch</code> and <code>response.ok</code>. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> Something the user types or picks changes what gets fetched, and a cleanup ignores out-of-date answers. <em>(Day 3)</em></label></li>
+        <li><label><input type="checkbox"> At least two pages are in a menu made with <code>NavLink</code>, and the current page's link looks different. <em>(Day 4)</em></label></li>
+        <li><label><input type="checkbox"> Each item has its own page, from one route with a <code>:parameter</code>. It still works after a refresh. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> A wrong address, like <code>/nope</code>, shows a not-found page with a link home. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> Your results are in a CSS Grid that changes its number of columns with the window's width. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> <code>npm run build</code> finishes with no errors, and the console has no errors while everything works.</label></li>
+        <li><label><input type="checkbox"> <code>README.md</code> says what the site does, how to run it, its pages, and which API it uses.</label></li>
+        <li><label><input type="checkbox"> Your repo is on GitHub, without <code>node_modules</code> or <code>dist</code>, and you can explain every file you wrote.</label></li>
+      </ul>
+      <p>The points are in the rubric in Moodle.</p>
+    </section>
+
+    <section class="step" id="pick-api" data-kind="Plan" data-title="Pick Your API">
+      <h2>Pick Your API</h2>
+      <p>These four are free, and need no key and no account. Each one can search, and can give you one item.</p>
+      <div class="goal"><span class="label">Goal</span><p>An API that works in your browser, and a note of where its data is.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Pick one. Does your Week 3 topic match? Great. If not, pick the one you like best and start a new idea.</li>
+        </ol>
+        <div class="tbl"><table>
+          <thead><tr><th>API</th><th>Search for</th><th>Where the results are</th><th>If nothing is found</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://openlibrary.org/search.json?q=dragons&amp;fields=key,title,author_name,cover_i&amp;limit=12" target="_blank" rel="noopener">Open Library</a></td><td>Books</td><td><code>data.docs</code></td><td>An empty array</td></tr>
+            <tr><td><a href="https://api.tvmaze.com/search/shows?q=space" target="_blank" rel="noopener">TVmaze</a></td><td>TV shows</td><td><code>data</code>, and each show is in <code>item.show</code></td><td>An empty array</td></tr>
+            <tr><td><a href="https://www.themealdb.com/api/json/v1/1/search.php?s=cake" target="_blank" rel="noopener">TheMealDB</a></td><td>Recipes</td><td><code>data.meals</code></td><td><code>null</code>, so use <code>data.meals ?? []</code></td></tr>
+            <tr><td><a href="https://rickandmortyapi.com/api/character/?name=morty" target="_blank" rel="noopener">Rick and Morty</a></td><td>Characters</td><td><code>data.results</code></td><td>A 404, so your error message shows</td></tr>
+          </tbody>
+        </table></div>
+        <ol start="2">
+          <li>Click its link to see the raw data. In the address bar, change the word it searches for (dragons, space, cake or morty), and look again.</li>
+          <li>Find these in the data, and write down their names: a title or name, a picture, and an id.</li>
+          <li>Open the address for one item, with an id you found:</li>
+        </ol>
+        <div class="tbl"><table>
+          <thead><tr><th>API</th><th>One item's address</th></tr></thead>
+          <tbody>
+            <tr><td>Open Library</td><td><code>https://openlibrary.org/works/OL8125760W.json</code></td></tr>
+            <tr><td>TVmaze</td><td><code>https://api.tvmaze.com/shows/1</code></td></tr>
+            <tr><td>TheMealDB</td><td><code>https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772</code></td></tr>
+            <tr><td>Rick and Morty</td><td><code>https://rickandmortyapi.com/api/character/2</code></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You have two addresses that show data in your browser, and the names of three fields.</p></div>
+      <details class="show-me"><summary>I want to use a different API</summary>
+        <p>You can, if it needs no key. Anyone can read the code that runs in a browser, so a secret key wouldn't stay secret. Check with your instructor before you build on it.</p>
+      </details>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Set Up the Project">
+      <h2>Set Up the Project</h2>
+      <p>Keep your Week 3 Project as it is, since it's already handed in. Make a new project and copy your code into it.</p>
+      <div class="goal"><span class="label">Goal</span><p>A new project in <code>week-4</code> that runs your Week 3 site, with React Router installed.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make the new project. Use your own name for it, all lowercase, with dashes:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3
+mkdir -p week-4
+cd week-4
+npm create vite@latest my-bookshelf-v3 -- --template react --no-interactive
+cd my-bookshelf-v3
+npm install
+npm install react-router
+code .</pre></div>
+        <ol start="2">
+          <li>Delete the new project's <code>src</code> and <code>public</code> folders. Copy in <code>src</code> and <code>public</code> from your Week 3 Project.</li>
+          <li>Run <code>npm run dev</code>, and check that your site shows.</li>
+          <li>Commit: <code>git init</code>, <code>git add .</code>, <code>git commit -m "Start from my Week 3 site"</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your Week 3 site works as it did before, and <code>react-router</code> is in <code>package.json</code>.</p></div>
+      <details class="show-me"><summary>I'm starting a new idea instead</summary>
+        <p>Make the project the same way. Delete <code>App.css</code>, write your own <code>index.css</code>, and start with a small <code>App</code>. Your home page can be a few sentences about your site.</p>
+      </details>
+    </section>
+
+    <section class="step" id="pages" data-kind="Do This" data-title="Pages and a Menu">
+      <h2>Pages and a Menu</h2>
+      <p>Same steps as Day 4. Do this before the fetch, so your search has a page to live on.</p>
+      <div class="goal"><span class="label">Goal</span><p>Two pages, a menu, and a not-found page.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>main.jsx</code>, put <code>&lt;BrowserRouter&gt;</code> around <code>&lt;App /&gt;</code>.</li>
+          <li>Make <code>src/pages</code>, with a <code>SearchPage.jsx</code> that shows a heading for now, and a <code>NotFoundPage.jsx</code> with a link home.</li>
+          <li>Make a <code>NavBar</code> with a <code>NavLink</code> to each page, and a style for <code>.active</code>.</li>
+          <li>In <code>App</code>, move what's inside <code>&lt;main&gt;</code> into a variable, like <code>homePage</code> on Day 4, and add the routes:</li>
+        </ol>
+        <div class="code"><pre>&lt;Routes&gt;
+  &lt;Route path=&quot;/&quot; element={shelfPage} /&gt;
+  &lt;Route path=&quot;/search&quot; element={&lt;SearchPage /&gt;} /&gt;
+  &lt;Route path=&quot;*&quot; element={&lt;NotFoundPage /&gt;} /&gt;
+&lt;/Routes&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Both menu links work without the page reloading, and the current one looks different. <code>/nope</code> shows your not-found page. Change something on the home page, go to the other page and come back: your change is still there.</p></div>
+    </section>
+
+    <section class="step" id="fetch" data-kind="Do This" data-title="Fetch, with Every Message">
+      <h2>Fetch, with Every Message</h2>
+      <p>Same steps as Days 1 and 2.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your search page loads real data when it opens, and always tells the user what's going on.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make a component for the search, like <code>BookSearch.jsx</code>, and show it on <code>SearchPage</code>.</li>
+          <li>Give it state for <code>results</code>, <code>loading</code>, <code>error</code>, and the <code>query</code> to search for. Start <code>query</code> with a word that finds something:</li>
+        </ol>
+        <div class="code"><pre>const [query, setQuery] = useState(&quot;dragons&quot;);</pre></div>
+        <ol start="3"><li>Write the effect, like <code>BreedPhotos</code> on Day 3. The inside of its <code>try</code> looks like this for Open Library:</li></ol>
+        <div class="code"><pre>const q = encodeURIComponent(query);
+const url = `${API}?q=${q}&amp;fields=${FIELDS}&amp;limit=12`;
+const response = await fetch(url);
+if (!response.ok) {
+  throw new Error(`Status ${response.status}`);
+}
+const data = await response.json();
+if (ignore) return;
+setResults(data.docs);</pre></div>
+        <p>Above the component, it has these two lines:</p>
+        <div class="code"><pre>const API = &quot;https://openlibrary.org/search.json&quot;;
+const FIELDS = &quot;key,title,author_name,cover_i&quot;;</pre></div>
+        <ol start="4"><li>Show a message for each case: loading, error, and no results.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Results show when you open the page. Misspell the address in your code: your error message shows. Fix it, and start <code>query</code> with <code>"zzqxxqzz"</code>: your "nothing found" message shows (with Rick and Morty, your error message). Then change it back.</p></div>
+      <details class="learn-more"><summary>What's <code>encodeURIComponent</code>?</summary>
+        <p>Some characters mean something special in an address, like <code>&amp;</code> and <code>?</code>. <code>encodeURIComponent("harry &amp; ron")</code> gives back <code>"harry%20%26%20ron"</code>, which is safe to put in one. Use it on anything a user types.</p>
+      </details>
+      <details class="show-me"><summary>It crashes with <code>Cannot read properties of undefined (reading 'map')</code></summary>
+        <p>You put the wrong part of the data in state. Add <code>console.log(data)</code> under the <code>response.json()</code> line, and compare it with the table in <a href="#pick-api">Pick Your API</a>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="search" data-kind="Do This" data-title="Let the User Search">
+      <h2>Let the User Search</h2>
+      <p>On Day 3, a click picked the breed. Here, a form picks the search. It fetches when the form is submitted, not on every key, so you don't send the API a request for every letter.</p>
+      <div class="goal"><span class="label">Goal</span><p>Typing a word and pressing <kbd>Enter</kbd> fetches new results.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Add a second state for what's in the box: <code>const [text, setText] = useState("");</code></li>
+          <li>Add a form with one controlled input. When it's submitted, copy the text into <code>query</code>:</li>
+        </ol>
+        <div class="code"><pre>function handleSubmit(event) {
+  event.preventDefault();
+  if (text.trim() === &quot;&quot;) return;
+  setQuery(text.trim());
+}</pre></div>
+        <ol start="3"><li>Make sure the effect's dependency list is <code>[query]</code>, and that it has the <code>ignore</code> cleanup from Day 3.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Open the Network tab. Typing sends nothing. <kbd>Enter</kbd> sends one request, and the results change.</p></div>
+      <details class="show-me"><summary>Why two pieces of state?</summary>
+        <p><code>text</code> is what's in the box right now. <code>query</code> is what you last searched for. Only <code>query</code> is in the dependency list, so only a search starts a fetch.</p>
+      </details>
+    </section>
+
+    <section class="step" id="item-page" data-kind="Do This" data-title="A Page for Each Item">
+      <h2>A Page for Each Item</h2>
+      <p>Same steps as Day 5.</p>
+      <div class="goal"><span class="label">Goal</span><p>Clicking a result opens its own page, at its own address.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Add a route with a parameter: <code>&lt;Route path="/books/:id" element={&lt;BookPage /&gt;} /&gt;</code></li>
+          <li>Make the page. It reads <code>id</code> with <code>useParams</code>, and fetches that one item, with its own loading and error messages. Put <code>id</code> in the dependency list.</li>
+          <li>Make each result a <code>Link</code> to its page, and put the results in a grid, like your Day 5 gallery.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Click a result: its page opens with more about it. Refresh: it's still there. Change the id in the address to one that doesn't exist: you see a message, not a blank page. Make the window narrow: the grid has fewer columns.</p></div>
+      <details class="show-me"><summary>Open Library: the id, the cover and the description</summary>
+        <p>A book's <code>key</code> looks like <code>/works/OL8125760W</code>. Take the first part off for your link:</p>
+        <div class="code"><pre>to={`/books/${book.key.replace(&quot;/works/&quot;, &quot;&quot;)}`}</pre></div>
+        <p>Some books have no cover, so check <code>cover_i</code> before you show one:</p>
+        <div class="code"><pre>{book.cover_i &amp;&amp; (
+  &lt;img
+    src={`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`}
+    alt=&quot;&quot;
+  /&gt;
+)}</pre></div>
+        <p>On the book's page, the description can be text, an object with the text in <code>value</code>, or missing. This covers all three:</p>
+        <div class="code"><pre>{book.description?.value ?? book.description ?? &quot;No description yet.&quot;}</pre></div>
+        <p><code>?.</code> gives back <code>undefined</code> instead of crashing when the thing before it is missing. <code>??</code> uses what's after it when what's before it is missing.</p>
+      </details>
+      <details class="show-me"><summary>TheMealDB: one recipe is inside an array</summary>
+        <p>One item comes back as <code>data.meals</code>, with one thing in it, so use <code>data.meals[0]</code>. Before that, throw an error if <code>data.meals</code> isn't an array. For an id that doesn't exist, it's <code>null</code> or the text <code>"Invalid ID"</code>: <code>if (!Array.isArray(data.meals)) throw new Error("No recipe");</code></p>
+      </details>
+      <details class="show-me"><summary>TVmaze: I see <code>&lt;p&gt;</code> and <code>&lt;b&gt;</code> in the summary</summary>
+        <p>TVmaze sends its summary as HTML, and React shows it as plain text to keep your page safe. Take the tags out: <code>show.summary?.replace(/&lt;[^&gt;]+&gt;/g, "")</code>. A show can also have no picture, so check <code>show.image</code> first.</p>
+      </details>
+    </section>
+
+    <section class="step" id="test-it" data-kind="Break It" data-title="Test It Like a Stranger">
+      <h2>Test It Like a Stranger</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your site makes sense even when the network is slow, broken, or has nothing to show.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In the Network tab, set the speed to <strong>Slow 4G</strong> and search. Then set it to <strong>Offline</strong> and search again. Put it back to <strong>No throttling</strong>.</li>
+          <li>Search for nothing, for only spaces, for <strong>zzqxxqzz</strong>, and for something with <strong>&amp;</strong> in it.</li>
+          <li>Open an item, then use the browser's Back and Forward buttons.</li>
+          <li>Stop the dev server, run <code>npm run build</code> and <code>npm run preview</code>, and try it once more.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You never see a blank page, and there's always a message when there's no data. Red lines in the console are normal while you're offline. Fix anything else, and commit.</p></div>
+    </section>
+
+    <section class="step" id="readme" data-kind="Do This" data-title="README and GitHub">
+      <h2>README and GitHub</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your repo is on GitHub, and someone new can run it from the README alone.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Replace <strong>everything</strong> in <code>README.md</code> with this shape, and fill in every part:</li></ol>
+        <div class="code"><pre># My Site&#x27;s Name
+
+This site lets you ___.
+
+## Run it
+
+You need Node v24 or higher.
+
+```
+npm install
+npm run dev
+```
+
+## Pages
+
+- `/` ___
+- `/search` ___
+- `/books/:id` ___
+
+## Data
+
+The data comes from ___ (a link to the API).
+It&#x27;s fetched in these components: ___</pre></div>
+        <ol start="2"><li>Commit your work:</li></ol>
+        <div class="code"><pre>git add .
+git commit -m &quot;Week 4 project&quot;</pre></div>
+        <ol start="3"><li>On GitHub, make a new repository with the same name as your folder. Leave <strong>Add a README</strong> unchecked. Then run the commands GitHub shows under <strong>...or push an existing repository from the command line</strong>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>On GitHub, you see <code>src</code>, <code>package.json</code> and your <code>README.md</code>. You do <strong>not</strong> see <code>node_modules</code> or <code>dist</code>.</p></div>
+    </section>
+
+    <section class="step" id="interview" data-kind="Practice" data-title="Get Ready for Your Interview">
+      <h2>Get Ready for Your Interview</h2>
+      <p>In your Week 4 Badge Interview, you'll show this project, explain how it works, and make one small change while you share your screen. Practice both.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can explain your project out loud, and change it without help.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open your project and answer these out loud, pointing at the code:
+            <ul>
+              <li>What happens, step by step, from pressing <kbd>Enter</kbd> to seeing results?</li>
+              <li>What's in your dependency list, and what would happen without the list?</li>
+              <li>What does the user see if the API is down? Which line does that?</li>
+              <li>How does your item page know which item to show?</li>
+              <li>Which state lives in <code>App</code>, and why?</li>
+            </ul>
+          </li>
+          <li>Commit. Then try two of these changes, without looking back at the lessons:
+            <ul>
+              <li>Show one more fact on each result.</li>
+              <li>Change how many results show.</li>
+              <li>Change the "nothing found" message so it includes what was searched for.</li>
+              <li>Add an About page, with a link in the menu.</li>
+              <li>Add a button that empties the search box.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Both changes work. Keep them, or undo them with <code>git restore .</code>, and delete any file you added.</p></div>
+      <p>It's fine to pause, to read your own code, and to say "let me check". Your project should already run before the interview starts, so have <code>npm run dev</code> going.</p>
+    </section>
+
+    <section class="step" id="hand-in" data-kind="Hand In" data-title="Hand In">
+      <h2>Hand In</h2>
+      <p>Go back to <a href="#done">What Counts as Done</a> and check every line one last time.</p>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 4 Project: Live Data and Pages</strong>. Paste your GitHub repo link, like <code>https://github.com/your-username/my-bookshelf-v3</code>, and submit.</p>
+        <p>Your interview has its own place in Moodle: <strong>Week 4 - Badge Interview</strong>. Hand in the same link there.</p>
+      </div>
+      <p>Finished early? Go to an item and come back: your search starts over, because its state went away with its page. Fix it by moving <code>query</code> up into <code>App</code>. It's optional.</p>
+      <div class="links">
+        <a class="lk" href="https://react.dev/learn/synchronizing-with-effects" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Synchronizing with effects</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Effects, dependencies and cleanup</p></a>
+        <a class="lk" href="https://reactrouter.com/start/declarative/routing" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Routing</span><span class="lk-host">reactrouter.com</span></span><p class="lk-desc">Routes, and :parameters in them</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

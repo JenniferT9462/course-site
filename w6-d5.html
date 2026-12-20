@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6, Day 5 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 6 <span aria-hidden="true">&rsaquo;</span> Day 5</p>
+
+  <div class="lesson" data-lesson="w6-d5.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 6, Day 5: A Site for Everyone</h1>
+      <p class="lede">You built Happy Paws on your own screen, with your own mouse and your own eyes. Today you'll use it the way other people do: on a phone, with only a keyboard, and without seeing the screen well.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how to see your site at phone size, and fix what breaks</li>
+        <li><strong>media queries</strong>: styles for some screen sizes only</li>
+        <li><strong>accessibility</strong>: making a site work for people with disabilities</li>
+        <li>how to test it, with your keyboard and with a tool called Lighthouse</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>your assumptions</strong>: the things your code counts on without saying so, like "everyone has a mouse". Bugs hide there, because you never think to test them.</li>
+      </ul>
+      <p>At the end, there's a review of the whole week. There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="How Many People?">
+      <h2>How Many People?</h2>
+      <p>Some people can't see well, or can't hear, or can't use a mouse. For some it's for life, and for others it's a broken arm for a few weeks.</p>
+      <p><strong>Predict:</strong> about how many people in the world live with a disability?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">1 in 100</button>
+        <button type="button" class="choice">1 in 6</button>
+        <button type="button" class="choice">1 in 50</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The World Health Organization says about 1.3 billion people, or 1 in 6. If your shelter's site doesn't work for them, that's a lot of people who can't adopt a pet. In many places, the law also says that public sites have to work for everyone.</p>
+      </div>
+    </section>
+
+    <section class="step" id="phone" data-kind="Do This" data-title="Look at It on a Phone">
+      <h2>Look at It on a Phone</h2>
+      <p>Most people who visit a website are on a phone.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've found three things that look wrong at phone size.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Start your project:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+code .
+npm run dev</pre></div>
+        <ol start="2">
+          <li>Open the developer tools. Click the small button with a phone and a tablet on it, or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> on a Mac).</li>
+          <li>At the top, set the width to <strong>375</strong>. That's a common phone size.</li>
+          <li>Look at every page. Write down what you'd fix.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>On the pets page, you should find at least these three:</p>
+        <ul>
+          <li>In the menu, <strong>Our pets</strong> is broken into two lines.</li>
+          <li><strong>Find your new best friend</strong> touches the edge of the screen.</li>
+          <li>The header takes up about a third of the screen before you see any pets.</li>
+        </ul>
+      </div>
+      <p>The cards are already fine. <code>flex-wrap</code>, <code>auto-fill</code> and Tailwind's <code>sm:</code> have been doing their job.</p>
+      <details class="learn-more"><summary>Can I see it on my real phone?</summary>
+        <p>Yes, if your phone is on the same Wi-Fi as your computer. Run <code>npm run dev -- --host</code>, and type the <strong>Network</strong> address it shows into your phone's browser. Your computer's firewall may ask you first. If it doesn't work on your Wi-Fi, the developer tools are good enough.</p>
+      </details>
+    </section>
+
+    <section class="step" id="fix-edges" data-kind="Do This" data-title="Fix the Menu and the Edges">
+      <h2>Fix the Menu and the Edges</h2>
+      <div class="goal"><span class="label">Goal</span><p>Every menu link is in one piece, and no text touches the edge.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Change your menu's CSS to this. If the file is still <code>NavBar.css</code>, rename it to <code>.scss</code>. If it's a module, keep <code>.module</code> in the name. Change the import to match:</li></ol>
+        <div class="code"><pre>@use &quot;../styles/colors&quot;;
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  background: colors.$brand-dark;
+
+  a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &amp;:hover {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    &amp;.active {
+      background: white;
+      color: colors.$brand-dark;
+    }
+  }
+}</pre></div>
+        <ol start="2"><li>In <code>App.jsx</code>, find <code>homePage</code>. Put a <code>&lt;div&gt;</code> around everything from the <strong>We're open!</strong> sign down to the number of pets looking for a home:</li></ol>
+        <div class="code"><pre>&lt;div className=&quot;welcome&quot;&gt;</pre></div>
+        <ol start="3"><li>In <code>index.scss</code>, add a rule for it, and change the <code>margin</code> of <code>.sign</code> to <code>16px 8px 16px 0</code>:</li></ol>
+        <div class="code"><pre>.welcome {
+  margin: 0 16px;
+}</pre></div>
+        <ol start="4"><li>In <code>Footer.jsx</code>, move <strong>Thanks for visiting!</strong> inside the <code>&lt;footer&gt;</code>. Now you don't need the <code>&lt;&gt;</code> around them.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>At 375, the menu uses two rows, and no link is broken in half. All the text on the pets page has space on the left. Make the window wide again: the menu is one row.</p></div>
+      <p><code>white-space: nowrap</code> keeps each link's words together. <code>flex-wrap: wrap</code> lets a whole link move to the next row.</p>
+    </section>
+
+    <section class="step" id="media" data-kind="Do This" data-title="A Smaller Header for Phones">
+      <h2>A Smaller Header for Phones</h2>
+      <p>The big header is nice on a big screen. A <strong>media query</strong> lets you have both.</p>
+      <div class="goal"><span class="label">Goal</span><p>The header is small on a phone, and big on a computer.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Change the header's CSS to this. Rename the file to <code>.scss</code> if you haven't yet, and fix the import:</li></ol>
+        <div class="code"><pre>@use &quot;../styles/colors&quot;;
+
+.site-header {
+  padding: 12px 16px;
+  background: colors.$brand;
+  color: white;
+  text-align: center;
+
+  h1 {
+    margin: 4px 0;
+    font-size: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    padding: 24px;
+
+    h1 {
+      margin: 20px 0;
+      font-size: 2rem;
+    }
+  }
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+}
+
+.favorites {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: white;
+  color: colors.$accent;
+  font-weight: bold;
+}</pre></div>
+        <ol start="2"><li>Drag the edge of the screen in the developer tools, slowly, past 640.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>At 639 pixels, the header is small. At 640, it gets bigger. On a phone, you see the first pet sooner.</p></div>
+      <ul>
+        <li>The styles for phones come first, with no media query. <code>min-width: 640px</code> means "640 and wider", and only changes what's different there. It's <strong>mobile first</strong>, like Tailwind.</li>
+        <li>This is exactly what <code>sm:</code> does. Now you know both ways to write it.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="keyboard" data-kind="Break It" data-title="Break It on Purpose: Put Down the Mouse">
+      <h2>Break It on Purpose: Put Down the Mouse</h2>
+      <p>Many people use only a keyboard, or a tool that acts like one.</p>
+      <div class="goal"><span class="label">Goal</span><p>You know why a button has to be a real button.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Use the pets page with only <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd>, <kbd>Enter</kbd> and <kbd>Space</kbd>. Give Biscuit a treat.</li>
+          <li>In <code>PetCard.jsx</code>, change the <strong>Give a treat</strong> button to a <code>&lt;div&gt;</code> that looks the same to a mouse:</li>
+        </ol>
+        <div class="code"><pre>&lt;div onClick={() =&gt; setTreats(treats + 1)}&gt;Give a treat&lt;/div&gt;</pre></div>
+        <ol start="3"><li>Give Biscuit a treat with the mouse. Then try it with the keyboard.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The mouse works. With <kbd>Tab</kbd>, you <strong>can't get to it at all</strong>. It goes straight to <strong>Read more</strong>.</p></div>
+      <p>A <code>&lt;button&gt;</code> comes with a lot for free: <kbd>Tab</kbd> finds it, <kbd>Enter</kbd> and <kbd>Space</kbd> click it, and a screen reader says "button". A <code>&lt;div&gt;</code> has none of that. It only looked the same to <em>you</em>.</p>
+      <p class="break-note"><strong>Now fix it:</strong> change it back to your <code>&lt;Button&gt;</code>.</p>
+      <p>The rule: if it does something, it's a <code>&lt;button&gt;</code>. If it goes somewhere, it's a link. And never write <code>outline: none</code> without a focus style of your own, or people can't see where they are.</p>
+    </section>
+
+    <section class="step" id="names" data-kind="Do This" data-title="Remove What?">
+      <h2>Remove What?</h2>
+      <p>A <strong>screen reader</strong> is a program that reads a page out loud. People often use it to jump from button to button. On your page, they hear: "Give a treat, button. Read more, button. Give a treat, button. Read more, button." For which pet?</p>
+      <div class="goal"><span class="label">Goal</span><p>Every button on a pet card says which pet it's for.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PetCard.jsx</code>, give the treat button and the Remove button an <code>aria-label</code>:</li></ol>
+        <div class="code"><pre>aria-label={`Give a treat to ${name}`}</pre></div>
+        <div class="code"><pre>aria-label={`Remove ${name}`}</pre></div>
+        <ol start="2"><li><strong>Read more</strong> changes its words, so its label has to change too:</li></ol>
+        <div class="code"><pre>aria-label={showMore ? `Show less about ${name}` : `Read more about ${name}`}</pre></div>
+        <ol start="3"><li>Do <strong>Like</strong> and <strong>Mark as adopted</strong> yourself. They change their words too.</li>
+        <li>Inspect one of the buttons. In the developer tools, next to <strong>Styles</strong>, open the <strong>Accessibility</strong> tab, and find <strong>Name</strong>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The page looks the same. For Biscuit's first button, the Accessibility tab says <strong>Name: "Give a treat to Biscuit"</strong>.</p></div>
+      <ul>
+        <li><code>aria-label</code> replaces the button's words for a screen reader. Start it with the words people can see, for anyone who says "click Remove" to their computer.</li>
+        <li>It works on your <code>Button</code> because of <code>...rest</code>.</li>
+        <li>Your photos already have names, from <code>alt</code>. The paw has <code>alt=""</code>, which means "skip this, it's only decoration".</li>
+      </ul>
+    </section>
+
+    <section class="step" id="alerts" data-kind="Do This" data-title="Say the Errors Out Loud">
+      <h2>Say the Errors Out Loud</h2>
+      <p>When a login fails, red words show up on the page. If you can't see them, nothing happened.</p>
+      <div class="goal"><span class="label">Goal</span><p>A screen reader reads your errors as soon as they show up.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add <code>role="alert"</code> to the error in <code>LoginForm.jsx</code> and in <code>NewPetForm.jsx</code>:</li></ol>
+        <div class="code"><pre>{error &amp;&amp; &lt;p className=&quot;form-error&quot; role=&quot;alert&quot;&gt;{error}&lt;/p&gt;}</pre></div>
+        <ol start="2"><li>In <code>App.jsx</code>, do the same for <code>loadError</code> and <code>actionError</code>.</li>
+        <li>Now listen to your site. Turn on your computer's own screen reader, and try to log in with a wrong password:</li></ol>
+        <div class="tbl"><table><thead><tr><th>Computer</th><th>Turn it on and off</th></tr></thead><tbody><tr><td>Windows</td><td>Narrator: <kbd>Windows</kbd> + <kbd>Ctrl</kbd> + <kbd>Enter</kbd></td></tr><tr><td>Mac</td><td>VoiceOver: <kbd>Cmd</kbd> + <kbd>F5</kbd></td></tr></tbody></table></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You hear the error without moving to it. Then close your eyes, and try to get to the pets page. It's hard, and people do it every day.</p></div>
+      <p>MUI's Snackbar already does this by itself. That's one more thing you got for free.</p>
+      <details class="show-me"><summary>It won't stop talking</summary>
+        <p>Press <kbd>Ctrl</kbd> to make it quiet for now. Use the same keys as before to turn it off.</p>
+      </details>
+    </section>
+
+    <section class="step" id="contrast" data-kind="Do This" data-title="Can You Read This?">
+      <h2>Can You Read This?</h2>
+      <p>You know your site by heart, so your eyes aren't a fair test. Let a tool measure it.</p>
+      <div class="goal"><span class="label">Goal</span><p>Lighthouse finds no contrast problems on the pets page.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In the developer tools, open the <strong>Lighthouse</strong> tab. You may have to click <strong>&raquo;</strong> to find it. Uncheck everything but <strong>Accessibility</strong>, and run it on the pets page.</li>
+          <li>Open <strong>Background and foreground colors do not have a sufficient contrast ratio</strong>. Look at which parts of your page it lists.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>It lists the white text on your teal header, and the adopted pets' cards.</p></div>
+      <p><strong>Contrast</strong> is how different two colors are, from 1 (the same) to 21 (black on white). Normal text needs at least <strong>4.5</strong>. Large text needs 3. Your white on teal is only 3.7, and the faded cards are about 2.</p>
+      <div class="do"><span class="label">Do this</span>
+        <ol start="3"><li>On Day 2, you gave your color a name. Today it pays off. In <code>_colors.scss</code>, change one line to a darker teal. If you picked another color, make that one darker:</li></ol>
+        <div class="code"><pre>$brand: #0f766e;</pre></div>
+        <ol start="4"><li>Adopted cards are hard to read because the <em>whole card</em> is faded. Fade only the photo. In <code>PetCard.module.scss</code>, replace the <code>.adopted</code> rule:</li></ol>
+        <div class="code"><pre>.adopted .photo {
+  opacity: 0.6;
+}</pre></div>
+        <ol start="5"><li>Run Lighthouse again.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The contrast problem is gone, and the score is <strong>100</strong>. The adopted pets still look adopted: they have the badge, and a faded photo.</p></div>
+      <p><strong>100 doesn't mean perfect.</strong> Lighthouse can't tell that every button says "Remove", or that a <code>&lt;div&gt;</code> should have been a button. It only finds some of the problems. Your keyboard finds others.</p>
+    </section>
+
+    <section class="step" id="review" data-kind="Quiz" data-title="Week 6 Review">
+      <h2>Week 6 Review</h2>
+      <div class="tbl"><table><thead><tr><th>Day</th><th>You added</th><th>The big idea</th></tr></thead><tbody><tr><td>1</td><td>CSS Modules, and one <code>Button</code></td><td>Plain CSS is seen by the whole page. A module's names belong to one component.</td></tr><tr><td>2</td><td>SASS colors, nesting and mixins</td><td>Write each fact once. Work the others out from it.</td></tr><tr><td>3</td><td>Happy tails, with Tailwind</td><td>Small classes, put together. Write whole class names, so Tailwind can find them.</td></tr><tr><td>4</td><td>A pop-up, a switch and a theme from MUI</td><td>Use a library for what's hard to build. You keep the state.</td></tr><tr><td>5</td><td>A site for phones, keyboards and screen readers</td><td>Test what you assumed.</td></tr></tbody></table></div>
+      <p>How do you choose? Ask what your project already uses, and do the same. For something new, pick <strong>one</strong> main way, Tailwind or CSS Modules with SASS, and add a library only when you need the hard parts. Happy Paws uses them all because it's for learning.</p>
+      <details class="show-me"><summary>Two CSS files both have <code>.card</code>. When is that a problem?</summary><p>When they're plain CSS files. The one that loads last wins on every page. If they're modules, it's never a problem.</p></details>
+      <details class="show-me"><summary>Why can't you use a SASS variable for a dark mode button?</summary><p>SASS is finished before the visitor arrives. A CSS variable still exists in the browser, so it can change.</p></details>
+      <details class="show-me"><summary>Why does <code>bg-${color}-200</code> do nothing?</summary><p>Tailwind reads your files as text. The whole class name has to be there.</p></details>
+      <p><strong>Quiz:</strong> your MUI pop-up opens, but won't close when you press <kbd>Esc</kbd>. What's missing?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">The theme</button>
+        <button type="button" class="choice">An <code>aria-label</code></button>
+        <button type="button" class="choice"><code>onClose</code>, with a function that changes your state</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>You hold the state, so only you can close it. The library calls <code>onClose</code> to tell you that someone wants to.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Enough Contrast?">
+      <h2>Practice: Enough Contrast?</h2>
+      <p>Write the test that Lighthouse does for each piece of text.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>passes(ratio, isLarge)</code> gives back <code>true</code> or <code>false</code>. Normal text needs a ratio of at least 4.5. Large text needs at least 3.</p></div>
+      <pre class="out">passes(3.7, false) // gives back false
+passes(3.7, true)  // gives back true</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;passes(3.7, false)&quot;, &quot;show&quot;: &quot;false&quot;, &quot;want&quot;: false}, {&quot;call&quot;: &quot;passes(3.7, true)&quot;, &quot;show&quot;: &quot;true&quot;, &quot;want&quot;: true}, {&quot;call&quot;: &quot;passes(4.5, false)&quot;, &quot;show&quot;: &quot;true&quot;, &quot;want&quot;: true}, {&quot;call&quot;: &quot;passes(2.1, true)&quot;, &quot;show&quot;: &quot;false&quot;, &quot;want&quot;: false}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">const passes = (ratio, isLarge) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>First work out what's needed: <code>const needed = isLarge ? 3 : 4.5;</code>. "At least" means <code>&gt;=</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: Phone First">
+      <h2>Puzzle: Phone First</h2>
+      <p>These lines make a list with one column on a phone, and two on a wider screen. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>.list {</code></li>
+        <li><code>  display: grid;</code></li>
+        <li><code>  grid-template-columns: 1fr;</code></li>
+        <li><code>  @media (min-width: 640px) {</code></li>
+        <li><code>    grid-template-columns: 1fr 1fr;</code></li>
+        <li><code>  }</code></li>
+        <li><code>}</code></li>
+      </ol>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Say what kind of layout it is first, then how many columns a phone gets. What's different on wide screens comes last.</p>
+      </details>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Skip the Menu">
+      <h2>Challenge: Skip the Menu</h2>
+      <p>With a keyboard, people have to press <kbd>Tab</kbd> through your whole menu on every page before they reach a pet. Many sites have a hidden link for that. Try it on a news site: press <kbd>Tab</kbd> once after it loads.</p>
+      <div class="goal"><span class="label">Goal</span><p>The first <kbd>Tab</kbd> on any page shows a link that skips the menu.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>App.jsx</code>, above <code>Header</code>, add a link to <code>#main</code> that says <strong>Skip to the content</strong>. Give <code>&lt;main&gt;</code> the <code>id</code>.</li>
+          <li>Hide it off the top of the screen, and bring it back when it has <code>:focus</code>.</li>
+          <li>Some people get dizzy from things that move. Look up <code>prefers-reduced-motion</code>, and stop your cards from lifting for them.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Refresh, and press <kbd>Tab</kbd>: the link shows up. Press <kbd>Enter</kbd>, then <kbd>Tab</kbd>: you're on the first button of the page, not in the menu. With a mouse, you never see the link.</p></div>
+      <details class="show-me"><summary>A hint for the link</summary>
+        <div class="code"><pre>&lt;a className=&quot;skip&quot; href=&quot;#main&quot;&gt;Skip to the content&lt;/a&gt;</pre></div>
+        <p>Use <code>&lt;main id="main" tabIndex={-1}&gt;</code>. The <code>tabIndex</code> lets the link move you there, and <code>-1</code> keeps it out of the normal <kbd>Tab</kbd> order.</p>
+      </details>
+      <details class="show-me"><summary>A hint for hiding it</summary>
+        <div class="code"><pre>.skip {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  padding: 8px 16px;
+  background: white;
+  color: colors.$brand-dark;
+
+  &amp;:focus {
+    top: 8px;
+  }
+}</pre></div>
+        <p>Don't use <code>display: none</code>. Then the keyboard can't find it either.</p>
+      </details>
+      <details class="show-me"><summary>A hint for the moving cards</summary>
+        <div class="code"><pre>@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transition: none;
+    transform: none;
+  }
+}</pre></div>
+        <p>It goes at the end of <code>PetCard.module.scss</code>. To test it, open the command menu in the developer tools with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>, and type "reduced motion".</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Week 6. Happy Paws has styles that stay put, one place for its colors, and it works for far more people than it did on Monday.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> At 375 pixels, the menu isn't broken, no text touches the edge, and nothing scrolls sideways.</label></li>
+        <li><label><input type="checkbox"> You can reach and use everything with only the keyboard, and always see where you are.</label></li>
+        <li><label><input type="checkbox"> The buttons on a pet card say which pet they're for.</label></li>
+        <li><label><input type="checkbox"> Errors have <code>role="alert"</code>.</label></li>
+        <li><label><input type="checkbox"> Lighthouse gives the pets page 100 for accessibility.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Work on phones and for everyone"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 6 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Hand in a screenshot of your Lighthouse score for the pets page.</li>
+          <li>Write one or two sentences: what's one thing Lighthouse can't find, and how would you find it?</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> the <a href="w6-project.html">Week 6 Project</a> opens now. You'll give your own site a new look that works for everyone. It uses something from every day this week, and it's due Sunday night. You'll also show it in your Week 6 Badge Interview.</p>
+      <div class="links">
+        <a class="lk" href="https://www.w3.org/WAI/test-evaluate/preliminary/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Easy Checks</span><span class="lk-host">w3.org</span></span><p class="lk-desc">Simple accessibility tests that anyone can do</p></a>
+        <a class="lk" href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Contrast Checker</span><span class="lk-host">webaim.org</span></span><p class="lk-desc">Type two colors, and see if they're easy to read together</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Using media queries</span><span class="lk-host">developer.mozilla.org</span></span><p class="lk-desc">Everything you can ask about a screen</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4, Day 3 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 4 <span aria-hidden="true">&rsaquo;</span> Day 3</p>
+
+  <div class="lesson" data-lesson="w4-d3.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 4, Day 3: Data from User Input</h1>
+      <p class="lede">So far, your fetches always ask for the same thing. Today the user decides. Click any breed in the Breed guide, and Happy Paws fetches photos of that breed. Click another, and it fetches again.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>building an API address from a value, with a template string</li>
+        <li>an effect that runs again when a prop changes</li>
+        <li>the difference between filtering data you have and asking the server for more</li>
+        <li>a <strong>cleanup function</strong>, so an old answer can't replace a new one</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>a race condition</strong>: two jobs run at the same time, and the result depends on which one finishes first. Requests over the internet don't always come back in the order you sent them.</li>
+      </ul>
+      <p>There are 13 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="A New Breed">
+      <h2>A New Breed</h2>
+      <p>Today you'll make a component that gets a breed as a prop, and fetches its photos in an effect:</p>
+      <pre class="out">function BreedPhotos({ breed }) {
+  useEffect(() =&gt; {
+    // fetch photos of breed
+  }, [breed]);
+  ...
+}</pre>
+      <p><strong>Predict:</strong> it's showing pugs. Then its <code>breed</code> prop changes to <code>"husky"</code>. What happens?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Nothing. The effect already ran</button>
+        <button type="button" class="choice">The effect runs again, and fetches husky photos</button>
+        <button type="button" class="choice">React throws the component away, and the page goes blank</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>breed</code> is in the dependency list, so when it changes, the effect runs again. It's Monday's <strong>Another dog</strong> button, with a breed instead of a number.</p>
+      </div>
+    </section>
+
+    <section class="step" id="look-at-api" data-kind="Do This" data-title="One Address per Breed">
+      <h2>One Address per Breed</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know how to ask the Dog API for one breed's photos.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Open these two addresses in new tabs, and compare them:</p>
+        <ul>
+          <li><a href="https://dog.ceo/api/breed/pug/images/random/4" target="_blank" rel="noopener"><code>https://dog.ceo/api/breed/pug/images/random/4</code></a></li>
+          <li><a href="https://dog.ceo/api/breed/husky/images/random/4" target="_blank" rel="noopener"><code>https://dog.ceo/api/breed/husky/images/random/4</code></a></li>
+        </ul>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Each one sends back an array of 4 photo addresses, of that breed only. The breed is part of the address, and so is the number of photos.</p>
+        <p>Now change <code>pug</code> to <code>pugg</code> in the address bar:</p>
+        <pre class="out">{&quot;status&quot;:&quot;error&quot;,&quot;message&quot;:&quot;Breed not found (main breed does not exist)&quot;,&quot;code&quot;:404}</pre>
+      </div>
+      <p>To fetch the breed someone picked, your code has to build this address from their choice. A template string does it: <code>`https://dog.ceo/api/breed/${breed}/images/random/4`</code>.</p>
+    </section>
+
+    <section class="step" id="pick" data-kind="Do This" data-title="Pick a Breed">
+      <h2>Pick a Breed</h2>
+      <p>First, make the pills clickable, and remember which one was picked.</p>
+      <div class="goal"><span class="label">Goal</span><p>Clicking a breed fills its pill in teal, and the guide says which one you picked.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Start your project:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+code .
+npm run dev</pre></div>
+        <ol start="2"><li>In <code>BreedList.jsx</code>, add a state for the picked breed, under <code>search</code>. <code>null</code> means nothing is picked yet:</li></ol>
+        <div class="code"><pre>const [selected, setSelected] = useState(null);</pre></div>
+        <ol start="3"><li>Replace the <code>&lt;li&gt;</code> inside the <code>map</code> with a button inside it:</li></ol>
+        <div class="code"><pre>&lt;li key={breed}&gt;
+  &lt;button
+    className={breed === selected ? &quot;breed-pill selected&quot; : &quot;breed-pill&quot;}
+    onClick={() =&gt; setSelected(breed)}
+  &gt;
+    {breed}
+  &lt;/button&gt;
+&lt;/li&gt;</pre></div>
+        <ol start="4"><li>Right under the search box's closing <code>&lt;/div&gt;</code>, add:</li></ol>
+        <div class="code"><pre>{selected ? (
+  &lt;p&gt;You picked {selected}.&lt;/p&gt;
+) : (
+  &lt;p className=&quot;notice&quot;&gt;Pick a breed to see photos.&lt;/p&gt;
+)}</pre></div>
+        <ol start="5"><li>In <code>BreedList.css</code>, delete the <code>.breed-list li</code> rule, and add these instead:</li></ol>
+        <div class="code"><pre>.breed-pill {
+  padding: 4px 12px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: #0f766e;
+  font: inherit;
+  cursor: pointer;
+}
+
+.breed-pill:hover {
+  border-color: #0d9488;
+}
+
+.breed-pill.selected {
+  background: #0d9488;
+  color: white;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The guide says <strong>Pick a breed to see photos.</strong> Click <strong>pug</strong>: its pill fills in teal, and the guide says <strong>You picked pug.</strong> Click another: only that one is filled.</p></div>
+      <ul>
+        <li>It's a <code>&lt;button&gt;</code>, not a clickable <code>&lt;li&gt;</code>, so people who use a keyboard can reach it with <kbd>Tab</kbd> and press it with <kbd>Enter</kbd>.</li>
+        <li><code>border: 2px solid transparent</code> keeps a space for the hover border, so the pills don't jump when it appears.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="breed-photos" data-kind="Do This" data-title="Fetch the Picked Breed">
+      <h2>Fetch the Picked Breed</h2>
+      <div class="goal"><span class="label">Goal</span><p>Picking a breed shows 4 photos of it, with loading and error messages.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>src/components</code>, make <code>BreedPhotos.css</code>:</li></ol>
+        <div class="code"><pre>.breed-photos {
+  margin-bottom: 16px;
+}
+
+.photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.breed-photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}</pre></div>
+        <ol start="2"><li>Make <code>BreedPhotos.jsx</code>:</li></ol>
+        <div class="code"><pre>import { useState, useEffect } from &quot;react&quot;;
+import &quot;./BreedPhotos.css&quot;;
+
+function BreedPhotos({ breed }) {
+  const [photos, setPhotos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    async function loadPhotos() {
+      setLoading(true);
+      setError(null);
+      try {
+        const url = `https://dog.ceo/api/breed/${breed}/images/random/4`;
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`Status ${response.status}`);
+        }
+        const data = await response.json();
+        setPhotos(data.message);
+      } catch (err) {
+        console.error(err);
+        setError(`Sorry, no ${breed} photos right now.`);
+      }
+      setLoading(false);
+    }
+    loadPhotos();
+  }, [breed]);
+
+  return (
+    &lt;div className=&quot;breed-photos&quot;&gt;
+      &lt;h3&gt;Photos of {breed}&lt;/h3&gt;
+      {loading &amp;&amp; &lt;p className=&quot;notice loading&quot;&gt;Loading photos...&lt;/p&gt;}
+      {error &amp;&amp; &lt;p className=&quot;notice error&quot;&gt;{error}&lt;/p&gt;}
+      {!loading &amp;&amp; !error &amp;&amp; (
+        &lt;div className=&quot;photo-row&quot;&gt;
+          {photos.map((photo) =&gt; (
+            &lt;img
+              key={photo}
+              className=&quot;breed-photo&quot;
+              src={photo}
+              alt={breed}
+            /&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default BreedPhotos;</pre></div>
+        <ol start="3"><li>In <code>BreedList.jsx</code>, import it:</li></ol>
+        <div class="code"><pre>import BreedPhotos from &quot;./BreedPhotos.jsx&quot;;</pre></div>
+        <ol start="4"><li>Replace <code>&lt;p&gt;You picked {selected}.&lt;/p&gt;</code> with:</li></ol>
+        <div class="code"><pre>&lt;BreedPhotos breed={selected} /&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Click <strong>pug</strong>: <strong>Photos of pug</strong>, a spinner, then 4 pugs. Click <strong>husky</strong>: the spinner again, then 4 huskies.</p></div>
+      <ul>
+        <li><code>setLoading(true)</code> and <code>setError(null)</code> come first, because this effect runs again for every new breed. Each fetch starts fresh.</li>
+        <li>The photo addresses are all different, so each one works as a <code>key</code>.</li>
+        <li>A breed with only a few photos sends back fewer than 4. That's fine: <code>map</code> shows however many there are.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="local-or-server" data-kind="Quiz" data-title="Filtering, or Asking the Server?">
+      <h2>Filtering, or Asking the Server?</h2>
+      <p>Here's what happens when you click a breed:</p>
+      <pre class="out">click husky
+  -&gt; setSelected(&quot;husky&quot;)        BreedList draws again
+  -&gt; &lt;BreedPhotos breed=&quot;husky&quot;&gt;   the breed prop changed
+  -&gt; the effect runs again        because [breed] changed
+  -&gt; fetch(.../breed/husky/...)
+  -&gt; setPhotos(...)               BreedPhotos draws the photos</pre>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open the <strong>Network</strong> tab, and click <strong>Fetch/XHR</strong>. Click <strong>Clear network log</strong>, the circle with a line through it.</li>
+          <li>Type <strong>hu</strong> in <strong>Find a breed</strong>. Then click <strong>husky</strong>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Typing adds no requests at all. Clicking <strong>husky</strong> adds a <strong>4</strong> request: that's the end of <code>.../husky/images/random/4</code>. On the very first breed you click, you see it twice: that's Strict Mode again.</p></div>
+      <p><strong>Quiz:</strong> why does typing in <strong>Find a breed</strong> send no requests?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">The breed list is already in state. <code>filter</code> just picks from it, right in the browser</button>
+        <button type="button" class="choice">The browser saves up the letters and sends them all at once</button>
+        <button type="button" class="choice">Search boxes can't send requests</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>All 112 breeds arrived once, when the guide loaded. Searching only changes which of them you show. The photos are different: they aren't in the browser yet, so each breed needs a new request. Ask the server only for what you don't already have.</p>
+      </div>
+    </section>
+
+    <section class="step" id="break-race" data-kind="Break It" data-title="Break It on Purpose: The Slow Chihuahua">
+      <h2>Break It on Purpose: The Slow Chihuahua</h2>
+      <p>On a real connection, answers take different amounts of time. Make that happen on purpose: wait a random time, up to 3 seconds, before each fetch.</p>
+      <div class="goal"><span class="label">Goal</span><p>You see an old answer arrive last and win.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>BreedPhotos.jsx</code>, add this line inside <code>loadPhotos</code>, right above <code>try {</code>:</li>
+        </ol>
+        <div class="code"><pre>await new Promise((resolve) =&gt; setTimeout(resolve, Math.random() * 3000));</pre></div>
+        <ol start="2">
+          <li>Type <strong>hu</strong> in <strong>Find a breed</strong>, so only five breeds are left, including <strong>chihuahua</strong> and <strong>husky</strong>.</li>
+          <li>Click <strong>chihuahua</strong>, then right away <strong>husky</strong>. Wait for the photos. Do it four or five times.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Some of the time, the heading says <strong>Photos of husky</strong>, the husky pill is filled in, and the photos are <strong>chihuahuas</strong>.</p>
+        <p>Both fetches were running at once. When the chihuahua answer was the slower one, it arrived last, and its <code>setPhotos</code> replaced the huskies. Nothing told it that nobody wants chihuahuas anymore.</p>
+      </div>
+      <p>Keep the random wait for the next step.</p>
+    </section>
+
+    <section class="step" id="cleanup" data-kind="Do This" data-title="Fix It with a Cleanup">
+      <h2>Fix It with a Cleanup</h2>
+      <p>An effect can give back a <strong>cleanup function</strong>. React runs it right before the effect runs again. Use it to tell the old fetch: "ignore your answer".</p>
+      <div class="goal"><span class="label">Goal</span><p>The photos always match the heading, however slow the answers are.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Replace the whole <code>useEffect</code> in <code>BreedPhotos.jsx</code> with this one. The random wait is still in it:</li></ol>
+        <div class="code"><pre>useEffect(() =&gt; {
+  let ignore = false;
+
+  async function loadPhotos() {
+    setLoading(true);
+    setError(null);
+    await new Promise((resolve) =&gt; setTimeout(resolve, Math.random() * 3000));
+    try {
+      const url = `https://dog.ceo/api/breed/${breed}/images/random/4`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Status ${response.status}`);
+      }
+      const data = await response.json();
+      if (ignore) return;
+      setPhotos(data.message);
+    } catch (err) {
+      if (ignore) return;
+      console.error(err);
+      setError(`Sorry, no ${breed} photos right now.`);
+    }
+    setLoading(false);
+  }
+
+  loadPhotos();
+  return () =&gt; {
+    ignore = true;
+  };
+}, [breed]);</pre></div>
+        <ol start="2"><li>Try chihuahua, then husky, five times again.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Every time: <strong>Photos of husky</strong>, and huskies.</p></div>
+      <p class="break-note"><strong>Now clean up:</strong> delete the random-wait line. The cleanup stays.</p>
+    </section>
+
+    <section class="step" id="how-cleanup" data-kind="Quiz" data-title="How the Cleanup Works">
+      <h2>How the Cleanup Works</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Moment</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>You click <strong>chihuahua</strong></td><td>The effect runs with <code>breed</code> = <code>"chihuahua"</code>. It makes its own <code>ignore</code>, set to <code>false</code>, and starts fetching.</td></tr>
+          <tr><td>You click <strong>husky</strong></td><td><code>breed</code> changed, so before the effect runs again, React runs the chihuahua run's cleanup: the chihuahua <code>ignore</code> becomes <code>true</code>. Then a new run starts for husky, with a new <code>ignore</code> of its own.</td></tr>
+          <tr><td>The chihuahua answer arrives</td><td>Its <code>ignore</code> is <code>true</code>, so <code>if (ignore) return;</code> stops it before <code>setPhotos</code>.</td></tr>
+          <tr><td>The husky answer arrives</td><td>Its <code>ignore</code> is still <code>false</code>, so its photos are shown.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Each run of the effect has its own <code>ignore</code>, and its own cleanup that can reach it. That's how the chihuahua cleanup can switch off the chihuahua fetch without touching the husky one.</p>
+      <p><strong>Quiz:</strong> when does React run an effect's cleanup?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">Right after the fetch finishes</button>
+        <button type="button" class="choice">Only when the page is closed</button>
+        <button type="button" class="choice">Before the effect runs again, and when the component leaves the page</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The cleanup belongs to one run of the effect. It runs when that run is out of date: when a dependency changes, or when the component is removed. On Thursday, moving to another page removes components, so this matters even more.</p>
+      </div>
+      <details class="learn-more"><summary>So that's why Strict Mode runs effects twice</summary>
+        <p>In development, Strict Mode runs your effect, then its cleanup, then the effect again, as if the component left and came straight back. With the cleanup, the first run's answer is ignored, and only one set of photos is shown. An effect that still works after this test is safe when people really do leave and come back.</p>
+      </details>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Build the Address">
+      <h2>Practice: Build the Address</h2>
+      <p>Plain JavaScript: a template string with two values in it.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>photosUrl(breed, count)</code> gives back the Dog API address for <code>count</code> random photos of <code>breed</code>.</p></div>
+      <pre class="out">photosUrl(&quot;pug&quot;, 4)
+// gives back &quot;https://dog.ceo/api/breed/pug/images/random/4&quot;
+
+photosUrl(&quot;husky&quot;, 8)
+// gives back &quot;https://dog.ceo/api/breed/husky/images/random/8&quot;</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;photosUrl(\&quot;pug\&quot;, 4)&quot;, &quot;show&quot;: &quot;\&quot;https://dog.ceo/api/breed/pug/images/random/4\&quot;&quot;, &quot;want&quot;: &quot;https://dog.ceo/api/breed/pug/images/random/4&quot;}, {&quot;call&quot;: &quot;photosUrl(\&quot;husky\&quot;, 8)&quot;, &quot;show&quot;: &quot;\&quot;https://dog.ceo/api/breed/husky/images/random/8\&quot;&quot;, &quot;want&quot;: &quot;https://dog.ceo/api/breed/husky/images/random/8&quot;}, {&quot;call&quot;: &quot;photosUrl(\&quot;beagle\&quot;, 2)&quot;, &quot;show&quot;: &quot;\&quot;https://dog.ceo/api/breed/beagle/images/random/2\&quot;&quot;, &quot;want&quot;: &quot;https://dog.ceo/api/breed/beagle/images/random/2&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">const photosUrl = (breed, count) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Start from the address in your <code>BreedPhotos</code>. Use backticks, not quotes, and replace the <code>4</code> at the end with <code>${count}</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: An Effect with a Cleanup">
+      <h2>Puzzle: An Effect with a Cleanup</h2>
+      <p>These lines make an effect that ignores out-of-date answers. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>useEffect(() =&gt; {</code></li>
+        <li><code>  let ignore = false;</code></li>
+        <li><code>  async function loadPhotos() {</code></li>
+        <li><code>    // fetch, then: if (ignore) return;</code></li>
+        <li><code>  }</code></li>
+        <li><code>  loadPhotos();</code></li>
+        <li><code>  return () =&gt; {</code></li>
+        <li><code>    ignore = true;</code></li>
+        <li><code>  };</code></li>
+        <li><code>}, [breed]);</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: How Many Photos?">
+      <h2>Challenge: How Many Photos?</h2>
+      <p>Let the user choose how many photos to fetch, too. That's a second value the effect depends on.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <strong>How many?</strong> menu under the heading, with 2, 4 and 8. Changing it fetches that many photos of the same breed.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Copy your <code>photosUrl</code> into <code>BreedPhotos.jsx</code>, above the component.</li>
+          <li>Add a <code>count</code> state to <code>BreedPhotos</code>, starting at <code>4</code>.</li>
+          <li>Add a <code>&lt;select&gt;</code> with three <code>&lt;option&gt;</code>s, whose value lives in <code>count</code>, like the kind menu on Week 3, Day 5.</li>
+          <li>Fetch <code>photosUrl(breed, count)</code>, and add <code>count</code> to the dependency list.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Pick <strong>pug</strong>, then choose <strong>8</strong>: 8 pugs. Pick <strong>dalmatian</strong>: the menu still says 8, but you see only 2 photos, because that's all the Dog API has.</p></div>
+      <details class="show-me"><summary>A hint for the menu's value</summary>
+        <p>A <code>&lt;select&gt;</code> gives you a string, like the age box on Week 3, Day 3. Turn it into a number: <code>setCount(Number(event.target.value))</code>.</p>
+      </details>
+      <details class="show-me"><summary>A hint for the dependency list</summary>
+        <p>Put both values in, separated by a comma: <code>}, [breed, count]);</code>. The effect runs again when either one changes.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>The user is in charge now. They pick a breed, and Happy Paws builds the right address, fetches it, and shows the answer, even when answers come back in the wrong order.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> Clicking a breed fills in its pill and shows its photos, with a spinner first.</label></li>
+        <li><label><input type="checkbox"> Clicking another breed fetches again, and the photos always match the heading.</label></li>
+        <li><label><input type="checkbox"> The effect in <code>BreedPhotos</code> has <code>[breed]</code> in its dependency list, and gives back a cleanup function.</label></li>
+        <li><label><input type="checkbox"> The random-wait line is gone.</label></li>
+        <li><label><input type="checkbox"> The console has no errors.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Pick a breed"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 4 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy all of <code>BreedPhotos.jsx</code>, and paste it into the Moodle answer box.</li>
+          <li>Under it, write one sentence: what would go wrong without the cleanup function?</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>How does the effect know to fetch again when someone picks a new breed?</summary><p><code>breed</code> is in its dependency list. When the prop changes, React runs the effect again.</p></details>
+      <details class="show-me"><summary>Why doesn't the breed search need a fetch?</summary><p>All the breed names are already in state. The search only filters them in the browser. The photos aren't there yet, so they need a request.</p></details>
+      <details class="show-me"><summary>What does <code>return () =&gt; { ignore = true; }</code> do?</summary><p>It's the cleanup. React runs it before the effect runs again, and it tells the old fetch to throw its answer away.</p></details>
+      <p><strong>Tomorrow:</strong> Happy Paws gets more than one page. You'll add React Router, a menu, and links that show which page you're on.</p>
+      <div class="links">
+        <a class="lk" href="https://react.dev/learn/synchronizing-with-effects#fetching-data" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Fetching data in an effect</span><span class="lk-host">react.dev</span></span><p class="lk-desc">The ignore cleanup, from the React docs</p></a>
+        <a class="lk" href="https://react.dev/learn/lifecycle-of-reactive-effects" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Lifecycle of reactive effects</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Why an effect runs again when a prop changes</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Template literals</span><span class="lk-host">developer.mozilla.org</span></span><p class="lk-desc">Putting values inside a string with ${}</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

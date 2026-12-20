@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Day 5 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 2 <span aria-hidden="true">&rsaquo;</span> Day 5</p>
+
+  <div class="lesson" data-lesson="w2-d5.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 2, Day 5: Images and Inline Styles</h1>
+      <p class="lede">An adoption site needs photos. Today every pet gets a picture, the header gets a logo, and each card's border color matches the kind of pet.</p>
+      <p>Then you'll look back at the whole week, and the Week 2 Project opens.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>the <code>public</code> folder, for files the browser asks for by path</li>
+        <li><code>import</code> for images, so Vite looks after the file for you</li>
+        <li><code>alt</code> text, and why every image needs it</li>
+        <li>the <code>style</code> prop, for styles that come from data</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>accessibility</strong>: a page should work for everyone, including people who can't see the images. Some people use a <strong>screen reader</strong>, a program that reads the page out loud.</li>
+      </ul>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Which Path Works?">
+      <h2>Which Path Works?</h2>
+      <p>In a Vite project, the files in the <code>public</code> folder are copied as they are, to the top of the website. Biscuit's photo will be at <code>happy-paws/public/pets/biscuit.svg</code>.</p>
+      <p><strong>Predict:</strong> which <code>src</code> shows his photo?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice"><code>"/public/pets/biscuit.svg"</code></button>
+        <button type="button" class="choice"><code>"/pets/biscuit.svg"</code></button>
+        <button type="button" class="choice"><code>"happy-paws/public/pets/biscuit.svg"</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Leave out <code>public</code>. Whatever is inside <code>public</code> is served from the top of the site, the <code>/</code>. So <code>public/pets/biscuit.svg</code> is at <code>/pets/biscuit.svg</code>, both on <code>npm run dev</code> and after <code>npm run build</code>.</p>
+      </div>
+    </section>
+
+    <section class="step" id="get-photos" data-kind="Do This" data-title="Get the Pet Photos">
+      <h2>Get the Pet Photos</h2>
+      <p>The shelter's photographer sent a zip file with a picture of every pet, and a paw logo.</p>
+      <div class="goal"><span class="label">Goal</span><p>Six pet pictures in <code>public/pets</code>, and the paw in <code>src/assets</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Download the pictures: <a href="downloads/happy-paws-images.zip" download>happy-paws-images.zip</a></li>
+          <li>Unzip it. On Windows, right-click the file and choose <strong>Extract All</strong>. On a Mac, double-click it.</li>
+          <li>Inside there's a <code>pets</code> folder and a <code>paw.svg</code>. Drag the <code>pets</code> folder into your project's <code>public</code> folder.</li>
+          <li>Drag <code>paw.svg</code> into <code>src/assets</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>In VS Code's Explorer you can see <code>public/pets/biscuit.svg</code> and five more, and <code>src/assets/paw.svg</code>. With <code>npm run dev</code> running, go to <code>http://localhost:5173/pets/biscuit.svg</code> in the browser: Biscuit's picture fills the tab.</p></div>
+      <details class="learn-more"><summary>What's an <code>.svg</code>?</summary>
+        <p>A picture made of shapes, written as text. Open <code>biscuit.svg</code> in VS Code and you'll see circles and colors. SVGs stay sharp at any size and are tiny. Photos from a camera are usually <code>.jpg</code> or <code>.png</code>, and they work the same way in today's lesson.</p>
+      </details>
+    </section>
+
+    <section class="step" id="show-photo" data-kind="Do This" data-title="A Photo on Every Card">
+      <h2>A Photo on Every Card</h2>
+      <p>The photo's path is data about the pet, so it goes in <code>pets.js</code> with everything else.</p>
+      <div class="goal"><span class="label">Goal</span><p>Every card shows its pet's picture.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>pets.js</code>, add a <code>photo</code> to each pet. The whole file now looks like this:</li></ol>
+        <div class="code"><pre>export const pets = [
+  { id: 1, name: &quot;Biscuit&quot;, kind: &quot;Dog&quot;, age: 3, about: &quot;Loves fetch and belly rubs.&quot;, fee: 50, adopted: false, interested: 3, photo: &quot;/pets/biscuit.svg&quot; },
+  { id: 2, name: &quot;Mochi&quot;, kind: &quot;Cat&quot;, age: 2, about: &quot;Naps in sunny windows.&quot;, fee: 35, adopted: true, interested: 0, photo: &quot;/pets/mochi.svg&quot; },
+  { id: 3, name: &quot;Pepper&quot;, kind: &quot;Rabbit&quot;, age: 4, about: &quot;Gentle, and loves carrots.&quot;, adopted: false, interested: 1, photo: &quot;/pets/pepper.svg&quot; },
+  { id: 4, name: &quot;Ziggy&quot;, kind: &quot;Dog&quot;, age: 7, about: &quot;A calm old gentleman.&quot;, adopted: false, interested: 0, photo: &quot;/pets/ziggy.svg&quot; },
+  { id: 5, name: &quot;Luna&quot;, kind: &quot;Cat&quot;, age: 5, about: &quot;Talks a lot. Loves laps.&quot;, fee: 35, adopted: true, interested: 0, photo: &quot;/pets/luna.svg&quot; },
+  { id: 6, name: &quot;Sprout&quot;, kind: &quot;Guinea pig&quot;, age: 2, about: &quot;Squeaks when you open the fridge.&quot;, adopted: false, interested: 2, photo: &quot;/pets/sprout.svg&quot; },
+];</pre></div>
+        <ol start="2"><li>In <code>App.jsx</code>, pass it into <code>PetCard</code>. Add this under <code>interested={pet.interested}</code>:</li></ol>
+        <div class="code"><pre>photo={pet.photo}</pre></div>
+        <ol start="3"><li>In <code>PetCard</code>, add <code>photo</code> to the props, and add this as the first line inside the card's <code>&lt;div&gt;</code>:</li></ol>
+        <div class="code"><pre>&lt;img className=&quot;pet-photo&quot; src={photo} alt={`${name} the ${kind}`} /&gt;</pre></div>
+        <ol start="4"><li>At the bottom of <code>PetCard.css</code>, add:</li></ol>
+        <div class="code"><pre>.pet-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 8px;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>A picture at the top of all six cards, in the same size of box, with the badge underneath on Mochi and Luna.</p></div>
+      <ul>
+        <li><code>&lt;img /&gt;</code> closes itself, like a component with nothing inside.</li>
+        <li><code>src={photo}</code>: the path comes from a prop, with <code>{ }</code> like any JavaScript.</li>
+        <li><code>alt</code> is made with a template literal, so it says <strong>Biscuit the Dog</strong>, <strong>Mochi the Cat</strong> and so on.</li>
+        <li><code>object-fit: contain</code> fits the whole picture inside the box without stretching it.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-path" data-kind="Break It" data-title="Break It on Purpose: A Wrong Path">
+      <h2>Break It on Purpose: A Wrong Path</h2>
+      <div class="goal"><span class="label">Goal</span><p>You can spot a broken image, and find out why.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>pets.js</code>, misspell Pepper's photo: <code>"/pets/peper.svg"</code>. Save.</li>
+          <li>Open the console with <kbd>F12</kbd>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Pepper's card shows a little broken picture icon and the words <strong>Pepper the Rabbit</strong>. That's the <code>alt</code> text, shown when the picture can't load. The console shows no error, so a wrong path is easy to miss: look at every card.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> change it back to <code>"/pets/pepper.svg"</code>. If a picture won't show, compare the path with the file name in the Explorer, letter by letter. Capital letters matter once the site is online, so keep file names lowercase.</p>
+      <details class="learn-more"><summary>What if I put <code>/public</code> in the path?</summary>
+        <p>Try <code>"/public/pets/biscuit.svg"</code>. The picture still shows on <code>npm run dev</code>, but the terminal running Vite prints:</p>
+        <pre class="out">Files in the public directory are served at the root path.
+Instead of /public/pets/biscuit.svg, use /pets/biscuit.svg.</pre>
+        <p>Then run <code>npm run build</code> and <code>npm run preview</code>: Biscuit's picture is broken. The built site in <code>dist</code> has a <code>pets</code> folder but no <code>public</code> folder. Always check the terminal, and change it back to <code>"/pets/biscuit.svg"</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="alt" data-kind="Quiz" data-title="Good alt Text">
+      <h2>Good alt Text</h2>
+      <p>A screen reader reads the <code>alt</code> text out loud in place of the picture. Search engines read it too. Good <code>alt</code> text says what someone who can't see the picture would want to know.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Image</th><th>alt</th></tr></thead>
+        <tbody>
+          <tr><td>Shows something, like a pet's photo</td><td>Describe it: <code>alt="Biscuit the Dog"</code></td></tr>
+          <tr><td>Only decoration, like a logo next to the site's name</td><td>Empty: <code>alt=""</code>. The screen reader skips it.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Leaving <code>alt</code> out completely is the one wrong choice: some screen readers read out the file name instead, like "biscuit dot svg".</p>
+      <p><strong>Quiz:</strong> which is the best <code>alt</code> for Biscuit's photo on his card?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice"><code>alt="image"</code></button>
+        <button type="button" class="choice"><code>alt="biscuit.svg"</code></button>
+        <button type="button" class="choice"><code>alt="Biscuit the Dog"</code></button>
+        <button type="button" class="choice">No <code>alt</code> at all</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>It says who's in the picture. "image" and a file name tell the listener nothing, and no <code>alt</code> at all may get the file name read out. Don't start with "picture of": the screen reader already says it's an image.</p>
+      </div>
+    </section>
+
+    <section class="step" id="import-image" data-kind="Do This" data-title="Import an Image: The Paw Logo">
+      <h2>Import an Image: The Paw Logo</h2>
+      <p>There's a second way to use an image: <code>import</code> it, like a component. Vite then looks after the file for you.</p>
+      <div class="goal"><span class="label">Goal</span><p>A white paw logo above the shelter's name.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>At the top of <code>Header.jsx</code>, add:</li></ol>
+        <div class="code"><pre>import paw from &quot;../assets/paw.svg&quot;;</pre></div>
+        <ol start="2"><li>Add this as the first line inside the <code>&lt;header&gt;</code>:</li></ol>
+        <div class="code"><pre>&lt;img className=&quot;logo&quot; src={paw} alt=&quot;&quot; /&gt;</pre></div>
+        <ol start="3"><li>At the bottom of <code>Header.css</code>, add:</li></ol>
+        <div class="code"><pre>.logo {
+  width: 48px;
+  height: 48px;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>A white paw above <strong>Happy Paws Shelter</strong>. The heading already says the name, so the logo is decoration, and its <code>alt</code> is empty.</p></div>
+      <ul>
+        <li><code>../assets/paw.svg</code>: <code>..</code> goes up from <code>components</code> to <code>src</code>, then into <code>assets</code>.</li>
+        <li><code>paw</code> is a string with the image's address in it. You don't write the address, Vite does.</li>
+      </ul>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th><code>public</code> folder</th><th><code>import</code> from <code>src</code></th></tr></thead>
+        <tbody>
+          <tr><td>How</td><td>A path in a string: <code>"/pets/biscuit.svg"</code></td><td><code>import paw from "../assets/paw.svg"</code></td></tr>
+          <tr><td>If the file is missing</td><td>A broken picture, and no error</td><td>An error in the browser, with the file and line</td></tr>
+          <tr><td>Good for</td><td>Lots of files named in data, like one photo per pet</td><td>A few images the code always uses, like a logo</td></tr>
+        </tbody>
+      </table></div>
+      <details class="learn-more"><summary>Where did the paw go in <code>npm run build</code>?</summary>
+        <p>Run <code>npm run build</code> and look in <code>dist/assets</code>: there's no paw file. The paw is under 4 KB, so Vite put it right inside the JavaScript as a <code>data:</code> address, which saves the browser a download. A bigger image gets its own file with a hash in its name, like the JavaScript does. The pet photos are in <code>dist/pets</code>, copied from <code>public</code> as they are.</p>
+      </details>
+    </section>
+
+    <section class="step" id="style-prop" data-kind="Do This" data-title="Styles from Data: The style Prop">
+      <h2>Styles from Data: The style Prop</h2>
+      <p>CSS classes are best for most styling. But sometimes the style depends on the data, like a different color for each kind of pet. For that, React has the <code>style</code> prop.</p>
+      <div class="goal"><span class="label">Goal</span><p>Dogs have orange borders, cats purple, the rabbit pink and the guinea pig green.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PetCard.jsx</code>, above the <code>PetCard</code> function, add an object of colors:</li></ol>
+        <div class="code"><pre>const kindColors = {
+  Dog: &quot;#d97706&quot;,
+  Cat: &quot;#7c3aed&quot;,
+  Rabbit: &quot;#db2777&quot;,
+  &quot;Guinea pig&quot;: &quot;#16a34a&quot;,
+};</pre></div>
+        <ol start="2"><li>Give the card's outer <code>&lt;div&gt;</code> a <code>style</code> prop:</li></ol>
+        <div class="code"><pre>&lt;div
+  className={adopted ? &quot;pet-card adopted&quot; : &quot;pet-card&quot;}
+  style={{ borderColor: kindColors[kind] }}
+&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Biscuit and Ziggy have orange borders, Mochi and Luna purple, Pepper pink and Sprout green.</p></div>
+      <ul>
+        <li><code>style</code> takes an <strong>object</strong>. The outer <code>{ }</code> means "JavaScript here". The inner <code>{ }</code> is the object.</li>
+        <li>CSS names become camelCase: <code>border-color</code> is written <code>borderColor</code>.</li>
+        <li><code>kindColors[kind]</code> looks up the color with square brackets, because <code>kind</code> is a variable. <code>"Guinea pig"</code> has a space, so it needs quotes in the object.</li>
+        <li>A style written on the tag wins over the class, so <code>borderColor</code> replaces the teal from <code>.pet-card</code>.</li>
+      </ul>
+      <details class="learn-more"><summary>Numbers in a style object</summary>
+        <p>A plain number means pixels: <code>style={{ padding: 24 }}</code> is the same as <code>padding: 24px</code>. For other units, use a string: <code>{ width: "50%" }</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-style" data-kind="Break It" data-title="Break It on Purpose: CSS in a String">
+      <h2>Break It on Purpose: CSS in a String</h2>
+      <p>In HTML, <code>style</code> is a string. In JSX, it isn't. Everyone tries the HTML way at least once.</p>
+      <div class="goal"><span class="label">Goal</span><p>You recognize the error when <code>style</code> gets a string.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Change the card's <code>style</code> to the HTML way, save, and open the console:</p>
+        <div class="code"><pre>style=&quot;border-color: red&quot;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The page goes blank, and the console says:</p>
+        <pre class="out">The `style` prop expects a mapping from style properties to values,
+not a string. For example, style={{marginRight: spacing + &#x27;em&#x27;}}
+when using JSX.
+
+An error occurred in the &lt;div&gt; component.</pre>
+        <p>"A mapping from style properties to values" means an object.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put back <code>style={{ borderColor: kindColors[kind] }}</code>. Two pairs of curly braces, and camelCase names.</p>
+      <details class="learn-more"><summary>What about <code>{{ "border-color": "red" }}</code>?</summary>
+        <p>That's an object, so the page doesn't crash. The border even turns red. But the console warns: <code>Unsupported style property border-color. Did you mean borderColor?</code> Use camelCase, and the warning goes away.</p>
+      </details>
+    </section>
+
+    <section class="step" id="class-or-style" data-kind="Quiz" data-title="className or style?">
+      <h2>className or style?</h2>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th><code>className</code> and a CSS file</th><th><code>style</code> prop</th></tr></thead>
+        <tbody>
+          <tr><td>Written as</td><td><code>className="pet-card"</code></td><td><code>style={{ borderColor: "red" }}</code></td></tr>
+          <tr><td>Can do</td><td>Everything CSS can: <code>:hover</code>, <code>.pet-card h2</code>, screen sizes</td><td>Only this one tag. No <code>:hover</code>.</td></tr>
+          <tr><td>Use it for</td><td>Almost everything</td><td>A value that comes from data, like a color per pet</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Quiz:</strong> every pet's name should turn teal when the mouse is over the card. Which should you use?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">A CSS rule in <code>PetCard.css</code>, like <code>.pet-card:hover h2</code></button>
+        <button type="button" class="choice">A <code>style</code> prop on the <code>&lt;h2&gt;</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>It's the same for every pet, and it needs <code>:hover</code>, which the <code>style</code> prop can't do. Reach for <code>style</code> only when the value comes from data.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: A Photo Path from a Name">
+      <h2>Practice: A Photo Path from a Name</h2>
+      <p>New pets arrive every week. Instead of typing every path, a function could make it from the pet's name.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>photoPath(name)</code> gives back the path to that pet's photo in <code>public/pets</code>.</p></div>
+      <pre class="out">photoPath(&quot;Biscuit&quot;)   // gives back &quot;/pets/biscuit.svg&quot;
+photoPath(&quot;Luna&quot;)      // gives back &quot;/pets/luna.svg&quot;</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;photoPath(\&quot;Biscuit\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;/pets/biscuit.svg\&quot;&quot;, &quot;want&quot;: &quot;/pets/biscuit.svg&quot;}, {&quot;call&quot;: &quot;photoPath(\&quot;Luna\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;/pets/luna.svg\&quot;&quot;, &quot;want&quot;: &quot;/pets/luna.svg&quot;}, {&quot;call&quot;: &quot;photoPath(\&quot;PEPPER\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;/pets/pepper.svg\&quot;&quot;, &quot;want&quot;: &quot;/pets/pepper.svg&quot;, &quot;say&quot;: &quot;photoPath(\&quot;PEPPER\&quot;) should give back \&quot;/pets/pepper.svg\&quot;. The file names are all lowercase.&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">const photoPath = (name) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Use a template literal: <code>`/pets/${...}.svg`</code>. Inside the <code>${ }</code>, make the name lowercase with <code>name.toLowerCase()</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Component with a Picture">
+      <h2>Puzzle: A Component with a Picture</h2>
+      <p>These lines make a component that shows one pet's photo on a yellow background. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>function PetPhoto({ pet }) {</code></li>
+        <li><code>  return (</code></li>
+        <li><code>    &lt;section style={{ backgroundColor: "#fef3c7" }}&gt;</code></li>
+        <li><code>      &lt;img src={pet.photo} alt={pet.name} /&gt;</code></li>
+        <li><code>    &lt;/section&gt;</code></li>
+        <li><code>  );</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="review" data-kind="Review" data-title="Week 2 Review">
+      <h2>Week 2 Review</h2>
+      <p>Look at how far <code>happy-paws</code> has come this week. Every idea is in your project right now.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Day</th><th>You learned</th><th>Where it is in happy-paws</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Vite, transpiling, bundling, <code>npm run build</code></td><td><code>npm run dev</code> to work, <code>dist</code> after a build</td></tr>
+          <tr><td>2</td><td>Components, JSX, <code>className</code>, one CSS file per component</td><td><code>Header</code>, <code>Footer</code>, <code>PetCard</code> and their <code>.css</code> files</td></tr>
+          <tr><td>3</td><td>Props, destructuring, defaults, <code>children</code></td><td><code>fee = 25</code>, the <code>Card</code> boxes</td></tr>
+          <tr><td>4</td><td><code>map</code>, <code>key</code>, <code>&amp;&amp;</code>, <code>? :</code>, Flexbox</td><td>Six cards from <code>pets.js</code>, the badge, the rows</td></tr>
+          <tr><td>5</td><td>Images, <code>alt</code>, the <code>style</code> prop</td><td>The pet photos, the paw, the border colors</td></tr>
+        </tbody>
+      </table></div>
+      <p>Say each answer out loud first, then open it.</p>
+      <details class="show-me"><summary>Why does the browser need Vite to run your JSX?</summary><p>Browsers don't understand JSX. Vite transpiles it into plain JavaScript, and bundles your files together for <code>npm run build</code>.</p></details>
+      <details class="show-me"><summary>Why must a component's name start with a capital letter?</summary><p>So React can tell <code>&lt;PetCard /&gt;</code>, your component, from <code>&lt;div&gt;</code>, a normal HTML tag.</p></details>
+      <details class="show-me"><summary>Can <code>PetCard</code> change its own props?</summary><p>No. Props are read-only. The parent decides what to pass in.</p></details>
+      <details class="show-me"><summary>Why do you write <code>className</code> and not <code>class</code>?</summary><p>JSX is JavaScript, and <code>class</code> is already a JavaScript word, for making classes.</p></details>
+      <details class="show-me"><summary>You add a seventh pet to <code>pets.js</code>. What else do you have to change?</summary><p>Nothing. <code>map</code> makes a card for it, and the count from <code>filter</code> updates. That's separating data from display.</p></details>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Pet of the Week">
+      <h2>Challenge: Pet of the Week</h2>
+      <p>The shelter wants one pet in the spotlight each week, with a big photo, above all the cards.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <strong>Pet of the week</strong> box above the cards that shows Pepper, made by a new component.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make <code>src/components/PetOfTheWeek.jsx</code>. It takes one prop, <code>pet</code>, the whole pet object, and shows a heading like <strong>Pet of the week: Pepper</strong>, her photo 240 pixels wide with good <code>alt</code> text, and her <code>about</code>.</li>
+          <li>Give its outer tag a <code>style</code> prop with a light yellow background, <code>"#fef3c7"</code>, some padding and rounded corners.</li>
+          <li>In <code>App</code>, find Pepper with <code>find</code> from Week 1, Day 4: <code>pets.find((pet) =&gt; pet.id === 3)</code>. Pass her in.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>A yellow box above the cards with Pepper's big photo. Change the <code>3</code> to a <code>1</code>: Biscuit is in the spotlight. <code>npm run build</code> finishes with no errors.</p></div>
+      <details class="show-me"><summary>A hint for the prop</summary>
+        <p>Pass the whole object: <code>&lt;PetOfTheWeek pet={star} /&gt;</code>. Inside the component, use <code>pet.name</code>, <code>pet.photo</code> and <code>pet.about</code>.</p>
+      </details>
+      <details class="show-me"><summary>Is this a good use of <code>style</code>?</summary>
+        <p>It works, and it's fine for practice. In a real project, a fixed yellow box belongs in a CSS file, because it doesn't come from data. As a stretch, move it into <code>PetOfTheWeek.css</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Week 2. You built a real React site from scratch: components in their own files, props, a list made from data, conditions, photos and styles.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> Every card has its pet's photo, with <code>alt</code> text like <strong>Biscuit the Dog</strong>.</label></li>
+        <li><label><input type="checkbox"> The paw logo is in the header, imported, with <code>alt=""</code>.</label></li>
+        <li><label><input type="checkbox"> The card borders change color with the kind of pet, and the console has no warnings.</label></li>
+        <li><label><input type="checkbox"> <code>npm run build</code> finishes with no errors.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Images and styles"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 2 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy all of <code>PetCard.jsx</code>, and paste it into the Moodle answer box.</li>
+          <li>Under it, paste what <code>npm run build</code> printed in the terminal.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>A photo is at <code>public/dogs/rex.jpg</code>. What's its <code>src</code>?</summary><p><code>"/dogs/rex.jpg"</code>. Leave out <code>public</code>.</p></details>
+      <details class="show-me"><summary>When is <code>alt=""</code> right?</summary><p>When the image is only decoration, and the page already says what it shows.</p></details>
+      <details class="show-me"><summary>How do you write <code>background-color: pink</code> in a <code>style</code> prop?</summary><p><code>style={{ backgroundColor: "pink" }}</code>. An object, with a camelCase name.</p></details>
+      <p><strong>Your Week 2 Project is open now:</strong> <a href="w2-project.html">Week 2 Project: A React Site of Your Own</a>. It's due Sunday night, and it uses something from every day this week, today's images included.</p>
+      <div class="links">
+        <a class="lk" href="https://vite.dev/guide/assets" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Static asset handling</span><span class="lk-host">vite.dev</span></span><p class="lk-desc">The public folder, and importing images</p></a>
+        <a class="lk" href="https://react.dev/reference/react-dom/components/common#applying-css-styles" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Applying CSS styles</span><span class="lk-host">react.dev</span></span><p class="lk-desc">className and the style prop</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#authoring_meaningful_alternate_descriptions" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Writing good alt text</span><span class="lk-host">developer.mozilla.org</span></span><p class="lk-desc">What to say, and when to leave it empty</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

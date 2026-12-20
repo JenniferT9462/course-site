@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1, Day 5 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 1 <span aria-hidden="true">&rsaquo;</span> Day 5</p>
+
+  <div class="lesson" data-lesson="w1-d5.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 1, Day 5: Code That Checks Your Code</h1>
+      <p class="lede">So far, you've checked every program by running it and reading what it printed. Today you write a program that does the checking for you.</p>
+      <p>First you'll build a small app you run from the terminal: it splits a restaurant bill, tip included. Then you'll write <strong>tests</strong> for it with <strong>Jest</strong>, the testing tool you'll use for React in Week 7.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li><code>Number()</code>, to turn typed words into numbers you can do math with</li>
+        <li><code>npm install --save-dev</code>, for tools you only need while building</li>
+        <li><code>test</code> and <code>expect</code>, to write a test, and <code>npm test</code>, to run it</li>
+        <li><code>toBe</code> and <code>toEqual</code>, the two checks you'll use most</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>automated test</strong>: code that runs your code with an input, and checks it gives back what it should</li>
+      </ul>
+      <p>There are 13 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Words or Numbers?">
+      <h2>Words or Numbers?</h2>
+      <p>A program has this line, and you run it with <code>node app.js 80</code>:</p>
+      <div class="code"><pre>const bill = process.argv[2];
+console.log(bill + 16);</pre></div>
+      <p><strong>Predict:</strong> what prints?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice"><code>96</code></button>
+        <button type="button" class="choice"><code>8016</code></button>
+        <button type="button" class="choice">An error</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Everything in <code>process.argv</code> is a string, even if you typed digits. <code>"80" + 16</code> glues them together into <code>"8016"</code>. You'll fix this with <code>Number()</code>.</p>
+      </div>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Set Up Today&#x27;s Project">
+      <h2>Set Up Today's Project</h2>
+      <div class="goal"><span class="label">Goal</span><p>A <code>day-5</code> project with <code>"type": "module"</code> and a <code>start</code> script.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <div class="code"><pre>cd ~/codex-level-3/week-1
+mkdir day-5
+cd day-5
+npm init -y
+code .</pre></div>
+        <p>In <code>package.json</code>:</p>
+        <ol>
+          <li>Change <code>"type": "commonjs"</code> to <code>"type": "module"</code>.</li>
+          <li>Add <code>"start": "node index.js",</code> as the first line inside <code>"scripts"</code>.</li>
+          <li>Save.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>This is the last time this week you'll set up a project by hand. Next week, a tool called Vite will do it for you.</p></div>
+    </section>
+
+    <section class="step" id="build-the-app" data-kind="Do This" data-title="Build the Bill Splitter">
+      <h2>Build the Bill Splitter</h2>
+      <p>The math goes in its own module, so you can test it. <code>index.js</code> only reads what was typed and prints the answer.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>npm start 80 4</code> says how much each of 4 people pays on an $80 bill, with a 20% tip.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>split.js</code>:</li></ol>
+        <div class="code"><pre>export const tip = (bill) =&gt; bill * 0.2;
+
+export const perPerson = (bill, people) =&gt; (bill + tip(bill)) / people;</pre></div>
+        <ol start="2"><li>Make <code>index.js</code>:</li></ol>
+        <div class="code"><pre>import { perPerson } from &quot;./split.js&quot;;
+
+const bill = Number(process.argv[2]);
+const people = Number(process.argv[3]);
+
+console.log(`Each person pays $${perPerson(bill, people).toFixed(2)}`);</pre></div>
+        <ol start="3"><li>Run it:</li></ol>
+        <div class="code"><pre>npm start 80 4</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">&gt; day-5@1.0.0 start
+&gt; node index.js 80 4
+
+Each person pays $24.00</pre>
+      </div>
+      <ul>
+        <li><code>Number("80")</code> turns the string <code>"80"</code> into the number <code>80</code>.</li>
+        <li><code>toFixed(2)</code> shows exactly two digits after the dot, like money.</li>
+        <li><code>$${...}</code> is a dollar sign, then a template value. Only <code>${</code> starts a value.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-numbers" data-kind="Break It" data-title="Break It on Purpose: Strings That Look Like Numbers">
+      <h2>Break It on Purpose: Strings That Look Like Numbers</h2>
+      <div class="goal"><span class="label">Goal</span><p>You can spot what happens when typed numbers stay strings.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>In <code>index.js</code>, take out both <code>Number( )</code> calls, so the lines are just <code>process.argv[2]</code> and <code>process.argv[3]</code>. Save, and run <code>npm start 80 4</code>.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Each person pays $2004.00</pre>
+        <p><code>"80"</code> plus a tip of <code>16</code> glued together into <code>"8016"</code>, and divided by 4 that's 2004. No error, just a very wrong answer.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put both <code>Number( )</code> calls back, and run it again. Then try <code>npm start</code> with no numbers: it says <code>$NaN</code>, which means "not a number".</p>
+      <p>Bugs like this, where the program runs but the answer is wrong, are the reason tests exist.</p>
+    </section>
+
+    <section class="step" id="what-is-a-test" data-kind="Read" data-title="What Is a Test?">
+      <h2>What Is a Test?</h2>
+      <p>A test runs one of your functions with an input you pick, and checks the answer. If the answer is wrong, the test fails and tells you exactly what it got.</p>
+      <div class="code"><pre>test(&quot;the tip on $50 is $10&quot;, () =&gt; {
+  expect(tip(50)).toBe(10);
+});</pre></div>
+      <ul>
+        <li><code>test</code> takes a name, which says in words what should be true, and an arrow function with the check inside.</li>
+        <li><code>expect(tip(50))</code> runs your function. <code>.toBe(10)</code> says what it should give back.</li>
+        <li>You don't import <code>test</code> or <code>expect</code>. Jest gives them to every test file.</li>
+      </ul>
+      <p>Once you have tests, you can change your code and run <code>npm test</code> to find out in a second whether you broke something.</p>
+      <div class="quiz" data-answer="2">
+        <p><strong>Why did the math go in <code>split.js</code> and not in <code>index.js</code>?</strong></p>
+        <button type="button" class="choice">Jest can only read files named <code>split.js</code>.</button>
+        <button type="button" class="choice">It runs faster in its own file.</button>
+        <button type="button" class="choice">A test can import a function from a module and check it, without running the whole app.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>A function that takes an input and gives back an answer is easy to test. <code>index.js</code> reads the terminal and prints, which is much harder to check. Keep the logic in a module.</p>
+      </div>
+    </section>
+
+    <section class="step" id="install-jest" data-kind="Do This" data-title="Install Jest">
+      <h2>Install Jest</h2>
+      <p>Jest is a tool for building, not part of your app, so install it as a <strong>dev dependency</strong>.</p>
+      <div class="goal"><span class="label">Goal</span><p>Jest is installed, and <code>npm test</code> runs it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Install it. This one takes a little longer, because Jest has many packages of its own:</li></ol>
+        <div class="code"><pre>npm install --save-dev jest</pre></div>
+        <ol start="2"><li>In <code>package.json</code>, replace the whole <code>"test"</code> line with this one, and save:</li></ol>
+        <div class="code"><pre>&quot;test&quot;: &quot;node --experimental-vm-modules node_modules/jest/bin/jest.js&quot;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p><code>package.json</code> has a new section:</p>
+        <pre class="out">&quot;devDependencies&quot;: {
+  &quot;jest&quot;: &quot;^30.5.2&quot;
+}</pre>
+        <p>Your version may be newer. Jest is under <code>"devDependencies"</code>, not <code>"dependencies"</code>.</p>
+      </div>
+      <details class="show-me"><summary>npm says <code>vulnerabilities</code> and <code>npm warn deprecated</code></summary>
+        <p>These are about packages Jest uses inside itself. They're fine for a testing tool on your own computer. <strong>Don't run <code>npm audit fix --force</code></strong>: it can install an older Jest and break your tests.</p>
+      </details>
+      <details class="learn-more"><summary>Why is the test script so long?</summary>
+        <p>Jest was built before <code>import</code> and <code>export</code> existed, and it still needs Node to switch on support for them. <code>--experimental-vm-modules</code> does that. In Week 7, React projects use a different setup.</p>
+      </details>
+    </section>
+
+    <section class="step" id="first-test" data-kind="Do This" data-title="Your First Test">
+      <h2>Your First Test</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>npm test</code> runs two tests, and both pass.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>split.test.js</code>. Jest runs every file whose name ends in <code>.test.js</code>.</li></ol>
+        <div class="code"><pre>import { tip, perPerson } from &quot;./split.js&quot;;
+
+test(&quot;the tip on $50 is $10&quot;, () =&gt; {
+  expect(tip(50)).toBe(10);
+});
+
+test(&quot;$80 split 4 ways is $24 each&quot;, () =&gt; {
+  expect(perPerson(80, 4)).toBe(24);
+});</pre></div>
+        <ol start="2"><li>Run the tests:</li></ol>
+        <div class="code"><pre>npm test</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">&gt; day-5@1.0.0 test
+&gt; node --experimental-vm-modules node_modules/jest/bin/jest.js
+
+(node:21516) ExperimentalWarning: VM Modules is an experimental
+feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS ./split.test.js
+  ✓ the tip on $50 is $10 (2 ms)
+  ✓ $80 split 4 ways is $24 each (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.457 s</pre>
+        <p>The <code>ExperimentalWarning</code> is normal: it's the long test script switching on <code>import</code> support. Look for <code>PASS</code> and <code>2 passed</code>.</p>
+      </div>
+      <details class="show-me"><summary>It says <code>Must use import to load ES Module</code></summary>
+        <p>Your <code>"test"</code> line is still just <code>jest</code>. Replace it with the long line from the last step, and save.</p>
+      </details>
+      <details class="show-me"><summary>It says <code>No tests found</code></summary>
+        <p>Check the file name ends in exactly <code>.test.js</code>, and that you're in the <code>day-5</code> folder.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-a-test" data-kind="Break It" data-title="Break It on Purpose: A Failing Test">
+      <h2>Break It on Purpose: A Failing Test</h2>
+      <p>A test is only useful if it fails when the code is wrong. Prove that yours does.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can read a failing test and find what went wrong.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>In <code>split.js</code>, change <code>0.2</code> to <code>0.15</code>, as if someone changed the tip by mistake. Save, and run <code>npm test</code>.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">FAIL ./split.test.js
+  ● the tip on $50 is $10
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 7.5
+
+    &gt; 4 |   expect(tip(50)).toBe(10);
+        |                   ^
+
+Tests:       2 failed, 2 total</pre>
+        <ul>
+          <li>The name tells you <em>which</em> test failed: <code>the tip on $50 is $10</code>.</li>
+          <li><code>Expected</code> is what the test wanted. <code>Received</code> is what your code gave back.</li>
+          <li>The <code>&gt;</code> points at the line in the test file.</li>
+        </ul>
+        <p>Both tests failed from one change, because <code>perPerson</code> uses <code>tip</code>.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> change <code>0.15</code> back to <code>0.2</code>, and run <code>npm test</code>. Both pass again.</p>
+    </section>
+
+    <section class="step" id="to-equal" data-kind="Do This" data-title="toBe or toEqual?">
+      <h2>toBe or toEqual?</h2>
+      <p><code>toBe</code> works for numbers, strings and <code>true</code> or <code>false</code>. Objects and arrays need <code>toEqual</code>. Find out why.</p>
+      <div class="goal"><span class="label">Goal</span><p>A passing test for a function that gives back an object.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add this to the bottom of <code>split.js</code>:</li></ol>
+        <div class="code"><pre>export const receipt = (bill, people) =&gt; ({
+  tip: tip(bill),
+  total: bill + tip(bill),
+  each: perPerson(bill, people),
+});</pre></div>
+        <ol start="2"><li>In <code>split.test.js</code>, add <code>receipt</code> to the import, and add this test at the bottom. Then run <code>npm test</code>.</li></ol>
+        <div class="code"><pre>test(&quot;a receipt for $80 split 4 ways&quot;, () =&gt; {
+  expect(receipt(80, 4)).toBe({ tip: 16, total: 96, each: 24 });
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Expected: {&quot;each&quot;: 24, &quot;tip&quot;: 16, &quot;total&quot;: 96}
+Received: serializes to the same string</pre>
+        <p>The values match, but it fails anyway. <code>toBe</code> asks "is this the very same object?", and a new object is never the same one. Change <code>toBe</code> to <code>toEqual</code>, which asks "does it have the same values?", and run it again. All 3 tests pass.</p>
+      </div>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: Put the Test in Order">
+      <h2>Puzzle: Put the Test in Order</h2>
+      <p>These lines make a test file. Put them in order: the import, then the test, with its two lines inside.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>import { tip } from "./split.js";</code></li>
+        <li><code>test("the tip on $100 is $20", () =&gt; {</code></li>
+        <li><code>  const result = tip(100);</code></li>
+        <li><code>  expect(result).toBe(20);</code></li>
+        <li><code>});</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Test First">
+      <h2>Challenge: Test First</h2>
+      <p>Some people tip 15%, some 25%. Make <code>tip</code> take the percent, and keep 20% when no percent is given. This time, write the test <em>before</em> the code.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>tip(50, 15)</code> gives back <code>7.5</code>, and <code>tip(50)</code> still gives back <code>10</code>.</p></div>
+      <div class="do"><span class="label">1. Write the test first</span>
+        <p>Add this to <code>split.test.js</code>, and run <code>npm test</code>. It fails, because <code>tip</code> ignores the percent. That's what you want to see first.</p>
+        <div class="code"><pre>test(&quot;a 15% tip on $50 is $7.50&quot;, () =&gt; {
+  expect(tip(50, 15)).toBe(7.5);
+});</pre></div>
+      </div>
+      <div class="do"><span class="label">2. Then write the code</span>
+        <p>Write the new <code>tip</code> here first, so the page can check it. Leave off <code>export</code> in this box.</p>
+      </div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;tip(50, 15)&quot;, &quot;show&quot;: &quot;7.5&quot;, &quot;want&quot;: 7.5}, {&quot;call&quot;: &quot;tip(50)&quot;, &quot;show&quot;: &quot;10&quot;, &quot;want&quot;: 10, &quot;say&quot;: &quot;tip(50) should still give back 10. When no percent is given, use 20.&quot;}, {&quot;call&quot;: &quot;tip(80, 25)&quot;, &quot;show&quot;: &quot;20&quot;, &quot;want&quot;: 20}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">const tip = (bill, percent) =&gt; bill * 0.2;</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>A parameter can have a <strong>default value</strong>, used when nothing is passed in: <code>(bill, percent = 20)</code>. Then 15% of the bill is <code>bill * percent / 100</code>.</p>
+      </details>
+      <div class="do"><span class="label">3. Make it pass</span>
+        <p>Paste your new <code>tip</code> into <code>split.js</code>, with <code>export</code> in front. Run <code>npm test</code>. All 4 tests pass, the old ones too: that's how you know the change didn't break anything.</p>
+      </div>
+      <div class="do"><span class="label">Stretch</span>
+        <p>Make <code>npm start 80 4 15</code> use a 15% tip. <code>perPerson</code> needs a <code>percent</code> parameter too, to pass along to <code>tip</code>. Write a test for it first.</p>
+      </div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>You built an app that runs from the terminal, and tests that check it for you. That's the whole week: Node, npm, packages, modules, modern JavaScript, input, and now tests.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>npm start 80 4</code> prints <code>Each person pays $24.00</code>.</label></li>
+        <li><label><input type="checkbox"> <code>npm test</code> shows <code>PASS</code>, and every test passes.</label></li>
+        <li><label><input type="checkbox"> You've made a test fail on purpose, and read its <code>Expected</code> and <code>Received</code>.</label></li>
+        <li><label><input type="checkbox"> You can say when to use <code>toBe</code> and when to use <code>toEqual</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 1 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol><li>In VS Code's terminal, in your <code>day-5</code> folder, run:</li></ol>
+        <div class="code"><pre>npm start 80 4
+npm test</pre></div>
+        <ol start="2">
+          <li>Copy everything those two commands printed: <kbd>Ctrl</kbd> + <kbd>C</kbd> (Windows), <kbd>Command</kbd> + <kbd>C</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> (Chromebook).</li>
+          <li>Paste it into the Moodle answer box and submit.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>Why does <code>"80" + 16</code> give <code>"8016"</code>?</summary><p><code>process.argv</code> gives strings, and <code>+</code> glues strings together. Use <code>Number()</code> first.</p></details>
+      <details class="show-me"><summary>Why is Jest a dev dependency?</summary><p>You need it to build and check the app, but the app doesn't use it when it runs.</p></details>
+      <details class="show-me"><summary>Why write a test before the code?</summary><p>You see it fail first, so you know it really checks something. When it passes, you know your new code did it.</p></details>
+      <p><strong>Your Week 1 Project is open now:</strong> <a href="w1-project.html">Week 1 Project: A Terminal Mini-Project</a>. It's due Sunday night, and it uses something from every day this week, today's test included.</p>
+      <div class="links">
+        <a class="lk" href="https://jestjs.io/docs/getting-started" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Getting started</span><span class="lk-host">jestjs.io</span></span><p class="lk-desc">Jest's own first steps</p></a>
+        <a class="lk" href="https://jestjs.io/docs/using-matchers" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Using matchers</span><span class="lk-host">jestjs.io</span></span><p class="lk-desc">toBe, toEqual and the others</p></a>
+        <a class="lk" href="https://jestjs.io/docs/ecmascript-modules" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">ECMAScript modules</span><span class="lk-host">jestjs.io</span></span><p class="lk-desc">Why the test script needs a flag</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

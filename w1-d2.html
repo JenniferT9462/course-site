@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1, Day 2 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 1 <span aria-hidden="true">&rsaquo;</span> Day 2</p>
+
+  <div class="lesson" data-lesson="w1-d2.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 1, Day 2: Code Other People Wrote</h1>
+      <p class="lede">Yesterday you ran your own files with Node. Today your project uses code someone else wrote, installed with one command.</p>
+      <p>That code comes in a <strong>package</strong>, and <strong>npm</strong> is the tool that installs it. It came with Node, so you already have it. Every React project you make is built from packages, so you'll use npm every day from now on.</p>
+      <p><strong>Today's commands:</strong></p>
+      <ul>
+        <li><code>npm init -y</code>, to turn a folder into a project</li>
+        <li><code>npm start</code> and <code>npm run</code>, to run the project's scripts</li>
+        <li><code>npm install</code>, to add a package</li>
+      </ul>
+      <p><strong>Today's computer science ideas:</strong></p>
+      <ul>
+        <li><strong>package</strong>: code someone shared so other projects can use it</li>
+        <li><strong>dependency</strong>: a package your project needs in order to run. Your project <em>depends</em> on it.</li>
+      </ul>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Where Does the Package Go?">
+      <h2>Where Does the Package Go?</h2>
+      <p>Today you'll run <code>npm install chalk</code> to add a package that prints in color.</p>
+      <p><strong>Predict:</strong> where does npm put the package's code?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">It pastes the code into your <code>index.js</code>.</button>
+        <button type="button" class="choice">Nowhere. Your code reads it from npm's website each time it runs.</button>
+        <button type="button" class="choice">It downloads it into a new folder in your project.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>npm downloads the package into a folder named <code>node_modules</code>, inside your project. Your own files stay as you wrote them. You'll see the folder appear in a few steps.</p>
+      </div>
+    </section>
+
+    <section class="step" id="make-the-project" data-kind="Do This" data-title="Make a Project">
+      <h2>Make a Project</h2>
+      <p>So far your Node files were just files in a folder. A <strong>project</strong> has one more file, <code>package.json</code>, that describes it: its name, how to run it, and which packages it needs.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <code>day-2</code> folder with a <code>package.json</code> in it, open in VS Code.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <div class="code"><pre>cd ~/codex-level-3/week-1
+mkdir day-2
+cd day-2
+npm init -y
+code .</pre></div>
+        <p>The <code>-y</code> means "yes to every question", so npm fills in the details for you.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>npm prints the file it wrote. Yours names your own folder:</p>
+        <pre class="out">Wrote to .../codex-level-3/week-1/day-2/package.json:
+
+{
+  &quot;name&quot;: &quot;day-2&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;test&quot;: &quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;
+  },
+  &quot;keywords&quot;: [],
+  &quot;author&quot;: &quot;&quot;,
+  &quot;license&quot;: &quot;ISC&quot;,
+  &quot;type&quot;: &quot;commonjs&quot;
+}</pre>
+        <p>VS Code shows <code>package.json</code> in the file list.</p>
+      </div>
+      <p><strong>The parts you'll use most:</strong></p>
+      <div class="tbl"><table>
+        <thead><tr><th>Field</th><th>What it's for</th></tr></thead>
+        <tbody>
+          <tr><td><code>"name"</code></td><td>Your project's name. npm used your folder's name.</td></tr>
+          <tr><td><code>"scripts"</code></td><td>Commands with short names, so everyone runs the project the same way. Next step.</td></tr>
+          <tr><td><code>"type"</code></td><td>Which way of sharing code between files your project uses. You'll change it today.</td></tr>
+          <tr><td><code>"dependencies"</code></td><td>The packages your project needs. It isn't there yet: npm adds it when you install one.</td></tr>
+        </tbody>
+      </table></div>
+      <details class="learn-more"><summary>What does JSON have to do with it?</summary>
+        <p><code>package.json</code> is a JSON file, like the API data you read in Level 2. The same rules apply: keys in double quotes, commas between items, and no comma after the last one. One missing comma and npm can't read the file.</p>
+      </details>
+    </section>
+
+    <section class="step" id="scripts" data-kind="Do This" data-title="Give Your Project a Script">
+      <h2>Give Your Project a Script</h2>
+      <p>A <strong>script</strong> is a command saved in <code>package.json</code> with a short name. Anyone who opens your project can run it without knowing which file to start.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>npm start</code> and <code>npm run hello</code> both run your file.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>index.js</code> with this line, and save:</li></ol>
+        <div class="code"><pre>console.log(&quot;Hello from my project!&quot;);</pre></div>
+        <ol start="2"><li>In <code>package.json</code>, change <code>"scripts"</code> so it has two new lines. Watch the commas: every line ends with one except the last.</li></ol>
+        <div class="code"><pre>&quot;scripts&quot;: {
+  &quot;start&quot;: &quot;node index.js&quot;,
+  &quot;hello&quot;: &quot;node index.js&quot;,
+  &quot;test&quot;: &quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;
+},</pre></div>
+        <ol start="3"><li>Save, then run each script:</li></ol>
+        <div class="code"><pre>npm start
+npm run hello</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Both print your message. npm shows which script it ran first:</p>
+        <pre class="out">&gt; day-2@1.0.0 start
+&gt; node index.js
+
+Hello from my project!</pre>
+      </div>
+      <details class="learn-more"><summary>Why <code>npm start</code> but <code>npm run hello</code>?</summary>
+        <p>A few script names are so common that npm gives them a shortcut: <code>start</code> and <code>test</code> work without <code>run</code>. Every other script needs <code>npm run</code> in front. Vite projects use <code>npm run dev</code> and <code>npm run build</code>, which you'll meet in Week 2.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-a-script" data-kind="Break It" data-title="Break It on Purpose: A Typo">
+      <h2>Break It on Purpose: A Typo</h2>
+      <div class="goal"><span class="label">Goal</span><p>You can read npm's error and find the list of scripts it suggests.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Run a script with a typo in its name:</p>
+        <div class="code"><pre>npm run strat</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">npm error Missing script: &quot;strat&quot;
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run</pre>
+        <p>npm tells you exactly what to do next. Run <code>npm run</code> by itself: it lists every script in your project, with the command each one runs.</p>
+      </div>
+      <p class="break-note"><strong>Remember this one.</strong> <code>Missing script</code> means the name you typed isn't in <code>"scripts"</code>. Check the spelling, and check that you're in the right folder with <code>pwd</code>.</p>
+    </section>
+
+    <section class="step" id="find-a-package" data-kind="Do This" data-title="Find a Package">
+      <h2>Find a Package</h2>
+      <p>Packages live on <strong>npmjs.com</strong>, the npm registry. Anyone can publish one, so read a package's page before you install it.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've found the install command and the first example on the <code>chalk</code> package's page.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Go to <a href="https://www.npmjs.com/package/chalk" target="_blank" rel="noopener">npmjs.com/package/chalk</a>.</li>
+          <li>On the right, find the <strong>Install</strong> box, <strong>Weekly Downloads</strong> and <strong>Last publish</strong>.</li>
+          <li>In the page's README, find the <strong>Usage</strong> section and its first example.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>You found <code>npm install chalk</code>, and an example that starts with <code>import chalk from 'chalk';</code>.</p>
+      </div>
+      <div class="quiz" data-answer="1">
+        <p><strong>Which of these is the best sign a package is worth trying?</strong></p>
+        <button type="button" class="choice">It has a cool name.</button>
+        <button type="button" class="choice">Lots of weekly downloads, and it was updated recently.</button>
+        <button type="button" class="choice">It's the first result for any search.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Many downloads means many projects trust it, and a recent update means someone still looks after it. It's not a guarantee, but it's a good first check.</p>
+      </div>
+    </section>
+
+    <section class="step" id="install" data-kind="Do This" data-title="Install It">
+      <h2>Install It</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>chalk</code> is installed, and <code>package.json</code> lists it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <div class="code"><pre>npm install chalk</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">added 1 package, and audited 2 packages in 1s
+
+found 0 vulnerabilities</pre>
+        <ul>
+          <li><code>package.json</code> now has a <code>"dependencies"</code> section with <code>"chalk"</code> in it.</li>
+          <li>Two new things appeared in your file list: a <code>node_modules</code> folder and a <code>package-lock.json</code> file.</li>
+        </ul>
+        <p>Was your prediction right? The package's code is in <code>node_modules/chalk</code>.</p>
+      </div>
+      <details class="learn-more"><summary>What does <code>^6.0.1</code> mean?</summary>
+        <p>It's the version npm installed. The <code>^</code> means "this version, or a newer one that shouldn't break anything". Your number may be different.</p>
+      </details>
+    </section>
+
+    <section class="step" id="use-it" data-kind="Break It" data-title="Use It (and Meet an Error)">
+      <h2>Use It (and Meet an Error)</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your project prints in color.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Replace everything in <code>index.js</code> with this, and save:</li></ol>
+        <div class="code"><pre>import chalk from &quot;chalk&quot;;
+
+console.log(chalk.green(&quot;Hello from my project!&quot;));
+console.log(chalk.bold.magenta(&quot;npm installed this color for me.&quot;));</pre></div>
+        <ol start="2"><li>Run <code>npm start</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>It fails, on purpose. Find the last line of the error:</p>
+        <pre class="out">SyntaxError: Cannot use import statement outside a module</pre>
+        <p>The line above it is a hint: <em>Make sure to set "type": "module"</em>.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> in <code>package.json</code>, change <code>"type": "commonjs"</code> to <code>"type": "module"</code>. Save, and run <code>npm start</code> again. Your two lines print in green and magenta.</p>
+      <details class="learn-more"><summary>Why did <code>"type"</code> matter?</summary>
+        <p>JavaScript has two ways to share code between files. The older one, <strong>CommonJS</strong>, uses <code>require</code>. The newer one, <strong>ES modules</strong>, uses <code>import</code>. <code>"type"</code> tells Node which one your files use. React projects use <code>import</code>, so from now on your projects say <code>"module"</code>. Tomorrow you'll use <code>import</code> and <code>export</code> with your own files.</p>
+      </details>
+    </section>
+
+    <section class="step" id="three-things" data-kind="Read" data-title="What npm Made">
+      <h2>What npm Made</h2>
+      <p>Installing one package gave your project three things. Think of a recipe: <code>package.json</code> is the shopping list, and <code>node_modules</code> is the groceries.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>File or folder</th><th>What it is</th><th>Goes on GitHub?</th></tr></thead>
+        <tbody>
+          <tr><td><code>package.json</code></td><td>The list of packages your project needs. You can edit it.</td><td>Yes</td></tr>
+          <tr><td><code>package-lock.json</code></td><td>The exact version of every package. npm writes it, so you don't edit it.</td><td>Yes</td></tr>
+          <tr><td><code>node_modules</code></td><td>The packages' code. It can be huge, and <code>npm install</code> can always make it again.</td><td><strong>No</strong></td></tr>
+        </tbody>
+      </table></div>
+      <div class="quiz" data-answer="0">
+        <p><strong>You clone a classmate's project from GitHub. It has <code>package.json</code> but no <code>node_modules</code>. What do you run first?</strong></p>
+        <button type="button" class="choice"><code>npm install</code></button>
+        <button type="button" class="choice"><code>npm init -y</code></button>
+        <button type="button" class="choice">Nothing. The project is broken.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>npm install</code> with no package name reads <code>package.json</code> and installs everything it lists. Nothing is broken: leaving <code>node_modules</code> out is normal.</p>
+      </div>
+    </section>
+
+    <section class="step" id="gitignore" data-kind="Do This" data-title="Keep node_modules Off GitHub">
+      <h2>Keep node_modules Off GitHub</h2>
+      <p>A <code>.gitignore</code> file lists things Git should pretend aren't there. <code>npm init</code> doesn't make one, so every Node project needs you to add it.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>git status</code> lists your files, but not <code>node_modules</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Turn the folder into a repo, and look at what Git sees:</li></ol>
+        <div class="code"><pre>git init
+git status</pre></div>
+        <p>Under <strong>Untracked files</strong>, you see <code>node_modules/</code>.</p>
+        <ol start="2">
+          <li>Make a new file named <code>.gitignore</code>, with the dot at the start. Type one line in it, and save:</li>
+        </ol>
+        <div class="code"><pre>node_modules</pre></div>
+        <ol start="3"><li>Run <code>git status</code> again.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	.gitignore
+	index.js
+	package-lock.json
+	package.json</pre>
+        <p><code>node_modules/</code> is gone from the list, and <code>.gitignore</code> is new. Now commit:</p>
+        <div class="code"><pre>git add .
+git commit -m &quot;Day 2: a project with a package&quot;</pre></div>
+      </div>
+      <details class="show-me"><summary><code>node_modules/</code> is still in the list</summary>
+        <p>Check the file's name: exactly <code>.gitignore</code>, with the dot, and no <code>.txt</code> on the end. It must be in the same folder as <code>package.json</code>. Then save it and run <code>git status</code> again.</p>
+      </details>
+    </section>
+
+    <section class="step" id="reinstall" data-kind="Break It" data-title="Break It on Purpose: No node_modules">
+      <h2>Break It on Purpose: No node_modules</h2>
+      <p>This is what happens on anyone else's computer before they install. Try it on yours.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can make <code>node_modules</code> again from <code>package.json</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In VS Code, delete the <code>node_modules</code> folder.</li>
+          <li>Run <code>npm start</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Error [ERR_MODULE_NOT_FOUND]: Cannot find package &#x27;chalk&#x27; imported from .../day-2/index.js</pre>
+        <p>Your code asks for <code>chalk</code>, and it isn't there.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> run <code>npm install</code>, with no package name. npm reads <code>package.json</code> and puts everything back. Run <code>npm start</code> again: color is back.</p>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A New Project with a Package">
+      <h2>Puzzle: A New Project with a Package</h2>
+      <p>Put these commands in order to make a new project named <code>colors</code> in your Week 1 folder, install <code>chalk</code>, and run it. (Writing <code>index.js</code> and the start script happens in VS Code, between the last two lines.)</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>cd ~/codex-level-3/week-1</code></li>
+        <li><code>mkdir colors</code></li>
+        <li><code>cd colors</code></li>
+        <li><code>npm init -y</code></li>
+        <li><code>npm install chalk</code></li>
+        <li><code>npm start</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: A Package You Choose">
+      <h2>Challenge: A Package You Choose</h2>
+      <p>Now use a package with nothing but its npm page to help you. That's how developers learn new packages.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your project uses a second package, and you found how from its page.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Pick one, read its page, install it, and use it in <code>index.js</code>:</p>
+        <ul>
+          <li><a href="https://www.npmjs.com/package/figlet" target="_blank" rel="noopener"><code>figlet</code></a> prints words in giant letters made of characters.</li>
+          <li><a href="https://www.npmjs.com/package/cowsay" target="_blank" rel="noopener"><code>cowsay</code></a> makes a cow say your message. You may have met it over the break.</li>
+        </ul>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><code>npm start</code> shows the new package's output, and <code>package.json</code> lists two dependencies.</p></div>
+      <details class="show-me"><summary>Stuck? One way to use each</summary>
+        <div class="code"><pre>import figlet from &quot;figlet&quot;;
+import { say } from &quot;cowsay&quot;;
+
+console.log(figlet.textSync(&quot;Hi!&quot;));
+console.log(say({ text: &quot;Moo from npm&quot; }));</pre></div>
+      </details>
+      <details class="learn-more"><summary>Packages you only need while building</summary>
+        <p>Some packages help you build a project but aren't part of it, like a tool that formats your code. Install those with <code>npm install --save-dev</code>, and npm lists them under <code>"devDependencies"</code> instead. You'll do this on Day 5, when you install a testing tool.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Your folder is now a real project: it has a <code>package.json</code>, a script, a package from npm, and a <code>.gitignore</code> that keeps <code>node_modules</code> off GitHub.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>npm start</code> prints your messages in color.</label></li>
+        <li><label><input type="checkbox"> <code>package.json</code> says <code>"type": "module"</code> and lists <code>chalk</code> under <code>"dependencies"</code>.</label></li>
+        <li><label><input type="checkbox"> <code>git status</code> doesn't list <code>node_modules</code>.</label></li>
+        <li><label><input type="checkbox"> You can say which of the three things npm made goes on GitHub, and why.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 1 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol><li>In VS Code's terminal, in your <code>day-2</code> folder, run:</li></ol>
+        <div class="code"><pre>npm start
+git status</pre></div>
+        <ol start="2">
+          <li>Select everything those two commands printed, and copy it: <kbd>Ctrl</kbd> + <kbd>C</kbd> (Windows), <kbd>Command</kbd> + <kbd>C</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> (Chromebook).</li>
+          <li>Paste it into the Moodle answer box and submit. The colors won't show in Moodle, and that's fine.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>What's the difference between a package and a dependency?</summary><p>A package is shared code. It becomes a dependency once your project needs it to run.</p></details>
+      <details class="show-me"><summary>Why <code>npm start</code> but <code>npm run hello</code>?</summary><p><code>start</code> is a special name with a shortcut. Other scripts need <code>run</code>.</p></details>
+      <details class="show-me"><summary>Your project fails with <code>Cannot find package</code>. What do you run?</summary><p><code>npm install</code>, in the folder with <code>package.json</code>.</p></details>
+      <p><strong>Tomorrow:</strong> <code>import</code> and <code>export</code> with your own files, and shorter ways to write JavaScript.</p>
+      <div class="links">
+        <a class="lk" href="https://docs.npmjs.com/about-npm" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">About npm</span><span class="lk-host">docs.npmjs.com</span></span><p class="lk-desc">What npm is, and what the registry is</p></a>
+        <a class="lk" href="https://docs.npmjs.com/cli/configuring-npm/package-json" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">package.json</span><span class="lk-host">docs.npmjs.com</span></span><p class="lk-desc">Every field, including scripts and dependencies</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

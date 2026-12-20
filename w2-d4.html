@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Day 4 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 2 <span aria-hidden="true">&rsaquo;</span> Day 4</p>
+
+  <div class="lesson" data-lesson="w2-d4.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 2, Day 4: Lists and Conditions</h1>
+      <p class="lede">A real shelter has more than three pets, and they change every week. Today the pets move into an array, and React makes a card for each one.</p>
+      <p>You'll also show some things only sometimes, like an <strong>Adopted!</strong> badge, and lay the cards out side by side with Flexbox.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li><code>map</code>, to turn an array of data into an array of components</li>
+        <li><code>key</code>, so React can tell the items in a list apart</li>
+        <li><code>&amp;&amp;</code> and <code>? :</code>, to show something only when it's true</li>
+        <li>Flexbox, to put cards in rows that wrap on small screens</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>separating data from display</strong>: the data says <em>what</em> there is, and the components say <em>how</em> it looks. Change one without touching the other.</li>
+      </ul>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Six Pets, How Many Lines?">
+      <h2>Six Pets, How Many Lines?</h2>
+      <p>The shelter now has six pets, stored in an array. Yesterday you wrote one <code>&lt;PetCard /&gt;</code> line for each pet.</p>
+      <p><strong>Predict:</strong> with the pets in an array, how many <code>&lt;PetCard /&gt;</code> lines will <code>App</code> need?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">One, inside a <code>map</code></button>
+        <button type="button" class="choice">Six, one for each pet</button>
+        <button type="button" class="choice">It depends on how many are adopted</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>map</code> runs once for every item, just like on Week 1, Day 4. One <code>&lt;PetCard /&gt;</code> inside it makes one card per pet, whether there are 6 pets or 600.</p>
+      </div>
+    </section>
+
+    <section class="step" id="data-file" data-kind="Do This" data-title="Put the Pets in a Data File">
+      <h2>Put the Pets in a Data File</h2>
+      <p>The pets are data, not part of the page's design, so they get their own file.</p>
+      <div class="goal"><span class="label">Goal</span><p>An array of six pets in <code>src/data/pets.js</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Make a folder <code>src/data</code>, and in it <code>pets.js</code>. It's plain JavaScript, so the file ends in <code>.js</code>, not <code>.jsx</code>.</p>
+        <div class="code"><pre>export const pets = [
+  { id: 1, name: &quot;Biscuit&quot;, kind: &quot;Dog&quot;, age: 3, about: &quot;Loves fetch and belly rubs.&quot;, fee: 50, adopted: false, interested: 3 },
+  { id: 2, name: &quot;Mochi&quot;, kind: &quot;Cat&quot;, age: 2, about: &quot;Naps in sunny windows.&quot;, fee: 35, adopted: true, interested: 0 },
+  { id: 3, name: &quot;Pepper&quot;, kind: &quot;Rabbit&quot;, age: 4, about: &quot;Gentle, and loves carrots.&quot;, adopted: false, interested: 1 },
+  { id: 4, name: &quot;Ziggy&quot;, kind: &quot;Dog&quot;, age: 7, about: &quot;A calm old gentleman.&quot;, adopted: false, interested: 0 },
+  { id: 5, name: &quot;Luna&quot;, kind: &quot;Cat&quot;, age: 5, about: &quot;Talks a lot. Loves laps.&quot;, fee: 35, adopted: true, interested: 0 },
+  { id: 6, name: &quot;Sprout&quot;, kind: &quot;Guinea pig&quot;, age: 2, about: &quot;Squeaks when you open the fridge.&quot;, adopted: false, interested: 2 },
+];</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Six objects, each with an <code>id</code>. Two new fields, <code>adopted</code> and <code>interested</code>, are for later today. Pepper, Ziggy and Sprout have no <code>fee</code>, so they'll use the default of 25.</p></div>
+      <details class="learn-more"><summary>Why <code>export const</code> and not <code>export default</code>?</summary>
+        <p>Both work. A named export, imported as <code>import { pets }</code>, makes it easy to export more things from the same file later, like <code>staff</code>. Components use <code>export default</code> because each file has one.</p>
+      </details>
+    </section>
+
+    <section class="step" id="map" data-kind="Do This" data-title="One Card for Every Pet">
+      <h2>One Card for Every Pet</h2>
+      <div class="goal"><span class="label">Goal</span><p>Six pet cards, made by <code>map</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>App.jsx</code>, import the pets:</li></ol>
+        <div class="code"><pre>import { pets } from &quot;./data/pets.js&quot;;</pre></div>
+        <ol start="2"><li>Replace your three <code>&lt;PetCard /&gt;</code> lines with this:</li></ol>
+        <div class="code"><pre>&lt;div className=&quot;pet-list&quot;&gt;
+  {pets.map((pet) =&gt; (
+    &lt;PetCard
+      key={pet.id}
+      name={pet.name}
+      kind={pet.kind}
+      age={pet.age}
+      about={pet.about}
+      fee={pet.fee}
+      adopted={pet.adopted}
+      interested={pet.interested}
+    /&gt;
+  ))}
+&lt;/div&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Six cards: Biscuit, Mochi, Pepper, Ziggy, Luna and Sprout. Pepper still says <strong>$25.00</strong>: <code>pet.fee</code> is <code>undefined</code> for her, so the default is used.</p></div>
+      <ul>
+        <li><code>{ }</code> around <code>pets.map</code>: it's JavaScript inside JSX.</li>
+        <li><code>(pet) =&gt; ( ... )</code>: an arrow function that gives back one <code>&lt;PetCard /&gt;</code> for each pet. The parentheses let the JSX take many lines.</li>
+        <li><code>map</code> gives back an array of six cards, and React shows every item in an array.</li>
+      </ul>
+      <details class="learn-more"><summary>A shortcut: spread the props</summary>
+        <p>When every field of the object is a prop, you can <strong>spread</strong> the whole object, like on Week 1, Day 4: <code>&lt;PetCard key={pet.id} {...pet} /&gt;</code>. It passes <code>name={pet.name}</code>, <code>kind={pet.kind}</code> and the rest for you. Writing each prop out is clearer while you're learning.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-key" data-kind="Break It" data-title="Break It on Purpose: No key">
+      <h2>Break It on Purpose: No key</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know what <code>key</code> is for, and what happens without it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Delete the <code>key={pet.id}</code> line, save, and open the console with <kbd>F12</kbd>.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Each child in a list should have a unique &quot;key&quot; prop.
+
+Check the render method of `App`.</pre>
+        <p>The page looks fine, but React is warning you. When a list changes, like a pet being added or removed, React uses each <code>key</code> to tell which card is which, so it only redraws what changed.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put <code>key={pet.id}</code> back. A key must be different for every item, and stay the same for that item. An <code>id</code> from the data is perfect. The key goes on the outermost tag inside <code>map</code>, and the component never sees it as a prop.</p>
+    </section>
+
+    <section class="step" id="flexbox" data-kind="Do This" data-title="Cards Side by Side with Flexbox">
+      <h2>Cards Side by Side with Flexbox</h2>
+      <p>Six cards stacked in one column is a lot of scrolling. <strong>Flexbox</strong> puts them in rows, and wraps them onto new rows when the screen is narrow.</p>
+      <div class="goal"><span class="label">Goal</span><p>Three cards in a row on a wide screen, one in a row on a phone.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>In <code>PetCard.css</code>, delete <code>margin: 16px;</code> from <code>.pet-card</code>, and add <code>flex: 1 1 220px;</code> in its place. Then add this at the top of the file:</p>
+        <div class="code"><pre>.pet-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Two rows of three cards. Make the browser window narrow: the cards wrap until there's one in each row.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Rule</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>display: flex</code></td><td>Puts the <code>.pet-list</code>'s children side by side.</td></tr>
+          <tr><td><code>flex-wrap: wrap</code></td><td>Moves cards to a new row when they don't fit.</td></tr>
+          <tr><td><code>gap: 16px</code></td><td>Space between the cards, so they don't need margins.</td></tr>
+          <tr><td><code>flex: 1 1 220px</code></td><td>On each card: start at 220 pixels wide, then grow or shrink to fill the row evenly.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="and-condition" data-kind="Do This" data-title="Show It Only Sometimes: &amp;&amp;">
+      <h2>Show It Only Sometimes: &amp;&amp;</h2>
+      <p>To show something only when a condition is true, use <code>&amp;&amp;</code>: <em>if this is true, show that</em>. If it's false, React shows nothing.</p>
+      <div class="goal"><span class="label">Goal</span><p>Adopted pets have an <strong>Adopted!</strong> badge.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PetCard</code>, add <code>adopted</code> to the props. Then add this as the first line inside the card's <code>&lt;div&gt;</code>:</li></ol>
+        <div class="code"><pre>{adopted &amp;&amp; &lt;p className=&quot;badge&quot;&gt;Adopted!&lt;/p&gt;}</pre></div>
+        <ol start="2"><li>At the bottom of <code>PetCard.css</code>, style the badge as a pill:</li></ol>
+        <div class="code"><pre>.badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #0d9488;
+  color: white;
+  font-weight: bold;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Mochi and Luna have a teal <strong>Adopted!</strong> pill. The other four don't. In <code>pets.js</code>, change Biscuit to <code>adopted: true</code>: his badge appears. Change him back.</p></div>
+      <details class="learn-more"><summary>Why <code>border-radius: 999px</code>?</summary>
+        <p>A huge radius rounds the ends completely, whatever the badge's size. That's the usual way to make a pill shape.</p>
+      </details>
+    </section>
+
+    <section class="step" id="ternary" data-kind="Do This" data-title="This or That: ? :">
+      <h2>This or That: ? :</h2>
+      <p>When you want one thing <em>or</em> another, use the <strong>ternary</strong>: <code>condition ? ifTrue : ifFalse</code>. It's a short <code>if</code>/<code>else</code> that gives back a value.</p>
+      <div class="goal"><span class="label">Goal</span><p>Each card says whether the pet has found a home, and adopted cards are faded.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add this line under the fee:</li></ol>
+        <div class="code"><pre>&lt;p className=&quot;status&quot;&gt;{adopted ? &quot;Found a home!&quot; : &quot;Ready to meet you&quot;}&lt;/p&gt;</pre></div>
+        <ol start="2"><li>Change the card's outer <code>&lt;div&gt;</code> so its class depends on <code>adopted</code> too:</li></ol>
+        <div class="code"><pre>&lt;div className={adopted ? &quot;pet-card adopted&quot; : &quot;pet-card&quot;}&gt;</pre></div>
+        <ol start="3"><li>In <code>PetCard.css</code>, add:</li></ol>
+        <div class="code"><pre>.pet-card.adopted {
+  opacity: 0.6;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Mochi and Luna say <strong>Found a home!</strong>, and their cards are faded. The others say <strong>Ready to meet you</strong>.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>You want</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Something, or nothing</td><td><code>{adopted &amp;&amp; &lt;p&gt;Adopted!&lt;/p&gt;}</code></td></tr>
+          <tr><td>One thing, or another</td><td><code>{adopted ? "Found a home!" : "Ready to meet you"}</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="break-zero" data-kind="Break It" data-title="Break It on Purpose: The Mystery 0">
+      <h2>Break It on Purpose: The Mystery 0</h2>
+      <p>This is one of the most common React bugs. Meet it now, so you'll recognize it later.</p>
+      <div class="goal"><span class="label">Goal</span><p>You know why <code>&amp;&amp;</code> with a number can show a <code>0</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PetCard</code>, add <code>interested</code> to the props. At the bottom of the card, add:</li></ol>
+        <div class="code"><pre>{interested &amp;&amp; &lt;p&gt;{interested} families interested&lt;/p&gt;}</pre></div>
+        <ol start="2"><li>Save, and look closely at Mochi, Ziggy and Luna.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Their cards each show a lonely <strong>0</strong> at the bottom.</p>
+        <p><code>&amp;&amp;</code> gives back the left side when it's "falsy". <code>false</code> shows nothing, but <code>0</code> is a number, and React shows numbers. So <code>0 &amp;&amp; ...</code> shows <code>0</code>.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> make the left side a real <code>true</code> or <code>false</code>: <code>{interested &gt; 0 &amp;&amp; ...}</code>. The 0s disappear. Use a comparison whenever the left side of <code>&amp;&amp;</code> is a number.</p>
+    </section>
+
+    <section class="step" id="filter" data-kind="Do This" data-title="Count with filter">
+      <h2>Count with filter</h2>
+      <p>The same array can be shown more than one way. Count the pets who still need a home.</p>
+      <div class="goal"><span class="label">Goal</span><p>The page says how many pets are looking for a home.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>App</code>, before <code>return</code>, add:</li></ol>
+        <div class="code"><pre>const available = pets.filter((pet) =&gt; !pet.adopted);</pre></div>
+        <ol start="2"><li>Under <strong>Find your new best friend.</strong>, add:</li></ol>
+        <div class="code"><pre>&lt;p&gt;{available.length} pets are looking for a home.&lt;/p&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>It says <strong>4 pets are looking for a home.</strong> Set Pepper to <code>adopted: true</code> in <code>pets.js</code>: it says 3, and her card fades. One change in the data, and every part of the page that uses it updates.</p></div>
+      <p>That's separating data from display: the data changed, and you didn't touch a single component.</p>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A List in JSX">
+      <h2>Puzzle: A List in JSX</h2>
+      <p>These lines show a heading, then a card for every pet. Put them in order. Watch which brackets close first.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>&lt;h2&gt;Our pets&lt;/h2&gt;</code></li>
+        <li><code>&lt;div className="pet-list"&gt;</code></li>
+        <li><code>  {pets.map((pet) =&gt; (</code></li>
+        <li><code>    &lt;PetCard key={pet.id} name={pet.name} kind={pet.kind} /&gt;</code></li>
+        <li><code>  ))}</code></li>
+        <li><code>&lt;/div&gt;</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Who&#x27;s Still Waiting?">
+      <h2>Practice: Who's Still Waiting?</h2>
+      <p>Plain JavaScript, like Week 1, Day 4: <code>filter</code> and <code>map</code> together.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>availableNames(pets)</code> gives back the names of the pets who aren't adopted.</p></div>
+      <pre class="out">availableNames([
+  { name: &quot;Biscuit&quot;, adopted: false },
+  { name: &quot;Mochi&quot;, adopted: true },
+  { name: &quot;Pepper&quot;, adopted: false },
+])
+// gives back [&quot;Biscuit&quot;, &quot;Pepper&quot;]</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;availableNames([{ name: \&quot;Biscuit\&quot;, adopted: false }, { name: \&quot;Mochi\&quot;, adopted: true }, { name: \&quot;Pepper\&quot;, adopted: false }])&quot;, &quot;show&quot;: &quot;[\&quot;Biscuit\&quot;, \&quot;Pepper\&quot;]&quot;, &quot;want&quot;: [&quot;Biscuit&quot;, &quot;Pepper&quot;]}, {&quot;call&quot;: &quot;availableNames([{ name: \&quot;Luna\&quot;, adopted: true }])&quot;, &quot;show&quot;: &quot;[]&quot;, &quot;want&quot;: []}, {&quot;call&quot;: &quot;availableNames([{ name: \&quot;Sprout\&quot;, adopted: false }])&quot;, &quot;show&quot;: &quot;[\&quot;Sprout\&quot;]&quot;, &quot;want&quot;: [&quot;Sprout&quot;], &quot;say&quot;: &quot;availableNames should give back an array of names, like [\&quot;Sprout\&quot;], not the pet objects.&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off">const availableNames = (pets) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>First <code>filter</code> to keep the pets where <code>!pet.adopted</code>. Then <code>map</code> each one to <code>pet.name</code>. You can chain them: <code>pets.filter(...).map(...)</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Get the Words Right">
+      <h2>Challenge: Get the Words Right</h2>
+      <p>Two small bugs in the words on the page. Fix both with a ternary.</p>
+      <div class="goal"><span class="label">Goal</span><p>The page reads correctly for any number of pets.</p></div>
+      <div class="do"><span class="label">1. One family, two families</span>
+        <p>Pepper's card says <strong>1 families interested</strong>. Make it say <strong>1 family interested</strong>, and keep <strong>2 families</strong> and <strong>3 families</strong> for the others.</p>
+      </div>
+      <div class="do"><span class="label">2. Everyone found a home</span>
+        <p>Set every pet to <code>adopted: true</code>. The page says <strong>0 pets are looking for a home.</strong> Make it say <strong>Everyone has found a home!</strong> when <code>available.length</code> is 0, and the count otherwise. Then set the pets back.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Pepper says <strong>1 family</strong>, Sprout says <strong>2 families</strong>, and with every pet adopted, the page says <strong>Everyone has found a home!</strong> <code>npm run build</code> finishes with no errors.</p></div>
+      <details class="show-me"><summary>A hint for part 1</summary>
+        <p>A ternary can go right inside the text: <code>{interested === 1 ? "family" : "families"}</code>.</p>
+      </details>
+      <div class="do"><span class="label">Stretch</span>
+        <p>Move the staff into an array in <code>pets.js</code>, like <code>export const staff = [...]</code>, and make the <strong>Meet the staff</strong> card with <code>map</code>. What should each <code>key</code> be?</p>
+      </div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Your page is built from data now. Add a pet to <code>pets.js</code>, and a card appears, laid out by Flexbox, with the right badge and words.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> Six cards, made by one <code>map</code>, with no <code>key</code> warning in the console.</label></li>
+        <li><label><input type="checkbox"> Adopted pets have the badge and are faded. No stray <code>0</code>s anywhere.</label></li>
+        <li><label><input type="checkbox"> The cards sit in rows, and wrap when the window is narrow.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Lists and conditions"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 2 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy all of <code>PetCard.jsx</code>, and paste it into the Moodle answer box.</li>
+          <li>Under it, paste the part of <code>App.jsx</code> with <code>pets.map</code>.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>What makes a good <code>key</code>?</summary><p>Something different for every item that stays the same for that item, like an <code>id</code> from the data.</p></details>
+      <details class="show-me"><summary>When do you use <code>&amp;&amp;</code>, and when <code>? :</code>?</summary><p><code>&amp;&amp;</code> for something or nothing. <code>? :</code> for one thing or another.</p></details>
+      <details class="show-me"><summary>Why can <code>{count &amp;&amp; ...}</code> show a 0?</summary><p>When <code>count</code> is 0, <code>&amp;&amp;</code> gives back 0, and React shows numbers. Use <code>count &gt; 0 &amp;&amp; ...</code>.</p></details>
+      <p><strong>Tomorrow:</strong> photos of the pets, inline styles, and a review of the week. Then the Week 2 Project opens.</p>
+      <div class="links">
+        <a class="lk" href="https://react.dev/learn/rendering-lists" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Rendering lists</span><span class="lk-host">react.dev</span></span><p class="lk-desc">map, filter and keys</p></a>
+        <a class="lk" href="https://react.dev/learn/conditional-rendering" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Conditional rendering</span><span class="lk-host">react.dev</span></span><p class="lk-desc">&amp;&amp;, ? : and the 0 trap</p></a>
+        <a class="lk" href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">A guide to Flexbox</span><span class="lk-host">css-tricks.com</span></span><p class="lk-desc">Every Flexbox property, with pictures</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

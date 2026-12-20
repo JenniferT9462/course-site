@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1, Day 4 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 1 <span aria-hidden="true">&rsaquo;</span> Day 4</p>
+
+  <div class="lesson" data-lesson="w1-d4.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 1, Day 4: Programs That Remember</h1>
+      <p class="lede">So far your programs print the same thing every time and forget everything when they stop. Today they take input from the terminal and save notes in a file.</p>
+      <p>You'll build a small note-taker you run like this: <code>node notes.js "buy milk"</code>. Along the way you'll use the array tools React uses to show lists, and <code>await</code>, which you'll need for every database call in Week 5.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li><code>process.argv</code>, to read the words typed after <code>node file.js</code></li>
+        <li><code>readFile</code> and <code>appendFile</code>, to read and save a file</li>
+        <li><code>await</code>, to wait for slow work like reading a file</li>
+        <li><code>map</code>, <code>filter</code> and <code>find</code>, to work with arrays</li>
+        <li><strong>spread</strong> (<code>...</code>), to copy an array or object with a change</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>asynchronous code</strong>: code that starts a slow job, like reading a file, and gets the answer later</li>
+      </ul>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="What Did You Type?">
+      <h2>What Did You Type?</h2>
+      <p>A file named <code>hello.js</code> has these two lines:</p>
+      <div class="code"><pre>const name = process.argv[2];
+console.log(`Hi, ${name}!`);</pre></div>
+      <p><strong>Predict:</strong> you run <code>node hello.js Sam</code>. What prints?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice"><code>Hi, node!</code></button>
+        <button type="button" class="choice"><code>Hi, hello.js!</code></button>
+        <button type="button" class="choice"><code>Hi, Sam!</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>process.argv</code> is an array of everything on the command line. Spot 0 is Node, spot 1 is your file, and the first word you typed is at spot 2. You'll see the whole array in a moment.</p>
+      </div>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Set Up Today&#x27;s Project">
+      <h2>Set Up Today's Project</h2>
+      <div class="goal"><span class="label">Goal</span><p>A <code>day-4</code> project with <code>"type": "module"</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <div class="code"><pre>cd ~/codex-level-3/week-1
+mkdir day-4
+cd day-4
+npm init -y
+code .</pre></div>
+        <p>In <code>package.json</code>, change <code>"type": "commonjs"</code> to <code>"type": "module"</code>, and save.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><code>package.json</code> says <code>"type": "module"</code>. Today you'll make several small files and run each with <code>node</code>, so you don't need a <code>start</code> script.</p></div>
+    </section>
+
+    <section class="step" id="argv" data-kind="Do This" data-title="Read What the User Typed">
+      <h2>Read What the User Typed</h2>
+      <div class="goal"><span class="label">Goal</span><p>You've seen what's inside <code>process.argv</code>, and used the word at spot 2.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>args.js</code> with one line, and run it with two extra words:</li></ol>
+        <div class="code"><pre>console.log(process.argv);</pre></div>
+        <div class="code"><pre>node args.js Sam pizza</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Your paths will be different:</p>
+        <pre class="out">[
+  &#x27;C:\\Program Files\\nodejs\\node.exe&#x27;,
+  &#x27;C:\\Users\\...\\day-4\\args.js&#x27;,
+  &#x27;Sam&#x27;,
+  &#x27;pizza&#x27;
+]</pre>
+        <p>Spot 0 is Node, spot 1 is your file, and your words start at spot 2.</p>
+      </div>
+      <div class="do"><span class="label">Then do this</span>
+        <ol><li>Make <code>hello.js</code> with the two lines from the Predict step. Run it a few ways:</li></ol>
+        <div class="code"><pre>node hello.js Sam
+node hello.js &quot;Ana Lopez&quot;
+node hello.js Ana Lopez</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Hi, Sam!
+Hi, Ana Lopez!
+Hi, Ana!</pre>
+        <p>Spaces split your words. Quotes keep words together as one.</p>
+      </div>
+      <details class="learn-more"><summary>Does this work with <code>npm start</code>?</summary>
+        <p>Yes. Words after <code>npm start</code> are passed along to your file: <code>npm start Sam</code> runs <code>node hello.js Sam</code> if that's your start script. You'll see npm print the full command.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-argv" data-kind="Break It" data-title="Break It on Purpose: No Name">
+      <h2>Break It on Purpose: No Name</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>hello.js</code> still works when nobody types a name.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Run it with nothing after the file name:</p>
+        <div class="code"><pre>node hello.js</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Hi, undefined!</pre>
+        <p>Spot 2 is empty, so <code>name</code> is <code>undefined</code>. No error, just a strange message.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> change the first line to <code>const name = process.argv[2] || "friend";</code> and run <code>node hello.js</code> again. It prints <code>Hi, friend!</code>. The <code>||</code> means "or": if the left side is empty, use the right side.</p>
+    </section>
+
+    <section class="step" id="read-file" data-kind="Do This" data-title="Read a File with await">
+      <h2>Read a File with await</h2>
+      <p>Reading a file is slow compared to running a line of code: the computer has to go get it. So <code>readFile</code> doesn't give back the text right away. It gives back a <strong>promise</strong>, a ticket for the text when it's ready. <code>await</code> waits for the ticket to turn into the text.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your program prints what's in <code>notes.txt</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>notes.txt</code> with these lines, the blank one too, and save:</li></ol>
+        <div class="code"><pre>buy milk
+call grandma
+
+finish Day 4</pre></div>
+        <ol start="2"><li>Make <code>read.js</code>, and run <code>node read.js</code>:</li></ol>
+        <div class="code"><pre>import { readFile } from &quot;node:fs/promises&quot;;
+
+const text = await readFile(&quot;notes.txt&quot;, &quot;utf8&quot;);
+console.log(text);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">buy milk
+call grandma
+
+finish Day 4</pre>
+      </div>
+      <ul>
+        <li><code>"node:fs/promises"</code> is built into Node, so there's nothing to install. <code>fs</code> stands for file system.</li>
+        <li><code>"utf8"</code> says "give me text". Without it you get raw bytes.</li>
+        <li>The file name is found from the folder you're in, so run it from <code>day-4</code>.</li>
+      </ul>
+      <details class="learn-more"><summary>Have you seen <code>await</code> before?</summary>
+        <p>If you used <code>fetch</code> in Level 2, it's the same idea: <code>fetch</code> gives back a promise too, because getting data from the internet is slow. You'll use <code>fetch</code> again in Week 4, and Supabase in Week 5 works the same way.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-await" data-kind="Break It" data-title="Break It on Purpose: Forget to Wait">
+      <h2>Break It on Purpose: Forget to Wait</h2>
+      <div class="goal"><span class="label">Goal</span><p>You can spot what a missing <code>await</code> looks like.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>In <code>read.js</code>, delete the word <code>await</code>, save, and run it.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Promise { &lt;pending&gt; }</pre>
+        <p>You printed the ticket, not the text. <code>pending</code> means "not ready yet". Put <code>await</code> back.</p>
+      </div>
+      <p class="break-note"><strong>Remember this one.</strong> Any time you see <code>Promise { &lt;pending&gt; }</code> or <code>[object Promise]</code>, you forgot an <code>await</code>.</p>
+      <details class="show-me"><summary>It says <code>ENOENT: no such file or directory</code></summary>
+        <p>ENOENT means "error, no entry": Node can't find the file. Check the spelling of the file name, and run <code>pwd</code> to check you're in the folder that has it.</p>
+      </details>
+      <details class="show-me"><summary>It says <code>SyntaxError: Unexpected reserved word</code></summary>
+        <p>You used <code>await</code> inside a function that isn't marked <code>async</code>. Put <code>async</code> in front: <code>async function load() { ... }</code>, or <code>const load = async () =&gt; { ... }</code>. At the top level of a file, outside any function, <code>await</code> works on its own, but only when <code>"type"</code> is <code>"module"</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="array-methods" data-kind="Read" data-title="map, filter and find">
+      <h2>map, filter and find</h2>
+      <p>To work with each note, you'll split the text into an array of lines, and then use three array methods. Each one takes an arrow function and runs it on every item.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Method</th><th>What it gives back</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>map</code></td><td>A new array, with every item changed</td><td><code>lines.map((line) =&gt; line.toUpperCase())</code></td></tr>
+          <tr><td><code>filter</code></td><td>A new array, with only the items that pass a test</td><td><code>lines.filter((line) =&gt; line !== "")</code></td></tr>
+          <tr><td><code>find</code></td><td>The <strong>first</strong> item that passes, or <code>undefined</code> if none do</td><td><code>lines.find((line) =&gt; line.startsWith("call"))</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>None of them change the array you started with. That will matter a lot in React.</p>
+      <div class="quiz" data-answer="1">
+        <p><strong>You have an array of players. You want only the ones with more than 10 points. Which method?</strong></p>
+        <button type="button" class="choice"><code>map</code></button>
+        <button type="button" class="choice"><code>filter</code></button>
+        <button type="button" class="choice"><code>find</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>"Only the ones that..." is a <code>filter</code>. <code>find</code> would stop at the first one, and <code>map</code> keeps every player.</p>
+      </div>
+      <details class="learn-more"><summary>Where you'll see <code>map</code> next</summary>
+        <p>In Week 2, you'll show a list in React with <code>map</code>: an array of data goes in, and an array of things to show on the page comes out.</p>
+      </details>
+    </section>
+
+    <section class="step" id="practice-find" data-kind="Practice" data-title="Practice: Find a Player">
+      <h2>Practice: Find a Player</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>findPlayer(players, name)</code> gives back the player object with that name. Use <code>find</code>.</p></div>
+      <pre class="out">findPlayer([{ name: &quot;Ana&quot;, score: 12 }, { name: &quot;Leo&quot;, score: 3 }], &quot;Leo&quot;)
+// gives back { name: &quot;Leo&quot;, score: 3 }</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;findPlayer([{ name: \&quot;Ana\&quot;, score: 12 }, { name: \&quot;Leo\&quot;, score: 3 }], \&quot;Leo\&quot;)&quot;, &quot;show&quot;: &quot;{ name: \&quot;Leo\&quot;, score: 3 }&quot;, &quot;want&quot;: {&quot;name&quot;: &quot;Leo&quot;, &quot;score&quot;: 3}}, {&quot;call&quot;: &quot;findPlayer([{ name: \&quot;Ana\&quot;, score: 12 }, { name: \&quot;Leo\&quot;, score: 3 }], \&quot;Ana\&quot;)&quot;, &quot;show&quot;: &quot;{ name: \&quot;Ana\&quot;, score: 12 }&quot;, &quot;want&quot;: {&quot;name&quot;: &quot;Ana&quot;, &quot;score&quot;: 12}}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">const findPlayer = (players, name) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Call <code>find</code> on <code>players</code>. Its arrow function gets one player at a time, and should be true when <code>player.name</code> matches <code>name</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="notes-app" data-kind="Do This" data-title="Build the Note-Taker">
+      <h2>Build the Note-Taker</h2>
+      <p>Now put it together: a word from the terminal, a file, <code>await</code>, <code>map</code> and <code>filter</code>.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>node notes.js "something"</code> adds a note and lists them all, numbered.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>notes.js</code>:</li></ol>
+        <div class="code"><pre>import { readFile, appendFile } from &quot;node:fs/promises&quot;;
+
+const newNote = process.argv[2];
+
+if (newNote) {
+  await appendFile(&quot;notes.txt&quot;, newNote + &quot;\n&quot;);
+  console.log(`Added: ${newNote}`);
+}
+
+const text = await readFile(&quot;notes.txt&quot;, &quot;utf8&quot;);
+const lines = text
+  .split(&quot;\n&quot;)
+  .map((line) =&gt; line.trim())
+  .filter((line) =&gt; line !== &quot;&quot;);
+
+lines.forEach((line, index) =&gt; {
+  console.log(`${index + 1}. ${line}`);
+});</pre></div>
+        <ol start="2"><li>Run it with no note, then with one:</li></ol>
+        <div class="code"><pre>node notes.js
+node notes.js &quot;practice spread&quot;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">1. buy milk
+2. call grandma
+3. finish Day 4
+
+Added: practice spread
+1. buy milk
+2. call grandma
+3. finish Day 4
+4. practice spread</pre>
+        <p>Open <code>notes.txt</code>: the new note is saved at the bottom. Stop the program and run it again, and it's still there.</p>
+      </div>
+      <p><strong>Read the chain, top to bottom:</strong></p>
+      <ul>
+        <li><code>split("\n")</code> cuts the text into an array, one item per line. <code>"\n"</code> means "new line".</li>
+        <li><code>map</code> trims each line. <code>trim</code> removes spaces and hidden characters at the ends, which Windows sometimes adds.</li>
+        <li><code>filter</code> drops the blank lines, so the blank line in your file doesn't get a number.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="spread" data-kind="Do This" data-title="Spread: Copy with a Change">
+      <h2>Spread: Copy with a Change</h2>
+      <p>Three dots, <code>...</code>, <strong>spread</strong> an array or object out into a new one. Use it to make a copy with a change, and leave the original alone.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've made new arrays and objects with spread, and the originals didn't change.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Make <code>spread.js</code>, and run it:</p>
+        <div class="code"><pre>const morning = [&quot;buy milk&quot;, &quot;call grandma&quot;];
+const night = [&quot;finish Day 4&quot;];
+
+console.log([...morning, ...night]);
+console.log([...morning, &quot;walk the dog&quot;]);
+console.log(morning);
+
+const player = { name: &quot;Ana&quot;, score: 12 };
+const updated = { ...player, score: 13 };
+
+console.log(updated);
+console.log(player);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">[ &#x27;buy milk&#x27;, &#x27;call grandma&#x27;, &#x27;finish Day 4&#x27; ]
+[ &#x27;buy milk&#x27;, &#x27;call grandma&#x27;, &#x27;walk the dog&#x27; ]
+[ &#x27;buy milk&#x27;, &#x27;call grandma&#x27; ]
+{ name: &#x27;Ana&#x27;, score: 13 }
+{ name: &#x27;Ana&#x27;, score: 12 }</pre>
+        <p><code>morning</code> and <code>player</code> are just as they were. <code>{ ...player, score: 13 }</code> copies every key, then the later <code>score</code> replaces the copied one.</p>
+      </div>
+      <details class="learn-more"><summary>Why not just change <code>player.score</code>?</summary>
+        <p>React only updates the page when it gets a <em>new</em> array or object. If you change the old one, React doesn't notice, and the page doesn't update. In Week 3 you'll use spread to add items to a list on the page.</p>
+      </details>
+    </section>
+
+    <section class="step" id="practice-spread" data-kind="Practice" data-title="Practice: Add Points">
+      <h2>Practice: Add Points</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>addScore(player, points)</code> gives back a <strong>new</strong> player with the points added. The player you passed in must not change.</p></div>
+      <pre class="out">addScore({ name: &quot;Ana&quot;, score: 12 }, 5)
+// gives back { name: &quot;Ana&quot;, score: 17 }</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;addScore({ name: \&quot;Ana\&quot;, score: 12 }, 5)&quot;, &quot;show&quot;: &quot;{ name: \&quot;Ana\&quot;, score: 17 }&quot;, &quot;want&quot;: {&quot;name&quot;: &quot;Ana&quot;, &quot;score&quot;: 17}}, {&quot;call&quot;: &quot;(() =&gt; { const leo = { name: \&quot;Leo\&quot;, score: 1 }; addScore(leo, 5); return leo.score; })()&quot;, &quot;show&quot;: &quot;1&quot;, &quot;want&quot;: 1, &quot;say&quot;: &quot;You gave back the right score, but you changed the player that was passed in. Make a copy with spread instead.&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">const addScore = (player, points) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Give back <code>{ ...player, score: ... }</code>. The new score is the old score plus <code>points</code>. If the second check fails, you changed <code>player.score</code> instead of making a copy.</p>
+      </details>
+      <details class="show-me"><summary>It says <code>Unexpected token</code></summary>
+        <p>An arrow function that gives back an object with no <code>return</code> needs parentheses around it: <code>=&gt; ({ ...player })</code>. Without them, JavaScript thinks the <code>{</code> starts the function's body.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Search Program">
+      <h2>Puzzle: A Search Program</h2>
+      <p>These lines make <code>search.js</code>, which prints the notes that have a word in them. Put them in order: the import first, then the word from the terminal, then the file.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>import { readFile } from "node:fs/promises";</code></li>
+        <li><code>const word = process.argv[2];</code></li>
+        <li><code>const text = await readFile("notes.txt", "utf8");</code></li>
+        <li><code>const lines = text.split("\n");</code></li>
+        <li><code>const found = lines.filter((line) =&gt; line.includes(word));</code></li>
+        <li><code>console.log(found);</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Search Your Notes">
+      <h2>Challenge: Search Your Notes</h2>
+      <p>The puzzle's search misses <code>"Day 4"</code> if you search for <code>day</code>, because <code>includes</code> cares about capital letters. Write a better one.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>matching(lines, word)</code> gives back the lines that include the word, with capital letters ignored.</p></div>
+      <pre class="out">matching([&quot;buy milk&quot;, &quot;finish Day 4&quot;], &quot;day&quot;)
+// gives back [&quot;finish Day 4&quot;]</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;matching([\&quot;buy milk\&quot;, \&quot;finish Day 4\&quot;], \&quot;day\&quot;)&quot;, &quot;show&quot;: &quot;[\&quot;finish Day 4\&quot;]&quot;, &quot;want&quot;: [&quot;finish Day 4&quot;]}, {&quot;call&quot;: &quot;matching([\&quot;Buy milk\&quot;, \&quot;MILK again\&quot;, \&quot;call grandma\&quot;], \&quot;Milk\&quot;)&quot;, &quot;show&quot;: &quot;[\&quot;Buy milk\&quot;, \&quot;MILK again\&quot;]&quot;, &quot;want&quot;: [&quot;Buy milk&quot;, &quot;MILK again&quot;]}, {&quot;call&quot;: &quot;matching([\&quot;buy milk\&quot;], \&quot;swim\&quot;)&quot;, &quot;show&quot;: &quot;[]&quot;, &quot;want&quot;: []}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off">const matching = (lines, word) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Use <code>filter</code>. Inside it, compare both in lowercase: <code>line.toLowerCase().includes(word.toLowerCase())</code>.</p>
+      </details>
+      <div class="do"><span class="label">Then make it a program</span>
+        <ol>
+          <li>Make <code>search.js</code> with the puzzle lines, in order.</li>
+          <li>Paste your <code>matching</code> function under the import, and change the <code>found</code> line to use it: <code>const found = matching(lines, word);</code></li>
+          <li>Add <code>.map((line) =&gt; line.trim())</code> to the end of the <code>lines</code> line, like in <code>notes.js</code>.</li>
+          <li>Run <code>node search.js day</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">[ &#x27;finish Day 4&#x27; ]</pre>
+      </div>
+      <div class="do"><span class="label">Stretch</span>
+        <p>Instead of printing the array, print <code>Found 1:</code> and then each note on its own line, starting with <code>- </code>. What happens if you run <code>node search.js</code> with no word? Fix it with <code>||</code>.</p>
+      </div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Your programs now take input and remember things. You also used <code>await</code>, <code>map</code>, <code>filter</code>, <code>find</code> and spread, which you'll use in every React lesson.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>node notes.js "something"</code> adds a note, and it's still there the next time you run it.</label></li>
+        <li><label><input type="checkbox"> <code>node search.js day</code> finds <code>finish Day 4</code>.</label></li>
+        <li><label><input type="checkbox"> You can say what <code>Promise { &lt;pending&gt; }</code> means, and how to fix it.</label></li>
+        <li><label><input type="checkbox"> You can say which of <code>map</code>, <code>filter</code> and <code>find</code> to use for a job.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 1 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol><li>In VS Code's terminal, in your <code>day-4</code> folder, run:</li></ol>
+        <div class="code"><pre>node notes.js &quot;Day 4 done&quot;
+node search.js day</pre></div>
+        <ol start="2">
+          <li>Copy everything those two commands printed: <kbd>Ctrl</kbd> + <kbd>C</kbd> (Windows), <kbd>Command</kbd> + <kbd>C</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> (Chromebook).</li>
+          <li>Paste it into the Moodle answer box and submit.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>Where is the first word you typed in <code>process.argv</code>?</summary><p>At spot 2: <code>process.argv[2]</code>.</p></details>
+      <details class="show-me"><summary>What's the difference between <code>filter</code> and <code>find</code>?</summary><p><code>filter</code> gives back an array of every match. <code>find</code> gives back only the first match, not in an array.</p></details>
+      <details class="show-me"><summary>What does <code>{ ...player, score: 13 }</code> make?</summary><p>A new object with everything from <code>player</code>, but with <code>score</code> set to 13. <code>player</code> doesn't change.</p></details>
+      <p><strong>Tomorrow:</strong> you'll build a command-line app and write your first test, a program that checks your code for you. After that, the Week 1 Project opens. It uses every day's skills, today's <code>process.argv</code> or a saved file included.</p>
+      <div class="links">
+        <a class="lk" href="https://nodejs.org/en/learn/command-line/nodejs-accept-arguments-from-the-command-line" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Command-line arguments</span><span class="lk-host">nodejs.org</span></span><p class="lk-desc">How process.argv works</p></a>
+        <a class="lk" href="https://nodejs.org/en/learn/manipulating-files/reading-files-with-nodejs" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Reading files</span><span class="lk-host">nodejs.org</span></span><p class="lk-desc">readFile, with and without await</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">How to use promises</span><span class="lk-host">MDN</span></span><p class="lk-desc">What a promise is, and what await does</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

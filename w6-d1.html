@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6, Day 1 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 6 <span aria-hidden="true">&rsaquo;</span> Day 1</p>
+
+  <div class="lesson" data-lesson="w6-d1.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 6, Day 1: Styles That Stay Put</h1>
+      <p class="lede">This week is about styling. You already write good CSS. The hard part is keeping it working as a project grows. Today you'll see one small class name break a page it has nothing to do with, and then you'll make that impossible.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>why plain CSS files can break each other</li>
+        <li><strong>CSS Modules</strong>: CSS files whose class names belong to one component</li>
+        <li>how to make one <code>Button</code> component for the whole site</li>
+        <li>which styles should still be shared</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>scope</strong>: where a name can be seen. A variable you make inside a function can't be seen outside it, so two functions can both have a <code>name</code>. Plain CSS has no scope: every class name is seen by the whole page.</li>
+      </ul>
+      <p>The rest of the week: SASS on Day 2, Tailwind on Day 3, a component library on Day 4, and on Day 5, making it work on phones and for everyone.</p>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Two Badges">
+      <h2>Two Badges</h2>
+      <p>Two components each import their own CSS file. Both files have a class called <code>badge</code>:</p>
+      <pre class="out">/* PetCard.css, for the pets page */
+.badge { background: teal; }
+
+/* HelpWanted.css, for the Visit us page */
+.badge { background: brown; }</pre>
+      <p><strong>Predict:</strong> what color is the badge on a pet card?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Teal. <code>PetCard</code> imports <code>PetCard.css</code>, so it gets that one</button>
+        <button type="button" class="choice">It depends on which CSS file is loaded last</button>
+        <button type="button" class="choice">There's an error, because the name is used twice</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>An <code>import</code> of a CSS file adds it to the whole page. It doesn't tie it to the component. If two rules are equally strong, the last one loaded wins, and nothing warns you. You'll see it happen next.</p>
+      </div>
+    </section>
+
+    <section class="step" id="leak" data-kind="Break It" data-title="Break It on Purpose: The Wrong Badge">
+      <h2>Break It on Purpose: The Wrong Badge</h2>
+      <p>The shelter needs dog walkers. You'll add a notice to the <strong>Visit us</strong> page, and it will change the <strong>pets</strong> page.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've seen a style leak from one page into another.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Start your project. Make sure last week's work is committed, so you can always go back:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+git status
+code .
+npm run dev</pre></div>
+        <ol start="2"><li>Look at Mochi and Luna, who are adopted. Their <strong>Adopted!</strong> badges are teal, with round ends.</li>
+        <li>In <code>src/components</code>, make <code>HelpWanted.jsx</code>:</li></ol>
+        <div class="code"><pre>import &quot;./HelpWanted.css&quot;;
+
+function HelpWanted() {
+  return (
+    &lt;section className=&quot;help&quot;&gt;
+      &lt;p className=&quot;badge&quot;&gt;New&lt;/p&gt;
+      &lt;h2&gt;Dog walkers wanted&lt;/h2&gt;
+      &lt;p&gt;One hour a week makes a big difference.&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default HelpWanted;</pre></div>
+        <ol start="4"><li>Make <code>HelpWanted.css</code> next to it:</li></ol>
+        <div class="code"><pre>.help {
+  margin: 16px;
+  padding: 16px;
+  border: 2px dashed #b45309;
+  border-radius: 12px;
+  background: #fffbeb;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: #b45309;
+  color: white;
+  font-weight: bold;
+}</pre></div>
+        <ol start="5"><li>In <code>src/pages/VisitPage.jsx</code>, import it, and put it above the first <code>Card</code>:</li></ol>
+        <div class="code"><pre>import HelpWanted from &quot;../components/HelpWanted.jsx&quot;;</pre></div>
+        <div class="code"><pre>&lt;HelpWanted /&gt;</pre></div>
+        <ol start="6"><li>Look at <strong>Visit us</strong>. Then go to <strong>Our pets</strong>, and refresh.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The notice looks right. But on the pets page, the <strong>Adopted!</strong> badges are now <strong>brown, with square corners</strong>. You didn't touch <code>PetCard</code>, and <code>HelpWanted</code> isn't even on this page.</p></div>
+      <p><code>App.jsx</code> imports every page, so every CSS file is loaded, whichever page you're on. <code>HelpWanted.css</code> came after <code>PetCard.css</code>, so its <code>.badge</code> won.</p>
+      <details class="show-me"><summary>No pet has a badge</summary>
+        <p>Log in as staff, and click <strong>Mark as adopted</strong> on one pet.</p>
+      </details>
+    </section>
+
+    <section class="step" id="first-module" data-kind="Do This" data-title="Your First CSS Module">
+      <h2>Your First CSS Module</h2>
+      <p>You could rename the class to <code>help-wanted-badge</code>, and hope nobody ever picks that name again. Or let Vite make sure of it.</p>
+      <div class="goal"><span class="label">Goal</span><p>Each badge has its own style again.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Rename <code>HelpWanted.css</code> to <code>HelpWanted.module.css</code>. Don't change anything in it.</li>
+          <li>In <code>HelpWanted.jsx</code>, change the import:</li>
+        </ol>
+        <div class="code"><pre>import styles from &quot;./HelpWanted.module.css&quot;;</pre></div>
+        <ol start="3"><li>Change the two class names:</li></ol>
+        <div class="code"><pre>&lt;section className={styles.help}&gt;
+  &lt;p className={styles.badge}&gt;New&lt;/p&gt;</pre></div>
+        <ol start="4"><li>Save, and refresh both pages.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>On <strong>Our pets</strong>, the badges are teal and round again. On <strong>Visit us</strong>, the notice still has its brown one.</p></div>
+      <ul>
+        <li><code>.module.css</code> at the end of the name is what makes it a module. Vite looks for exactly that. There's nothing to install.</li>
+        <li>You import an object, usually called <code>styles</code>. It has one property for each class in the file.</li>
+        <li><code>className={styles.badge}</code> has braces and no quotes, because it's JavaScript.</li>
+      </ul>
+      <details class="show-me"><summary>It says it can't find <code>HelpWanted.css</code></summary>
+        <p>The old <code>import "./HelpWanted.css"</code> is still there. The new line replaces it.</p>
+      </details>
+      <details class="show-me"><summary>The notice has no style at all</summary>
+        <p>Check the file's name. <code>HelpWanted.modules.css</code>, with an s, is a plain CSS file to Vite. Then check that you wrote <code>{styles.help}</code> and not <code>"styles.help"</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="look-inside" data-kind="Do This" data-title="Look Inside">
+      <h2>Look Inside</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know how Vite keeps the names apart.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>On <strong>Visit us</strong>, right-click the <strong>New</strong> badge and choose <strong>Inspect</strong>. Look at its <code>class</code>.</li>
+          <li>In <code>HelpWanted.jsx</code>, under the imports, add <code>console.log(styles);</code> and look in the console.</li>
+          <li>Take the <code>console.log</code> out again.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The class isn't <code>badge</code> anymore. The object in the console shows which name goes with which. Your letters and numbers will be different:</p>
+        <pre class="out">{ help: &quot;_help_1jx3u_1&quot;, badge: &quot;_badge_1jx3u_9&quot; }</pre>
+      </div>
+      <p>Vite gives each class a new name with a code in it. The code comes from the file, so <code>badge</code> in another file gets a different one. You write the short name, and the browser gets the long one.</p>
+      <p>That's scope. <code>styles.badge</code> only means something in a file that imported <code>styles</code>, just like a variable.</p>
+    </section>
+
+    <section class="step" id="card" data-kind="Do This" data-title="Change One You Already Have">
+      <h2>Change One You Already Have</h2>
+      <p><code>card</code> is a name almost every site uses, so <code>Card.css</code> is a good one to protect.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>Card</code> uses a module, and looks the same as before.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Rename <code>Card.css</code> to <code>Card.module.css</code>.</li>
+          <li>In <code>Card.jsx</code>, change the import and the class yourself. It's the same two changes as in the last step.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The cards on <strong>Visit us</strong> and <strong>Breeds</strong> look just like before.</p></div>
+      <p>Changing how code is written without changing what it does is called <strong>refactoring</strong>. The best result is that nobody can tell.</p>
+      <details class="show-me"><summary>Show me</summary>
+        <div class="code"><pre>import styles from &quot;./Card.module.css&quot;;
+
+function Card({ title, children }) {
+  return (
+    &lt;section className={styles.card}&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}
+
+export default Card;</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="button" data-kind="Do This" data-title="One Button for the Whole Site">
+      <h2>One Button for the Whole Site</h2>
+      <p><code>card-button</code> is different. It lives in <code>PetCard.css</code>, with extra rules in <code>index.css</code>, and five other files use it. When many components need the same look, don't share a class. <strong>Share a component.</strong></p>
+      <div class="goal"><span class="label">Goal</span><p>A <code>Button</code> component has all the button styles, and the pet cards use it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>src/components</code>, make <code>Button.module.css</code>. These are the rules you already have, all in one place:</li></ol>
+        <div class="code"><pre>.button {
+  margin: 8px 8px 0 0;
+  padding: 6px 14px;
+  border: 2px solid #db2777;
+  border-radius: 999px;
+  background: white;
+  color: #db2777;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #fce7f3;
+}
+
+.button:focus-visible {
+  outline: 3px solid #0d9488;
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.liked {
+  background: #db2777;
+  color: white;
+}
+
+.liked:hover {
+  background: #be185d;
+}
+
+.danger {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+.danger:hover {
+  background: #b91c1c;
+  color: white;
+}</pre></div>
+        <ol start="2"><li>Make <code>Button.jsx</code>:</li></ol>
+        <div class="code"><pre>import styles from &quot;./Button.module.css&quot;;
+
+function Button({ look, children, ...rest }) {
+  const className = look
+    ? `${styles.button} ${styles[look]}`
+    : styles.button;
+
+  return (
+    &lt;button className={className} {...rest}&gt;
+      {children}
+    &lt;/button&gt;
+  );
+}
+
+export default Button;</pre></div>
+        <ol start="3"><li>In <code>PetCard.jsx</code>, import it, and change all five buttons. Each closing <code>&lt;/button&gt;</code> becomes <code>&lt;/Button&gt;</code>. Here are three of them:</li></ol>
+        <div class="code"><pre>&lt;Button onClick={() =&gt; setTreats(treats + 1)}&gt;Give a treat&lt;/Button&gt;
+
+&lt;Button
+  look={liked ? &quot;liked&quot; : undefined}
+  disabled={busy}
+  onClick={() =&gt; run(onToggleLike)}
+&gt;
+  {liked ? &quot;♥ Liked&quot; : &quot;♡ Like&quot;}
+&lt;/Button&gt;
+
+&lt;Button look=&quot;danger&quot; disabled={busy} onClick={() =&gt; run(onRemove)}&gt;
+  Remove
+&lt;/Button&gt;</pre></div>
+        <ol start="4"><li>Delete every <code>.card-button</code> rule from <code>PetCard.css</code>, and from <code>index.css</code>. There are eight in all. Save.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Log in. The buttons on the pet cards look and work as before: pink, filled in when liked, and red for <strong>Remove</strong>. The other buttons, like <strong>Youngest first</strong>, are plain and gray. You'll fix those next.</p></div>
+      <ul>
+        <li><code>...rest</code> in the props means "everything else, in one object". Then <code>{...rest}</code> puts it all on the real button. That's how <code>onClick</code>, <code>disabled</code> and <code>type</code> get through, without naming each one.</li>
+        <li><code>styles[look]</code> finds a property by the name in a variable. It's the same thing you do with <code>kindColors[kind]</code>.</li>
+        <li>An element can have many classes, with a space between them. The template literal joins two.</li>
+      </ul>
+      <details class="show-me"><summary>I have an <strong>Edit fee</strong> button from the Week 5 challenge</summary>
+        <p>Change that one too, and its <strong>Save</strong> and <strong>Cancel</strong>. Keep <code>type="button"</code> on Cancel. It goes through <code>...rest</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="everywhere" data-kind="Do This" data-title="Find the Rest">
+      <h2>Find the Rest</h2>
+      <div class="goal"><span class="label">Goal</span><p>Every button on the site is a <code>Button</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In VS Code, search the whole project: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>, or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> on a Mac. Type <code>card-button</code>.</li>
+          <li>Open each file in the list. Import <code>Button</code>, and change the tags. From <code>src/pages</code>, the path is <code>../components/Button.jsx</code>.</li>
+          <li>Search again, until there are no results.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The search finds nothing. All the buttons are pink again: on the pets page, <strong>Another dog</strong> on Breeds, and <strong>Log out</strong> on Staff. Log out, and check <strong>Log in</strong> too.</p></div>
+      <p>Want every button on the site to be teal one day? That's now a change in one file.</p>
+      <details class="show-me"><summary>Which files should I find?</summary>
+        <p><code>App.jsx</code> has five. <code>DogOfTheDay.jsx</code>, <code>LoginForm.jsx</code>, <code>NewPetForm.jsx</code> and <code>StaffPage.jsx</code> have one each. Keep <code>type="submit"</code> on the form buttons.</p>
+      </details>
+      <details class="show-me"><summary>The page is blank, and it says <code>Button is not defined</code></summary>
+        <p>One file uses <code>&lt;Button&gt;</code> but doesn't import it. The error names the file.</p>
+      </details>
+    </section>
+
+    <section class="step" id="pet-card" data-kind="Do This" data-title="The Pet Card">
+      <h2>The Pet Card</h2>
+      <p>This is the big one, and it's where the leak happened. In a module the names can be short: it's <code>PetCard</code>'s own file, so <code>pet-card</code> can just be <code>card</code>.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>PetCard</code> uses a module, with all of its styles in one file.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li><code>.pet-list</code> is used by <code>App</code>, not by the card. Move that rule from <code>PetCard.css</code> to <code>index.css</code>.</li>
+          <li>Rename <code>PetCard.css</code> to <code>PetCard.module.css</code>, and make it this. The hover rules came from <code>index.css</code>, so delete <code>.pet-card</code> and <code>.pet-card:hover</code> there:</li>
+        </ol>
+        <div class="code"><pre>.card {
+  flex: 1 1 220px;
+  border: 2px solid #0d9488;
+  border-radius: 12px;
+  padding: 16px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #0f766e;
+}
+
+.adopted {
+  opacity: 0.6;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #0d9488;
+  color: white;
+  font-weight: bold;
+}
+
+.photo {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 8px;
+}</pre></div>
+        <ol start="3"><li>In <code>PetCard.jsx</code>, change the import, and then the outside of the card:</li></ol>
+        <div class="code"><pre>import styles from &quot;./PetCard.module.css&quot;;</pre></div>
+        <div class="code"><pre>&lt;div
+  className={adopted ? `${styles.card} ${styles.adopted}` : styles.card}
+  style={{ borderColor: kindColors[kind] }}
+&gt;</pre></div>
+        <ol start="4"><li>Change the photo to <code>styles.photo</code>, and the badge to <code>styles.badge</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The pets page looks the same as this morning: colored borders, faded cards for Mochi and Luna, round teal badges, and cards that lift when you point at them.</p></div>
+      <p><code>Card</code> and <code>PetCard</code> both have a <code>.card</code> now, and it doesn't matter. Inspect one of each if you want proof.</p>
+    </section>
+
+    <section class="step" id="typo" data-kind="Break It" data-title="Break It on Purpose: A Typo">
+      <h2>Break It on Purpose: A Typo</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know what a wrong class name looks like.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>PetCard.jsx</code>, change <code>styles.adopted</code> to <code>styles.adoptd</code>. Save.</li>
+          <li>Look at Mochi. Look in the console. Then inspect Mochi's card.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Mochi isn't faded anymore. There's <strong>no error</strong>. But the card has a class called <code>undefined</code>:</p>
+        <pre class="out">class=&quot;_card_tv5es_1 undefined&quot;</pre>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> change it back to <code>styles.adopted</code>.</p>
+      <p><code>styles</code> is a normal object, and asking for a property it doesn't have gives <code>undefined</code>. It's a silent failure, like last week's. If a style won't show up, inspect the element first, and look for <code>undefined</code>, or for no class at all.</p>
+    </section>
+
+    <section class="step" id="global" data-kind="Quiz" data-title="What Stays Shared?">
+      <h2>What Stays Shared?</h2>
+      <p>Not everything belongs in a module. Here's a way to choose:</p>
+      <div class="tbl"><table><thead><tr><th>The style is for</th><th>Put it in</th><th>In Happy Paws</th></tr></thead><tbody><tr><td>One component</td><td>That component's <code>.module.css</code></td><td>The pet card, the notice</td></tr><tr><td>A look that many components need</td><td>A component of its own, with a module</td><td><code>Button</code>, <code>Card</code></td></tr><tr><td>The whole page</td><td><code>index.css</code></td><td>The font and background on <code>body</code></td></tr></tbody></table></div>
+      <p><code>.notice</code>, <code>.search</code> and <code>.pet-list</code> still live in <code>index.css</code>. That's fine. You can move a project to modules one file at a time, and plain CSS keeps working next to them.</p>
+      <p><strong>Quiz:</strong> you want every page to have a bit more space between lines of text. Where does <code>line-height</code> go?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">In every component's module</button>
+        <button type="button" class="choice">In <code>Card.module.css</code>, because most text is in a card</button>
+        <button type="button" class="choice">On <code>body</code>, in <code>index.css</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>It's for the whole page, so it belongs in the one file for the whole page. Text inside <code>body</code> gets its <code>line-height</code> too, unless a component sets its own.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Join the Classes">
+      <h2>Practice: Join the Classes</h2>
+      <p>Template literals get messy with three or four classes, and that's how <code>undefined</code> sneaks in. Write a helper that only keeps real names.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>joinClasses(names)</code> takes an array. It gives back one string, with a space between the names. Anything that isn't a name, like <code>undefined</code>, <code>false</code> or <code>""</code>, is left out.</p></div>
+      <pre class="out">joinClasses([&quot;card&quot;, undefined, &quot;adopted&quot;])
+// gives back &quot;card adopted&quot;</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;joinClasses([\&quot;card\&quot;, undefined, \&quot;adopted\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;card adopted\&quot;&quot;, &quot;want&quot;: &quot;card adopted&quot;}, {&quot;call&quot;: &quot;joinClasses([\&quot;card\&quot;, false, \&quot;\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;card\&quot;&quot;, &quot;want&quot;: &quot;card&quot;}, {&quot;call&quot;: &quot;joinClasses([\&quot;button\&quot;, \&quot;liked\&quot;, \&quot;big\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;button liked big\&quot;&quot;, &quot;want&quot;: &quot;button liked big&quot;}, {&quot;call&quot;: &quot;joinClasses([false, undefined])&quot;, &quot;show&quot;: &quot;\&quot;\&quot;&quot;, &quot;want&quot;: &quot;&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">const joinClasses = (names) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Two array methods, one after the other: <code>filter</code> keeps the names that are truthy, and <code>join(" ")</code> makes one string.</p>
+      </details>
+      <details class="learn-more"><summary>Do people really use this?</summary>
+        <p>Yes. A tiny package called <code>clsx</code> does this job, and it's in a lot of React projects. With your helper, the pet card would say <code>joinClasses([styles.card, adopted &amp;&amp; styles.adopted])</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Component with Its Own Styles">
+      <h2>Puzzle: A Component with Its Own Styles</h2>
+      <p>These lines make a sign that's green when the shelter is open. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>import styles from "./Sign.module.css";</code></li>
+        <li><code>function Sign({ open }) {</code></li>
+        <li><code>  const look = open ? styles.open : styles.closed;</code></li>
+        <li><code>  return (</code></li>
+        <li><code>    &lt;p className={look}&gt;</code></li>
+        <li><code>      {open ? "We're open!" : "We're closed."}</code></li>
+        <li><code>    &lt;/p&gt;</code></li>
+        <li><code>  );</code></li>
+        <li><code>}</code></li>
+        <li><code>export default Sign;</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: The Menu">
+      <h2>Challenge: The Menu</h2>
+      <p>Move <code>NavBar</code> to a CSS Module. There's a trap in this one: the menu will look right, except for one thing.</p>
+      <div class="goal"><span class="label">Goal</span><p>The menu uses a module, and the page you're on is still marked in white.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Rename the CSS file, and change the import and <code>className="nav"</code>.</li>
+          <li>Look at the menu. What's missing? Inspect the link for the page you're on, and compare its class to the one in <code>styles</code>.</li>
+          <li>Fix it, with help from the <code>NavLink</code> docs if you need it.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Click through all four pages. Each time, the page you're on is white in the menu, and the others aren't.</p></div>
+      <details class="show-me"><summary>A hint: what went wrong</summary>
+        <p><code>NavLink</code> adds the class <code>active</code> for you. It's the plain word. But in your module, <code>.active</code> now has a long name, so they don't match.</p>
+      </details>
+      <details class="show-me"><summary>A hint: what to do</summary>
+        <p>A <code>NavLink</code>'s <code>className</code> can be a function. React Router calls it with an object that has <code>isActive</code> in it, and uses the class you give back. Write it once, above <code>return</code>:</p>
+        <div class="code"><pre>const linkClass = ({ isActive }) =&gt;
+  isActive ? styles.active : undefined;</pre></div>
+        <p>Then give each link <code>className={linkClass}</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Happy Paws looks almost the same as this morning, and it's much harder to break.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> The notice on <strong>Visit us</strong> has a brown badge, and adopted pets have a teal one.</label></li>
+        <li><label><input type="checkbox"> <code>HelpWanted</code>, <code>Card</code>, <code>Button</code> and <code>PetCard</code> each have a <code>.module.css</code> file.</label></li>
+        <li><label><input type="checkbox"> Searching the project for <code>card-button</code> finds nothing.</label></li>
+        <li><label><input type="checkbox"> Every button still works, logged in and logged out, and the console has no errors.</label></li>
+        <li><label><input type="checkbox"> You can explain what <code>styles.badge</code> is.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Use CSS Modules"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 6 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy your <code>Button.jsx</code>, and paste it into the Moodle answer box.</li>
+          <li>Under it, write one or two sentences: why did the Adopted badge turn brown, and how does a CSS Module stop that?</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> your teal, <code>#0d9488</code>, is typed in a lot of files. On Day 2, SASS lets you give it a name and write less CSS.</p>
+      <div class="links">
+        <a class="lk" href="https://vite.dev/guide/features.html#css-modules" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">CSS Modules in Vite</span><span class="lk-host">vite.dev</span></span><p class="lk-desc">What Vite does with .module.css files</p></a>
+        <a class="lk" href="https://github.com/css-modules/css-modules" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">CSS Modules</span><span class="lk-host">github.com</span></span><p class="lk-desc">The idea, from the people who made it</p></a>
+        <a class="lk" href="https://reactrouter.com/api/components/NavLink" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">NavLink</span><span class="lk-host">reactrouter.com</span></span><p class="lk-desc">For the challenge: className as a function</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

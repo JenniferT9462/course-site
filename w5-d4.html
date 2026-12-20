@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5, Day 4 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 5 <span aria-hidden="true">&rsaquo;</span> Day 4</p>
+
+  <div class="lesson" data-lesson="w5-d4.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 5, Day 4: Change It, Remove It</h1>
+      <p class="lede">Happy Paws can read pets and add them. Today it does the other half of CRUD. Likes will last, pets can be marked as adopted, and staff can remove a pet added by mistake.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li><code>update</code>, to change one row</li>
+        <li><code>delete</code>, to remove one row, and how to ask "Are you sure?"</li>
+        <li>how to notice a change that quietly did nothing</li>
+        <li>styles for buttons that are busy, or dangerous</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>a silent failure</strong>: something that doesn't work, and doesn't tell you. They're the hardest bugs to find, so good code checks that a change really happened.</li>
+      </ul>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Which Pet?">
+      <h2>Which Pet?</h2>
+      <p>This should mark Ziggy, whose <code>id</code> is 4, as adopted. But something is missing:</p>
+      <pre class="out">supabase
+  .from(&quot;pets&quot;)
+  .update({ adopted: true })</pre>
+      <p><strong>Predict:</strong> what's missing?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">The rest of Ziggy's data, like the name and age</button>
+        <button type="button" class="choice"><code>.eq("id", 4)</code>, to say which row</button>
+        <button type="button" class="choice">Nothing. Supabase knows which pet was clicked</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>It's the <code>WHERE</code> from Monday. Supabase protects you here: with no filter, it refuses, and the error says <code>UPDATE requires a WHERE clause</code>. You only send the columns that change, so the name and age stay as they are.</p>
+      </div>
+    </section>
+
+    <section class="step" id="update" data-kind="Do This" data-title="Save the Likes">
+      <h2>Save the Likes</h2>
+      <p>Since Week 3, a like has only lived in state. You'll write one function that can save <em>any</em> change to a pet, and use it for likes first.</p>
+      <div class="goal"><span class="label">Goal</span><p>The Like button sends the change to Supabase. It isn't allowed yet, and the page says so.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Start your project:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+code .
+npm run dev</pre></div>
+        <ol start="2"><li>In <code>App.jsx</code>, add a state under <code>loadError</code>:</li></ol>
+        <div class="code"><pre>const [actionError, setActionError] = useState(null);</pre></div>
+        <ol start="3"><li>Replace all of <code>handleToggleLike</code> with:</li></ol>
+        <div class="code"><pre>async function handleUpdatePet(id, changes) {
+  const { data, error } = await supabase
+    .from(&quot;pets&quot;)
+    .update(changes)
+    .eq(&quot;id&quot;, id)
+    .select()
+    .single();
+  if (error) {
+    console.error(error);
+    setActionError(&quot;Sorry, that change didn&#x27;t save.&quot;);
+    return;
+  }
+  setActionError(null);
+  setPets((current) =&gt;
+    current.map((pet) =&gt; (pet.id === id ? data : pet))
+  );
+}</pre></div>
+        <ol start="4"><li>Where you use <code>PetCard</code>, change the <code>onToggleLike</code> line:</li></ol>
+        <div class="code"><pre>onToggleLike={() =&gt; handleUpdatePet(pet.id, { liked: !pet.liked })}</pre></div>
+        <ol start="5"><li>Show the message. Put this right above <code>&lt;div className="pet-list"&gt;</code>:</li></ol>
+        <div class="code"><pre>{actionError &amp;&amp; &lt;p className=&quot;notice error&quot;&gt;{actionError}&lt;/p&gt;}</pre></div>
+        <ol start="6"><li>Save, and like Biscuit.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>No heart. Above the cards, it says <strong>Sorry, that change didn't save.</strong> The error in the console has these two lines in it:</p>
+        <pre class="out">Cannot coerce the result to a single JSON object
+The result contains 0 rows</pre>
+      </div>
+      <p>That's a strange way to say "you're not allowed". Here's what happened. No policy lets you change pets, so for an update, the database acts as if there are <strong>no rows you can change</strong>. It changed all zero of them. You asked for the single changed row back, with <code>.select().single()</code>, and there wasn't one.</p>
+      <details class="show-me"><summary>My error says <code>permission denied for table pets</code></summary>
+        <p>That's fine. It means the same thing, and the next step fixes it.</p>
+      </details>
+    </section>
+
+    <section class="step" id="update-policy" data-kind="Do This" data-title="Let People Change Pets">
+      <h2>Let People Change Pets</h2>
+      <div class="goal"><span class="label">Goal</span><p>Likes are still there after a refresh.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In Supabase's <strong>SQL Editor</strong>, run this:</li></ol>
+        <div class="code"><pre>GRANT UPDATE ON pets TO anon, authenticated;
+
+CREATE POLICY &quot;Anyone can change a pet&quot;
+ON pets
+FOR UPDATE
+TO anon, authenticated
+USING (true)
+WITH CHECK (true);</pre></div>
+        <ol start="2"><li>Like Biscuit and Luna. Refresh.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Both hearts are still there after the refresh, and the header says <strong>2 favorites</strong>. In the Table Editor, <code>liked</code> is <code>true</code> for both.</p></div>
+      <ul>
+        <li>An update has two parts to its rule. <code>USING</code> says which rows you may change. <code>WITH CHECK</code> says what they may look like afterward.</li>
+        <li>As with adding, you'll limit this to staff tomorrow.</li>
+      </ul>
+      <details class="learn-more"><summary>Everyone shares the same likes?</summary>
+        <p>Yes. There's one <code>liked</code> column, so if you like Biscuit, every visitor sees it. To give each person their own likes, you'd need a second table, with one row for each person and pet.</p>
+      </details>
+    </section>
+
+    <section class="step" id="adopt" data-kind="Do This" data-title="Mark a Pet as Adopted">
+      <h2>Mark a Pet as Adopted</h2>
+      <p><code>handleUpdatePet</code> can save any change, so this button is nearly free.</p>
+      <div class="goal"><span class="label">Goal</span><p>A button on each card marks the pet as adopted, or undoes it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>App.jsx</code>, give <code>PetCard</code> one more prop, under <code>onToggleLike</code>:</li></ol>
+        <div class="code"><pre>onToggleAdopted={() =&gt;
+  handleUpdatePet(pet.id, { adopted: !pet.adopted })
+}</pre></div>
+        <ol start="2"><li>In <code>PetCard.jsx</code>, add <code>onToggleAdopted</code> to the props, and a button after <strong>Read more</strong>:</li></ol>
+        <div class="code"><pre>&lt;button className=&quot;card-button&quot; onClick={onToggleAdopted}&gt;
+  {adopted ? &quot;Not adopted&quot; : &quot;Mark as adopted&quot;}
+&lt;/button&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Mark Ziggy as adopted. The card fades, gets the <strong>Adopted!</strong> badge, and the number of pets looking for a home goes down by one. Refresh: still adopted. Click <strong>Not adopted</strong> to undo it.</p></div>
+      <p>You changed one column, and three places on the page followed. They're all worked out from <code>pets</code>, so you never have to update them yourself.</p>
+    </section>
+
+    <section class="step" id="delete" data-kind="Break It" data-title="Break It on Purpose: The Pet That Came Back">
+      <h2>Break It on Purpose: The Pet That Came Back</h2>
+      <p>Now removing. You haven't made a policy for it yet, so you know it can't work. Watch what it looks like.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've seen a silent failure.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>App.jsx</code>, add this under <code>handleUpdatePet</code>:</li></ol>
+        <div class="code"><pre>async function handleRemovePet(pet) {
+  if (!window.confirm(`Remove ${pet.name} for good?`)) return;
+  const { error } = await supabase
+    .from(&quot;pets&quot;)
+    .delete()
+    .eq(&quot;id&quot;, pet.id);
+  if (error) {
+    console.error(error);
+    setActionError(`Sorry, ${pet.name} wasn&#x27;t removed.`);
+    return;
+  }
+  setActionError(null);
+  setPets((current) =&gt; current.filter((p) =&gt; p.id !== pet.id));
+}</pre></div>
+        <ol start="2"><li>Give <code>PetCard</code> the prop <code>onRemove={() =&gt; handleRemovePet(pet)}</code>.</li>
+        <li>In <code>PetCard.jsx</code>, add <code>onRemove</code> to the props, and one last button:</li></ol>
+        <div class="code"><pre>&lt;button className=&quot;card-button danger&quot; onClick={onRemove}&gt;Remove&lt;/button&gt;</pre></div>
+        <ol start="4"><li>Remove one of the test pets you added yesterday, like Noodle, and click <strong>OK</strong>. Then refresh the page.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Noodle disappears. No error, not even in the console. After the refresh, <strong>Noodle is back</strong>.</p></div>
+      <p>The database removed zero rows, and Supabase doesn't call that an error. Your code saw no error, so it took Noodle out of state. The page said one thing, and the database said another.</p>
+      <p class="break-note"><strong>You'll fix it in the next step:</strong> with a policy, and with code that checks.</p>
+      <details class="show-me"><summary>Mine did show an error: <code>permission denied for table pets</code></summary>
+        <p>Your project locks new tables in two ways, so you get a louder "no" than most people. The next step opens both. Read the rest of this step anyway: once a table has its <code>GRANT</code>, a missing policy is silent for you too.</p>
+      </details>
+    </section>
+
+    <section class="step" id="delete-fix" data-kind="Do This" data-title="Remove It for Real">
+      <h2>Remove It for Real</h2>
+      <div class="goal"><span class="label">Goal</span><p>Removed pets stay gone, and if nothing was removed, the page says so.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>First, the code. In <code>handleRemovePet</code>, ask for the removed rows back, and check that there's one:</li></ol>
+        <div class="code"><pre>const { data, error } = await supabase
+  .from(&quot;pets&quot;)
+  .delete()
+  .eq(&quot;id&quot;, pet.id)
+  .select();
+if (error || data.length === 0) {</pre></div>
+        <ol start="2">
+          <li>Try to remove Noodle again. This time you get the truth: <strong>Sorry, Noodle wasn't removed.</strong></li>
+          <li>Now the policy. In the SQL Editor, run:</li>
+        </ol>
+        <div class="code"><pre>GRANT DELETE ON pets TO anon, authenticated;
+
+CREATE POLICY &quot;Anyone can remove a pet&quot;
+ON pets
+FOR DELETE
+TO anon, authenticated
+USING (true);</pre></div>
+        <ol start="4"><li>Remove Noodle, and refresh.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Noodle is gone, and stays gone. Click <strong>Remove</strong> on Biscuit, then <strong>Cancel</strong>: Biscuit stays.</p></div>
+      <ul>
+        <li><code>window.confirm</code> shows a small box, and gives back <code>true</code> for <strong>OK</strong> or <code>false</code> for <strong>Cancel</strong>. There's no undo for a delete, so always ask.</li>
+        <li>A delete policy only needs <code>USING</code>. There's no row left afterward to check.</li>
+      </ul>
+      <details class="show-me"><summary>I removed one of the first six pets</summary>
+        <p>Add the pet again with an <code>INSERT</code> in the SQL Editor. You have all six in Day 1, Step 6. The <code>id</code> will be a new number, and that's fine.</p>
+      </details>
+    </section>
+
+    <section class="step" id="buttons" data-kind="Do This" data-title="Busy Buttons and Dangerous Ones">
+      <h2>Busy Buttons and Dangerous Ones</h2>
+      <p><strong>Remove</strong> looks just like <strong>Give a treat</strong>, and nothing stops a double click. Fix both.</p>
+      <div class="goal"><span class="label">Goal</span><p>Remove is red, and a card's buttons turn off while a change is being saved.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PetCard.css</code>, add:</li></ol>
+        <div class="code"><pre>.card-button.danger {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+.card-button.danger:hover {
+  background: #b91c1c;
+  color: white;
+}
+
+.card-button:focus-visible {
+  outline: 3px solid #0d9488;
+  outline-offset: 2px;
+}</pre></div>
+        <ol start="2"><li>In <code>PetCard.jsx</code>, under the other states, add:</li></ol>
+        <div class="code"><pre>const [busy, setBusy] = useState(false);
+
+async function run(action) {
+  setBusy(true);
+  await action();
+  setBusy(false);
+}</pre></div>
+        <ol start="3"><li>On the three buttons that save something, use <code>run</code>, and turn the button off while it's busy. Here's the Remove button:</li></ol>
+        <div class="code"><pre>&lt;button
+  className=&quot;card-button danger&quot;
+  disabled={busy}
+  onClick={() =&gt; run(onRemove)}
+&gt;
+  Remove
+&lt;/button&gt;</pre></div>
+        <ol start="4"><li>Do the same for <strong>Like</strong>, with <code>run(onToggleLike)</code>, and <strong>Mark as adopted</strong>, with <code>run(onToggleAdopted)</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Choose <strong>Slow 4G</strong> in the Network tab, and like Pepper: three of Pepper's buttons fade until the heart fills in. The other cards still work. Press <kbd>Tab</kbd> through a card: you can always see which button you're on.</p></div>
+      <ul>
+        <li><code>run</code> takes a function and calls it. The <code>await</code> works because your handlers in <code>App</code> are <code>async</code>.</li>
+        <li><code>:focus-visible</code> is like <code>:focus</code>, but a button only shows it for people using a keyboard.</li>
+        <li>Red means danger to many people, but not to everyone. The word <strong>Remove</strong> has to make sense without the color.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="silent" data-kind="Quiz" data-title="When Nothing Happens">
+      <h2>When Nothing Happens</h2>
+      <p>You've now met every kind of "not allowed". They don't look the same:</p>
+      <div class="tbl"><table><thead><tr><th>You try to</th><th>With no policy for it</th><th>How you notice</th></tr></thead><tbody><tr><td>Read</td><td>An empty list, no error</td><td>No rows show up</td></tr><tr><td>Add</td><td>An error: <code>violates row-level security policy</code></td><td><code>error</code></td></tr><tr><td>Change</td><td>Zero rows change, no error</td><td>Ask for the row back with <code>.select().single()</code></td></tr><tr><td>Remove</td><td>Zero rows go, no error</td><td>Ask for the rows back with <code>.select()</code>, and check <code>length</code></td></tr></tbody></table></div>
+      <p><strong>Quiz:</strong> a classmate says, "I removed a pet and it came back when I refreshed. But there's no error!" What do you check first?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">Their internet connection</button>
+        <button type="button" class="choice">The <code>key</code> in their list</button>
+        <button type="button" class="choice">Whether the table has a policy for <code>DELETE</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The pet left the page, so state changed. It came back from the database, so no row was removed. No error and no removed row is what a missing policy looks like. With no internet, there would be an error.</p>
+      </div>
+    </section>
+
+    <section class="step" id="crud-done" data-kind="Quiz" data-title="All Four Letters">
+      <h2>All Four Letters</h2>
+      <div class="tbl"><table><thead><tr><th>CRUD</th><th>Supabase</th><th>Then, in state</th></tr></thead><tbody><tr><td>Create</td><td><code>.insert(newPet)</code></td><td><code>[...current, data]</code></td></tr><tr><td>Read</td><td><code>.select("*")</code></td><td><code>setPets(data)</code></td></tr><tr><td>Update</td><td><code>.update(changes).eq("id", id)</code></td><td><code>current.map(...)</code></td></tr><tr><td>Delete</td><td><code>.delete().eq("id", id)</code></td><td><code>current.filter(...)</code></td></tr></tbody></table></div>
+      <p>Each one is the same two moves: change the database, then make state match.</p>
+      <p><strong>Quiz:</strong> why not change state <em>first</em>, so it feels faster?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">You can, but then you have to change it back if the save fails</button>
+        <button type="button" class="choice">React doesn't allow it</button>
+        <button type="button" class="choice">It would save twice</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Some apps do this for likes. It's called an <strong>optimistic update</strong>. It feels instant, but it needs code to undo it when the save fails. Waiting for the database is simpler, and always shows what's true.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Make State Match">
+      <h2>Practice: Make State Match</h2>
+      <p>Plain JavaScript: the database gave you back a saved pet. Put it in the list, in place of the old one.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>replacePet(pets, saved)</code> gives back a new array. The pet with the same <code>id</code> as <code>saved</code> is replaced by <code>saved</code>. The rest, and the order, stay the same.</p></div>
+      <pre class="out">replacePet(
+  [{ id: 1, fee: 50 }, { id: 2, fee: 35 }],
+  { id: 2, fee: 20 }
+)
+// gives back [{ id: 1, fee: 50 }, { id: 2, fee: 20 }]</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;replacePet([{ id: 1, fee: 50 }, { id: 2, fee: 35 }], { id: 2, fee: 20 })&quot;, &quot;show&quot;: &quot;[{ id: 1, fee: 50 }, { id: 2, fee: 20 }]&quot;, &quot;want&quot;: [{&quot;id&quot;: 1, &quot;fee&quot;: 50}, {&quot;id&quot;: 2, &quot;fee&quot;: 20}]}, {&quot;call&quot;: &quot;replacePet([{ id: 1, fee: 50 }, { id: 2, fee: 35 }], { id: 1, fee: 0 })&quot;, &quot;show&quot;: &quot;[{ id: 1, fee: 0 }, { id: 2, fee: 35 }]&quot;, &quot;want&quot;: [{&quot;id&quot;: 1, &quot;fee&quot;: 0}, {&quot;id&quot;: 2, &quot;fee&quot;: 35}]}, {&quot;call&quot;: &quot;replacePet([{ id: 1, fee: 50 }], { id: 9, fee: 5 })&quot;, &quot;show&quot;: &quot;[{ id: 1, fee: 50 }]&quot;, &quot;want&quot;: [{&quot;id&quot;: 1, &quot;fee&quot;: 50}]}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">const replacePet = (pets, saved) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>It's the <code>map</code> from <code>handleUpdatePet</code>: for each pet, if its <code>id</code> is the same as <code>saved.id</code>, give back <code>saved</code>. If not, give back the pet. Don't forget <code>return</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: Remove, and Make Sure">
+      <h2>Puzzle: Remove, and Make Sure</h2>
+      <p>These lines remove a pet, and only change the page if it really happened. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>async function handleRemovePet(pet) {</code></li>
+        <li><code>  const { data, error } = await supabase</code></li>
+        <li><code>    .from("pets")</code></li>
+        <li><code>    .delete()</code></li>
+        <li><code>    .eq("id", pet.id)</code></li>
+        <li><code>    .select();</code></li>
+        <li><code>  if (error || data.length === 0) return;</code></li>
+        <li><code>  setPets((current) =&gt; current.filter((p) =&gt; p.id !== pet.id));</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Change the Fee">
+      <h2>Challenge: Change the Fee</h2>
+      <p>It's adoption weekend, and fees are changing. Let the staff edit a pet's fee right on its card.</p>
+      <div class="goal"><span class="label">Goal</span><p>An <strong>Edit fee</strong> button turns the fee into a box, with <strong>Save</strong> and <strong>Cancel</strong>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>PetCard</code>, add a state for whether it's being edited, and one for what's in the box.</li>
+          <li>While it's being edited, show a small form with a number box instead of the fee. <strong>Save</strong> submits it. <strong>Cancel</strong> closes it and changes nothing.</li>
+          <li>Pass a function from <code>App</code> that takes the new fee and calls <code>handleUpdatePet</code>. Send a number, not text.</li>
+          <li>In the SQL Editor, add a rule that a fee can't be below 0, like yesterday's rule for age.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Change Pepper's fee to 10 and refresh: <strong>$10.00</strong>. Open it again, type 99 and click <strong>Cancel</strong>: still $10.00. Try -5: the page says the change didn't save.</p></div>
+      <details class="show-me"><summary>A hint for opening it</summary>
+        <p>When <strong>Edit fee</strong> is clicked, set both: the box starts with the fee the pet has now, <code>setFeeText(String(fee))</code>, and <code>setEditing(true)</code>.</p>
+      </details>
+      <details class="show-me"><summary>A hint for the prop</summary>
+        <div class="code"><pre>onChangeFee={(newFee) =&gt; handleUpdatePet(pet.id, { fee: newFee })}</pre></div>
+      </details>
+      <details class="show-me"><summary>A hint for Cancel</summary>
+        <p>A button inside a form submits it, unless you say otherwise. Give Cancel <code>type="button"</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Happy Paws does all of CRUD. Every change is saved, checked, and shown only if it really happened.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> A like is still there after a refresh.</label></li>
+        <li><label><input type="checkbox"> Marking a pet as adopted lasts, and you can undo it.</label></li>
+        <li><label><input type="checkbox"> Removing a pet asks first, and the pet stays gone after a refresh.</label></li>
+        <li><label><input type="checkbox"> <strong>Remove</strong> is red, and buttons turn off while they save.</label></li>
+        <li><label><input type="checkbox"> The six pets from Monday are in your table.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Update and remove pets"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 5 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy your <code>handleRemovePet</code> function, and paste it into the Moodle answer box.</li>
+          <li>Under it, write one sentence: why did the pet come back after the refresh, the first time you removed it?</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> right now, any stranger could remove every pet. On Day 5, staff log in, and only they can change things.</p>
+      <div class="links">
+        <a class="lk" href="https://supabase.com/docs/reference/javascript/update" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Modify data: update()</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">Changing rows, with examples</p></a>
+        <a class="lk" href="https://supabase.com/docs/reference/javascript/delete" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Delete data: delete()</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">Removing rows, with examples</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">:focus-visible</span><span class="lk-host">developer.mozilla.org</span></span><p class="lk-desc">Styles for people using a keyboard</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Day 2 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 2 <span aria-hidden="true">&rsaquo;</span> Day 2</p>
+
+  <div class="lesson" data-lesson="w2-d2.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 2, Day 2: Build with Components</h1>
+      <p class="lede">A React page is made of <strong>components</strong>: small pieces, each in its own file, that fit together like blocks.</p>
+      <p>This week you'll build a page for an animal shelter, a little more each day. Today you'll make its first components: a header, a pet card and a footer, each with its own CSS.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how to write a component, and use it like a tag: <code>&lt;Header /&gt;</code></li>
+        <li><code>export default</code> and <code>import</code>, to give each component its own file</li>
+        <li>JSX's rules: one parent, <code>className</code>, and <code>{ }</code> for JavaScript</li>
+        <li>how to give a component its own CSS file</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>component</strong>: a piece of a page you write once and use anywhere, as many times as you like</li>
+      </ul>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Two Tags at Once?">
+      <h2>Two Tags at Once?</h2>
+      <p>A component gives back what it shows on the page. This one gives back two tags, side by side:</p>
+      <div class="code"><pre>function Footer() {
+  return &lt;p&gt;Thanks for visiting!&lt;/p&gt;&lt;footer&gt;Happy Paws Shelter&lt;/footer&gt;;
+}</pre></div>
+      <p><strong>Predict:</strong> what happens?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Both tags show on the page.</button>
+        <button type="button" class="choice">An error. A component can only give back one thing.</button>
+        <button type="button" class="choice">Only the <code>&lt;p&gt;</code> shows.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Remember what JSX turns into: a function call. A function can only <code>return</code> one value, so two tags need one parent around them. You'll see the error, and the fix, today.</p>
+      </div>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Start the Shelter Page">
+      <h2>Start the Shelter Page</h2>
+      <div class="goal"><span class="label">Goal</span><p>A new Vite project with the starter page cleared out.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Stop yesterday's dev server with <kbd>Ctrl</kbd> + <kbd>C</kbd> if it's still running. Then make the project:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2
+npm create vite@latest happy-paws -- --template react --no-interactive
+cd happy-paws
+npm install
+code .</pre></div>
+        <ol start="2">
+          <li>Delete <code>src/App.css</code>. You'll write your own CSS.</li>
+          <li>Replace <strong>everything</strong> in <code>src/index.css</code> with this:</li>
+        </ol>
+        <div class="code"><pre>body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+  background: #fffbf5;
+}</pre></div>
+        <ol start="4"><li>Replace <strong>everything</strong> in <code>src/App.jsx</code> with this:</li></ol>
+        <div class="code"><pre>function App() {
+  return (
+    &lt;main&gt;
+      &lt;p&gt;Find your new best friend.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;</pre></div>
+        <ol start="5"><li>Run <code>npm run dev</code>, and open the address it prints.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>A plain page that says <strong>Find your new best friend.</strong></p></div>
+      <details class="show-me"><summary>It says <code>Failed to resolve import "./App.css"</code></summary>
+        <p>Your <code>App.jsx</code> still has the starter's <code>import './App.css'</code> line. Replace everything in the file, so that line is gone.</p>
+      </details>
+    </section>
+
+    <section class="step" id="first-component" data-kind="Do This" data-title="Your First Component">
+      <h2>Your First Component</h2>
+      <p>A component is a function that gives back JSX. Its name <strong>must start with a capital letter</strong>. You use it like a tag.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <code>Header</code> component shows the shelter's name above the sentence.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Change <code>App.jsx</code> to this, and save:</p>
+        <div class="code"><pre>function Header() {
+  return (
+    &lt;header&gt;
+      &lt;h1&gt;Happy Paws Shelter&lt;/h1&gt;
+    &lt;/header&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;main&gt;
+        &lt;p&gt;Find your new best friend.&lt;/p&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><strong>Happy Paws Shelter</strong> shows in big letters, above the sentence.</p></div>
+      <ul>
+        <li><code>&lt;Header /&gt;</code> runs your <code>Header</code> function and puts what it gives back right there.</li>
+        <li><code>&lt;&gt;</code> and <code>&lt;/&gt;</code> hold the header and the main together, without adding a tag to the page. You'll see why they're needed in a few steps.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-lowercase" data-kind="Break It" data-title="Break It on Purpose: A Lowercase Name">
+      <h2>Break It on Purpose: A Lowercase Name</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know why component names start with a capital letter.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>In <code>App</code>, change <code>&lt;Header /&gt;</code> to <code>&lt;header /&gt;</code>, and save.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The heading is gone, and there's no error at all, not even in the console.</p>
+        <p>JSX reads a lowercase tag as plain HTML. <code>&lt;header /&gt;</code> is an empty HTML <code>&lt;header&gt;</code> tag, so React never runs your function. A capital letter means "my component".</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> change it back to <code>&lt;Header /&gt;</code>. When something you made doesn't show up and there's no error, check the capital letter first.</p>
+    </section>
+
+    <section class="step" id="own-file" data-kind="Do This" data-title="Give It Its Own File">
+      <h2>Give It Its Own File</h2>
+      <p>Real React apps keep each component in its own file, in a <code>components</code> folder. It's the same <code>export default</code> and <code>import</code> you used in Week 1.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>Header</code> lives in its own file, and the page looks the same.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make a folder <code>src/components</code>, and in it a file <code>Header.jsx</code>. The file's name matches the component's.</li></ol>
+        <div class="code"><pre>function Header() {
+  return (
+    &lt;header&gt;
+      &lt;h1&gt;Happy Paws Shelter&lt;/h1&gt;
+    &lt;/header&gt;
+  );
+}
+
+export default Header;</pre></div>
+        <ol start="2"><li>In <code>App.jsx</code>, delete the <code>Header</code> function, and add this line at the very top:</li></ol>
+        <div class="code"><pre>import Header from &quot;./components/Header.jsx&quot;;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The page looks exactly the same. Now <code>App.jsx</code> is shorter, and <code>Header</code> can be used by any file that imports it.</p></div>
+      <details class="show-me"><summary>The page went blank</summary>
+        <p>Press <kbd>F12</kbd> and open the <strong>Console</strong>. If it says <code>Header is not defined</code>, the import line is missing from <code>App.jsx</code>. If it says <code>does not provide an export named 'default'</code>, <code>Header.jsx</code> is missing <code>export default Header;</code> at the bottom.</p>
+      </details>
+      <details class="show-me"><summary>It says <code>Failed to resolve import</code></summary>
+        <p>The path is wrong. Check the folder name, the file name and <code>.jsx</code>. Check capital letters too: <code>Header.jsx</code> and <code>header.jsx</code> are different files on a Chromebook, and on the server your site goes on.</p>
+      </details>
+    </section>
+
+    <section class="step" id="curly-braces" data-kind="Do This" data-title="JavaScript Inside JSX">
+      <h2>JavaScript Inside JSX</h2>
+      <p>Inside JSX, curly braces <code>{ }</code> mean "run this JavaScript and show the answer". It's like <code>${ }</code> in a template string.</p>
+      <div class="goal"><span class="label">Goal</span><p>The header shows a value from a variable and one from some math.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Change <code>Header.jsx</code> to this:</p>
+        <div class="code"><pre>const shelterName = &quot;Happy Paws Shelter&quot;;
+
+function Header() {
+  return (
+    &lt;header&gt;
+      &lt;h1&gt;{shelterName}&lt;/h1&gt;
+      &lt;p&gt;Open {7 - 1} days a week&lt;/p&gt;
+    &lt;/header&gt;
+  );
+}
+
+export default Header;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The page says <strong>Happy Paws Shelter</strong> and <strong>Open 6 days a week</strong>. Change <code>shelterName</code> and save: the heading changes too.</p></div>
+      <p><strong>JSX's rules so far:</strong></p>
+      <div class="tbl"><table>
+        <thead><tr><th>Rule</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Component names start with a capital letter</td><td><code>&lt;Header /&gt;</code>, not <code>&lt;header /&gt;</code></td></tr>
+          <tr><td>Every tag closes</td><td><code>&lt;img /&gt;</code>, <code>&lt;br /&gt;</code></td></tr>
+          <tr><td><code>{ }</code> runs JavaScript</td><td><code>{shelterName}</code>, <code>{7 - 1}</code></td></tr>
+          <tr><td>A component gives back one thing</td><td>Wrap tags in a parent, or in <code>&lt;&gt;</code> and <code>&lt;/&gt;</code></td></tr>
+          <tr><td>Use <code>className</code>, not <code>class</code></td><td><code>&lt;header className="site-header"&gt;</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="quiz" data-answer="2">
+        <p><strong>What does <code>&lt;p&gt;shelterName&lt;/p&gt;</code> show, with no curly braces?</strong></p>
+        <button type="button" class="choice"><code>Happy Paws Shelter</code></button>
+        <button type="button" class="choice">An error</button>
+        <button type="button" class="choice">The word <code>shelterName</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Without <code>{ }</code>, it's just text, like typing it into HTML. The braces are what make JSX run the variable.</p>
+      </div>
+    </section>
+
+    <section class="step" id="break-two-tags" data-kind="Break It" data-title="Break It on Purpose: Two Tags">
+      <h2>Break It on Purpose: Two Tags</h2>
+      <p>Now test your prediction from the start of the lesson.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <code>Footer</code> component that gives back two tags, the right way.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>src/components/Footer.jsx</code>, with two tags side by side:</li></ol>
+        <div class="code"><pre>function Footer() {
+  return (
+    &lt;p&gt;Thanks for visiting!&lt;/p&gt;
+    &lt;footer&gt;Happy Paws Shelter&lt;/footer&gt;
+  );
+}
+
+export default Footer;</pre></div>
+        <ol start="2"><li>In <code>App.jsx</code>, import it at the top, and put <code>&lt;Footer /&gt;</code> under <code>&lt;/main&gt;</code>. Save both.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">[plugin:vite:oxc] Transform failed with 1 error:
+[PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.
+   ╭─[ src/components/Footer.jsx:4:5 ]
+ 4 │     &lt;footer&gt;Happy Paws Shelter&lt;/footer&gt;
+   │
+   │ Help: Did you want a JSX fragment `&lt;&gt;...&lt;/&gt;`?</pre>
+        <p><strong>Adjacent</strong> means "next to each other". Vite even suggests the fix.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put <code>&lt;&gt;</code> on the line after <code>return (</code>, and <code>&lt;/&gt;</code> on the line before <code>);</code>. That's a <strong>fragment</strong>: a parent that holds tags together without adding anything to the page. Save, and the footer shows.</p>
+      <details class="learn-more"><summary>Fragment or <code>&lt;div&gt;</code>?</summary>
+        <p>A <code>&lt;div&gt;</code> works too, but it adds a real tag to the page, which can get in the way of your CSS. Use a fragment when you only need to group things, and a <code>&lt;div&gt;</code> when you want to style the group.</p>
+      </details>
+    </section>
+
+    <section class="step" id="css" data-kind="Do This" data-title="Give a Component Its Own CSS">
+      <h2>Give a Component Its Own CSS</h2>
+      <p>A component can import its own CSS file. Vite adds it to the page for you.</p>
+      <div class="goal"><span class="label">Goal</span><p>The header is teal, with white, centered text.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>src/components/Header.css</code>:</li></ol>
+        <div class="code"><pre>.site-header {
+  background: #0d9488;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}</pre></div>
+        <ol start="2"><li>In <code>Header.jsx</code>, import the CSS at the top, and give the header its class:</li></ol>
+        <div class="code"><pre>import &quot;./Header.css&quot;;</pre></div>
+        <div class="code"><pre>&lt;header className=&quot;site-header&quot;&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The header is a teal band across the top, with the name and the days in white.</p></div>
+      <div class="do"><span class="label">Try it</span>
+        <p>Change <code>className</code> to <code>class</code>, save, and open the console with <kbd>F12</kbd>. The page still looks right, but React complains:</p>
+        <pre class="out">Invalid DOM property `class`. Did you mean `className`?</pre>
+        <p><code>class</code> already means something in JavaScript, so JSX uses <code>className</code>. Change it back.</p>
+      </div>
+      <details class="learn-more"><summary>Why <code>import "./Header.css"</code> has no name</summary>
+        <p>You're not getting a value out of the file, like a function. You're telling Vite "this component needs these styles". Vite bundles every imported CSS file into the build's one <code>.css</code> file.</p>
+      </details>
+    </section>
+
+    <section class="step" id="reuse" data-kind="Do This" data-title="Write Once, Use Three Times">
+      <h2>Write Once, Use Three Times</h2>
+      <p>The best thing about a component: once it's written, you can use it as many times as you like.</p>
+      <div class="goal"><span class="label">Goal</span><p>Three pet cards on the page, from one component.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>src/components/PetCard.jsx</code>:</li></ol>
+        <div class="code"><pre>import &quot;./PetCard.css&quot;;
+
+function PetCard() {
+  return (
+    &lt;div className=&quot;pet-card&quot;&gt;
+      &lt;h2&gt;Biscuit&lt;/h2&gt;
+      &lt;p&gt;Dog, 3 years old&lt;/p&gt;
+      &lt;p&gt;Loves fetch and belly rubs.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default PetCard;</pre></div>
+        <ol start="2"><li>Make <code>src/components/PetCard.css</code>:</li></ol>
+        <div class="code"><pre>.pet-card {
+  border: 2px solid #0d9488;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px;
+}
+
+.pet-card h2 {
+  margin-top: 0;
+  color: #0f766e;
+}</pre></div>
+        <ol start="3"><li>In <code>App.jsx</code>, import it, and put it inside <code>&lt;main&gt;</code> three times:</li></ol>
+        <div class="code"><pre>&lt;main&gt;
+  &lt;p&gt;Find your new best friend.&lt;/p&gt;
+  &lt;PetCard /&gt;
+  &lt;PetCard /&gt;
+  &lt;PetCard /&gt;
+&lt;/main&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Three teal-bordered cards, all saying <strong>Biscuit</strong>. Change the text in <code>PetCard.jsx</code> once, and all three change.</p></div>
+      <p>A shelter with three identical dogs named Biscuit is a strange shelter, though. Tomorrow, <strong>props</strong> let each card show something different.</p>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Component File">
+      <h2>Puzzle: A Component File</h2>
+      <p>These lines make a whole component file. Put them in order: imports first, then the function, then the export.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>import "./Hours.css";</code></li>
+        <li><code>function Hours() {</code></li>
+        <li><code>  return &lt;p className="hours"&gt;Open 10 to 6&lt;/p&gt;;</code></li>
+        <li><code>}</code></li>
+        <li><code>export default Hours;</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Finish the Footer">
+      <h2>Practice: Finish the Footer</h2>
+      <div class="goal"><span class="label">Goal</span><p>A styled footer that always shows this year.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Give the <code>&lt;footer&gt;</code> a <code>className</code>, and make a <code>Footer.css</code> for it: centered, gray text, with some padding.</li>
+          <li>Change the footer's text to <code>&copy; {new Date().getFullYear()} Happy Paws Shelter</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Thanks for visiting!
+© 2027 Happy Paws Shelter</pre>
+        <p>The year comes from the computer's clock, so it stays right every January.</p>
+      </div>
+      <details class="show-me"><summary>Show me one way</summary>
+        <div class="code"><pre>.site-footer {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px;
+}</pre></div>
+        <p>And in <code>Footer.jsx</code>: <code>import "./Footer.css";</code> at the top, and <code>&lt;footer className="site-footer"&gt;</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: A Component of Your Own">
+      <h2>Challenge: A Component of Your Own</h2>
+      <p>Make one more component, from nothing, with no code to copy.</p>
+      <div class="goal"><span class="label">Goal</span><p>An <code>Hours</code> component, with its own CSS file, between the pet cards and the footer.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ul>
+          <li>Show at least two lines of opening hours, like <em>Monday to Saturday: 10 to 6</em>.</li>
+          <li>Give it a heading, a <code>className</code> and a CSS file with at least two properties.</li>
+          <li>Use <code>{ }</code> at least once, for a value from a variable.</li>
+        </ul>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The hours show on the page, styled. Then run <code>npm run build</code> in a second terminal. It finishes with <code>built in</code> and no errors.</p>
+      </div>
+      <details class="show-me"><summary>Stuck? How to start</summary>
+        <p>Copy the shape of <code>PetCard.jsx</code>: an import for the CSS, a function that gives back one parent tag, and <code>export default</code>. Then import it in <code>App.jsx</code> and use <code>&lt;Hours /&gt;</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Your page is made of components now: each in its own file, each with its own CSS, put together in <code>App</code>.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> The page shows the teal header, three pet cards, your hours and the footer.</label></li>
+        <li><label><input type="checkbox"> Every component is in its own file in <code>src/components</code>, with <code>export default</code>.</label></li>
+        <li><label><input type="checkbox"> <code>npm run build</code> finishes with no errors.</label></li>
+        <li><label><input type="checkbox"> Your project is committed: <code>git init</code>, <code>git add .</code>, <code>git commit -m "Shelter components"</code>.</label></li>
+      </ul>
+      <details class="show-me"><summary>Windows: <code>git add</code> printed lots of <code>LF will be replaced by CRLF</code> warnings</summary>
+        <p>That's fine. Windows and Macs end lines in text files slightly differently, and Git is telling you it will handle it. Your commit still works: check with <code>git log</code>.</p>
+      </details>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 2 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy all of <code>src/App.jsx</code>, and paste it into the Moodle answer box.</li>
+          <li>Under it, paste all of your <code>Hours.jsx</code>.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>Why must <code>Header</code> start with a capital letter?</summary><p>JSX reads lowercase tags as HTML. A capital letter tells it to run your component.</p></details>
+      <details class="show-me"><summary>When do you need <code>&lt;&gt;</code> and <code>&lt;/&gt;</code>?</summary><p>When a component gives back more than one tag side by side. A component can only give back one thing.</p></details>
+      <details class="show-me"><summary>What do the curly braces in <code>{shelterName}</code> do?</summary><p>They run JavaScript and show the answer, instead of showing the word itself.</p></details>
+      <p><strong>Tomorrow:</strong> props, so one <code>PetCard</code> component can show three different pets. Keep your <code>happy-paws</code> project: you'll keep building it.</p>
+      <div class="links">
+        <a class="lk" href="https://react.dev/learn/your-first-component" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Your first component</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Writing and using components</p></a>
+        <a class="lk" href="https://react.dev/learn/importing-and-exporting-components" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Importing and exporting components</span><span class="lk-host">react.dev</span></span><p class="lk-desc">One component per file</p></a>
+        <a class="lk" href="https://react.dev/learn/javascript-in-jsx-with-curly-braces" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">JavaScript in JSX</span><span class="lk-host">react.dev</span></span><p class="lk-desc">What curly braces can do</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

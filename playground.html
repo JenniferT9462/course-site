@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html">Lessons</a><a href="playground.html" aria-current="page">Playground</a></nav>
+  </header>
+
+  <h1>Playground</h1>
+  <p class="lede">Try an idea without making a project. Your code is saved in this browser.</p>
+  <p>Some things only work on your own computer, like <code>npm install</code>, reading files, and <code>process</code>. Use the terminal for those.</p>
+
+  <div class="pg-tabs" role="group" aria-label="What to write">
+    <button type="button" class="btn" data-mode="js">JavaScript</button>
+    <button type="button" class="btn" data-mode="react">React</button>
+  </div>
+
+  <div class="pg-grid">
+    <div>
+      <label>Your code
+        <textarea class="editor" id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      </label>
+      <div id="pg-css-wrap">
+        <label>CSS (optional)
+          <textarea class="editor pg-css" id="pg-css" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </label>
+      </div>
+      <div class="pg-bar">
+        <button type="button" class="btn main" id="pg-run">Run</button>
+        <button type="button" class="btn" id="pg-reset">Start over</button>
+        <span class="pg-hint">Or press Ctrl + Enter</span>
+      </div>
+    </div>
+    <div>
+      <div id="pg-preview-wrap">
+        <p class="preview-label">Your page</p>
+        <iframe class="pg-preview" id="pg-preview" title="Your page" sandbox="allow-scripts"></iframe>
+      </div>
+      <p class="preview-label">Console</p>
+      <pre class="pg-console" id="pg-console" role="log" aria-live="polite"></pre>
+      <details class="learn-more" id="pg-compiled-wrap"><summary>What Babel turned your code into</summary>
+        <p>This is the plain JavaScript the browser really runs. Each JSX tag became a call to <code>_jsx</code>.</p>
+        <pre class="pg-console" id="pg-compiled"></pre>
+      </details>
+    </div>
+  </div>
+
+  <details class="learn-more"><summary>How the React mode works</summary>
+    <p>Your code is turned into plain JavaScript by <strong>Babel</strong>, the same kind of tool Vite uses, and then React draws whatever <code>App</code> returns. You can use <code>import { useState } from "react"</code> like in a real project. It needs an internet connection the first time.</p>
+  </details>
+
+  <footer><span>Your code is saved in this browser only.</span></footer>
+</div>
+<script src="playground.js"></script>
+</body>
+</html>

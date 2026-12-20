@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3, Day 3 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Lessons</a><a href="playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 3 <span aria-hidden="true">&rsaquo;</span> Day 3</p>
+
+  <div class="lesson" data-lesson="w3-d3.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 3, Day 3: Forms</h1>
+      <p class="lede">Every new arrival is called Noodle. Today the staff get a real form: they type the pet's name, pick its kind, enter its age, and click <strong>Add pet</strong>.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>inputs whose value lives in state, with <code>value</code> and <code>onChange</code></li>
+        <li><code>onSubmit</code> and <code>preventDefault</code>, so a form doesn't reload the page</li>
+        <li>why every input gives you a string, even a number box</li>
+        <li>styling inputs, and <code>:focus</code> for the box you're typing in</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>a single source of truth</strong>: what's in the box and what's in state are always the same, because state is the only place it's kept. The box just shows it.</li>
+      </ul>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Can You Type in It?">
+      <h2>Can You Type in It?</h2>
+      <p>This input gets its <code>value</code> from state. Nothing else is set on it.</p>
+      <pre class="out">const [name, setName] = useState(&quot;&quot;);
+
+&lt;input value={name} /&gt;</pre>
+      <p><strong>Predict:</strong> what happens when you click in the box and type?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">The letters appear, like any input</button>
+        <button type="button" class="choice">Nothing appears</button>
+        <button type="button" class="choice">The letters appear, and <code>name</code> changes too</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>value={name}</code> means "this box always shows <code>name</code>". <code>name</code> is <code>""</code>, and nothing changes it, so the box stays empty, whatever you type. React needs to be told what to do with each key press. That's the next step.</p>
+      </div>
+    </section>
+
+    <section class="step" id="first-input" data-kind="Do This" data-title="An Input That Uses State">
+      <h2>An Input That Uses State</h2>
+      <p>An input whose value lives in state is called a <strong>controlled input</strong>. It needs two things: <code>value</code> to show the state, and <code>onChange</code> to update it on every key press.</p>
+      <div class="goal"><span class="label">Goal</span><p>A name box that greets the new pet as you type.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Start your project: <code>cd ~/codex-level-3/week-2/happy-paws</code>, <code>code .</code>, <code>npm run dev</code>.</li>
+          <li>In <code>App</code>, under the <code>shelter</code> state, add:</li>
+        </ol>
+        <div class="code"><pre>const [name, setName] = useState(&quot;&quot;);</pre></div>
+        <ol start="3"><li>Just above the <code>&lt;div className="toolbar"&gt;</code>, add a card with the input in it. <code>Card</code> is the box component from Week 2, Day 3:</li></ol>
+        <div class="code"><pre>&lt;Card title=&quot;New arrival&quot;&gt;
+  &lt;label&gt;
+    Name
+    &lt;input value={name} onChange={(event) =&gt; setName(event.target.value)} /&gt;
+  &lt;/label&gt;
+  {name &amp;&amp; &lt;p&gt;Welcome, {name}!&lt;/p&gt;}
+&lt;/Card&gt;</pre></div>
+        <ol start="4"><li>Type <strong>Noodle</strong> in the box.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>As you type, a line appears: <strong>Welcome, N</strong>, then <strong>Welcome, No</strong>, all the way to <strong>Welcome, Noodle!</strong> Delete the name, and the line disappears.</p></div>
+      <ul>
+        <li>On every key press, React calls <code>onChange</code> with an <strong>event</strong>: an object about what just happened.</li>
+        <li><code>event.target</code> is the input, and <code>event.target.value</code> is what's in it now. <code>setName</code> puts that in state, and React draws the box again with the new <code>name</code>.</li>
+        <li>Putting the input inside the <code>&lt;label&gt;</code> connects them: click the word <strong>Name</strong>, and the box is ready for typing. Screen readers read the label too.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-readonly" data-kind="Break It" data-title="Break It on Purpose: No onChange">
+      <h2>Break It on Purpose: No onChange</h2>
+      <div class="goal"><span class="label">Goal</span><p>You recognize an input that has <code>value</code> but no <code>onChange</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Delete the input's <code>onChange={...}</code>, so it's only <code>&lt;input value={name} /&gt;</code>. Save, try to type, and open the console.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Nothing you type appears, like you predicted. The console says:</p>
+        <pre class="out">You provided a `value` prop to a form field without an `onChange`
+handler. This will render a read-only field. If the field should be
+mutable use `defaultValue`. Otherwise, set either `onChange` or
+`readOnly`.</pre>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put the <code>onChange</code> back. <code>value</code> and <code>onChange</code> always go together.</p>
+    </section>
+
+    <section class="step" id="form-submit" data-kind="Do This" data-title="A Form That Adds a Pet">
+      <h2>A Form That Adds a Pet</h2>
+      <p>A <code>&lt;form&gt;</code> groups inputs with a button. Clicking the button, or pressing <kbd>Enter</kbd> in a box, <strong>submits</strong> the form, and React runs its <code>onSubmit</code>.</p>
+      <div class="goal"><span class="label">Goal</span><p>Typing a name and clicking <strong>Add pet</strong> adds a card with that name.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Replace yesterday's <code>handleAddPet</code> with this handler:</li></ol>
+        <div class="code"><pre>function handleSubmit(event) {
+  event.preventDefault();
+  const newPet = {
+    id: crypto.randomUUID(),
+    name: name,
+    kind: &quot;Dog&quot;,
+    age: 1,
+    about: &quot;Just arrived!&quot;,
+    adopted: false,
+    interested: 0,
+  };
+  setPets([...pets, newPet]);
+}</pre></div>
+        <ol start="2"><li>Delete the <strong>Add a new arrival</strong> button from the toolbar.</li>
+          <li>Inside the <code>Card</code>, wrap the label and the welcome line in a form, and add a button at the bottom:</li></ol>
+        <div class="code"><pre>&lt;form className=&quot;pet-form&quot; onSubmit={handleSubmit}&gt;
+  &lt;label&gt;
+    Name
+    &lt;input value={name} onChange={(event) =&gt; setName(event.target.value)} /&gt;
+  &lt;/label&gt;
+  {name &amp;&amp; &lt;p&gt;Welcome, {name}!&lt;/p&gt;}
+  &lt;button className=&quot;card-button&quot; type=&quot;submit&quot;&gt;Add pet&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Type <strong>Pip</strong> and click <strong>Add pet</strong>: a card for Pip appears at the end. Type <strong>Biscuit Junior</strong> and press <kbd>Enter</kbd>: another card. The count goes up each time.</p></div>
+      <ul>
+        <li><code>type="submit"</code>: this button submits the form.</li>
+        <li><code>onSubmit</code> goes on the <code>&lt;form&gt;</code>, not on the button, so <kbd>Enter</kbd> works too.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-reload" data-kind="Break It" data-title="Break It on Purpose: No preventDefault">
+      <h2>Break It on Purpose: No preventDefault</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know what <code>event.preventDefault()</code> is for.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Delete the <code>event.preventDefault();</code> line. Type a name and click <strong>Add pet</strong>. Watch the page, and the address bar.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The page flashes, the address ends in <code>/?</code>, and there's no new card. Before the web had JavaScript, a form's job was to send its boxes to a server and load a new page. The browser still does that unless you stop it. Loading the page again starts every <code>useState</code> over, so the new pet is gone.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put <code>event.preventDefault();</code> back as the first line of <code>handleSubmit</code>. It means "don't do the browser's usual thing, I'll handle it."</p>
+    </section>
+
+    <section class="step" id="more-fields" data-kind="Do This" data-title="Kind and Age">
+      <h2>Kind and Age</h2>
+      <p>Every new pet is a 1-year-old dog. Add a box for each.</p>
+      <div class="goal"><span class="label">Goal</span><p>The form has a <strong>Kind</strong> menu and an <strong>Age</strong> box, and the new card uses them.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Under the <code>name</code> state, add two more:</li></ol>
+        <div class="code"><pre>const [kind, setKind] = useState(&quot;Dog&quot;);
+const [age, setAge] = useState(&quot;&quot;);</pre></div>
+        <ol start="2"><li>In the form, under the welcome line, add:</li></ol>
+        <div class="code"><pre>&lt;label&gt;
+  Kind
+  &lt;select value={kind} onChange={(event) =&gt; setKind(event.target.value)}&gt;
+    &lt;option&gt;Dog&lt;/option&gt;
+    &lt;option&gt;Cat&lt;/option&gt;
+    &lt;option&gt;Rabbit&lt;/option&gt;
+    &lt;option&gt;Guinea pig&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;label&gt;
+  Age
+  &lt;input
+    type=&quot;number&quot;
+    min=&quot;0&quot;
+    value={age}
+    onChange={(event) =&gt; setAge(event.target.value)}
+  /&gt;
+&lt;/label&gt;</pre></div>
+        <ol start="3"><li>In <code>handleSubmit</code>, use them: <code>kind: kind,</code> and <code>age: age,</code>. Then add this as the second line of <code>handleSubmit</code>:</li></ol>
+        <div class="code"><pre>console.log(typeof age, age);</pre></div>
+        <ol start="4"><li>Add Pip as a Cat, age 1, and open the console.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">string 1</pre>
+        <p>Pip's card says <strong>Cat</strong>. But look at the console: <code>age</code> is the <strong>string</strong> <code>"1"</code>, not the number 1. Every input gives you a string, even <code>type="number"</code>. If you did yesterday's challenge, Pip's card even says <strong>1 years old</strong>: <code>"1" === 1</code> is <code>false</code>.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> change it to <code>age: Number(age),</code>, the same fix as the fee on Week 2, Day 3. Add another pet: the console still says <code>string</code>, because <code>age</code> in state is still what was typed, but the pet gets a real number. Then delete the <code>console.log</code> line.</p>
+    </section>
+
+    <section class="step" id="clear-validate" data-kind="Do This" data-title="Clear the Form, and Check It">
+      <h2>Clear the Form, and Check It</h2>
+      <p>Two problems: the boxes keep the old pet's details after you add it, and you can add a pet with no name.</p>
+      <div class="goal"><span class="label">Goal</span><p>The boxes empty after a pet is added, and an empty form shows a message instead of adding a pet.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add a state for the message: <code>const [error, setError] = useState("");</code></li>
+          <li>Make <code>handleSubmit</code> look like this:</li></ol>
+        <div class="code"><pre>function handleSubmit(event) {
+  event.preventDefault();
+  if (name.trim() === &quot;&quot; || age === &quot;&quot;) {
+    setError(&quot;Please fill in the name and age.&quot;);
+    return;
+  }
+  const newPet = {
+    id: crypto.randomUUID(),
+    name: name.trim(),
+    kind: kind,
+    age: Number(age),
+    about: &quot;Just arrived!&quot;,
+    adopted: false,
+    interested: 0,
+  };
+  setPets([...pets, newPet]);
+  setName(&quot;&quot;);
+  setAge(&quot;&quot;);
+  setError(&quot;&quot;);
+}</pre></div>
+        <ol start="3"><li>Just above the <strong>Add pet</strong> button, show the message when there is one:</li></ol>
+        <div class="code"><pre>{error &amp;&amp; &lt;p className=&quot;form-error&quot;&gt;{error}&lt;/p&gt;}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Click <strong>Add pet</strong> with empty boxes: <strong>Please fill in the name and age.</strong> and no new card. Fill them in and add: the card appears, the boxes empty, and the message goes away.</p></div>
+      <ul>
+        <li><code>return</code> stops the function early, so nothing after it runs.</li>
+        <li><code>name.trim()</code> takes the spaces off both ends, so a name of only spaces counts as empty, and <code>"  Pip "</code> becomes <code>"Pip"</code>.</li>
+        <li><code>||</code> means "or": show the message if the name is empty <em>or</em> the age is.</li>
+        <li>Setting the state back to <code>""</code> empties the boxes, because each box shows its state.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="style-inputs" data-kind="Do This" data-title="Style the Inputs and :focus">
+      <h2>Style the Inputs and :focus</h2>
+      <p>Browsers draw small, plain inputs. Give them some room, and a clear ring around the box you're typing in.</p>
+      <div class="goal"><span class="label">Goal</span><p>Bigger boxes with rounded corners, and a teal ring on the one that's <strong>focused</strong>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>At the bottom of <code>index.css</code>, add:</p>
+        <div class="code"><pre>.pet-form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.pet-form input,
+.pet-form select {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.pet-form input:focus,
+.pet-form select:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px #99f6e4;
+}
+
+.form-error {
+  color: #b91c1c;
+  font-weight: bold;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Each label is on its own line, with its box underneath. Click in a box, or move to it with <kbd>Tab</kbd>: its border turns teal, with a light teal ring. The error message is red.</p></div>
+      <ul>
+        <li><code>:focus</code> matches the box that's ready for typing, whether you clicked it or pressed <kbd>Tab</kbd>.</li>
+        <li><code>outline: none</code> hides the browser's own ring. Only do that when you add your own, like the <code>box-shadow</code> here. People who use the keyboard need to see where they are.</li>
+        <li><code>box-sizing: border-box</code> counts the padding and border inside the width, so the box isn't wider than 300 pixels.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="form-pieces" data-kind="Quiz" data-title="The Pieces of a Form">
+      <h2>The Pieces of a Form</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Piece</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>value={name}</code></td><td>The box always shows the state.</td></tr>
+          <tr><td><code>onChange</code></td><td>Runs on every key press. <code>event.target.value</code> is what's in the box.</td></tr>
+          <tr><td><code>onSubmit</code> on the <code>&lt;form&gt;</code></td><td>Runs on the submit button or <kbd>Enter</kbd>.</td></tr>
+          <tr><td><code>event.preventDefault()</code></td><td>Stops the browser from loading the page again.</td></tr>
+          <tr><td><code>Number(age)</code></td><td>Turns the typed string into a number.</td></tr>
+          <tr><td><code>setName("")</code></td><td>Empties the box after submitting.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Quiz:</strong> a student's form adds the pet, but the pet disappears straight away, and the address ends in <code>/?</code>. What's missing?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice"><code>onChange</code> on the input</button>
+        <button type="button" class="choice"><code>Number(age)</code></button>
+        <button type="button" class="choice"><code>event.preventDefault()</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The browser submitted the form the old way and loaded the page again, which reset all the state. <code>event.preventDefault()</code> at the start of <code>handleSubmit</code> stops it.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: From Boxes to a Pet">
+      <h2>Practice: From Boxes to a Pet</h2>
+      <p>Plain JavaScript: tidy up what was typed before it becomes a pet.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>makePet(name, kind, age)</code> gives back an object with the name trimmed and the age as a number.</p></div>
+      <pre class="out">makePet(&quot; Pip &quot;, &quot;Cat&quot;, &quot;2&quot;)
+// gives back { name: &quot;Pip&quot;, kind: &quot;Cat&quot;, age: 2 }</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;makePet(\&quot; Pip \&quot;, \&quot;Cat\&quot;, \&quot;2\&quot;)&quot;, &quot;show&quot;: &quot;{ name: \&quot;Pip\&quot;, kind: \&quot;Cat\&quot;, age: 2 }&quot;, &quot;want&quot;: {&quot;name&quot;: &quot;Pip&quot;, &quot;kind&quot;: &quot;Cat&quot;, &quot;age&quot;: 2}}, {&quot;call&quot;: &quot;makePet(\&quot;Luna\&quot;, \&quot;Cat\&quot;, \&quot;5\&quot;).age&quot;, &quot;show&quot;: &quot;5&quot;, &quot;want&quot;: 5, &quot;say&quot;: &quot;The age should be the number 5, not the string \&quot;5\&quot;. Use Number(age).&quot;}, {&quot;call&quot;: &quot;makePet(\&quot;  Sprout\&quot;, \&quot;Guinea pig\&quot;, \&quot;2\&quot;).name&quot;, &quot;show&quot;: &quot;\&quot;Sprout\&quot;&quot;, &quot;want&quot;: &quot;Sprout&quot;, &quot;say&quot;: &quot;The name should be \&quot;Sprout\&quot;, without the spaces in front. Use name.trim().&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off">const makePet = (name, kind, age) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>To give back an object from an arrow function without <code>return</code>, wrap it in parentheses: <code>(name, kind, age) =&gt; ({ name: ..., kind: kind, age: ... })</code>. Without them, JavaScript thinks the <code>{</code> starts the function's body.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Small Form">
+      <h2>Puzzle: A Small Form</h2>
+      <p>These lines make a form with one box and a button. Put them in order. The words of a label come before its box.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>&lt;form onSubmit={handleSubmit}&gt;</code></li>
+        <li><code>  &lt;label&gt;</code></li>
+        <li><code>    Name</code></li>
+        <li><code>    &lt;input value={name} onChange={(event) =&gt; setName(event.target.value)} /&gt;</code></li>
+        <li><code>  &lt;/label&gt;</code></li>
+        <li><code>  &lt;button type="submit"&gt;Add pet&lt;/button&gt;</code></li>
+        <li><code>&lt;/form&gt;</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: About the Pet">
+      <h2>Challenge: About the Pet</h2>
+      <p>Every new arrival says <strong>Just arrived!</strong> Let the staff write something about the pet, and stop them from submitting without a name.</p>
+      <div class="goal"><span class="label">Goal</span><p>An <strong>About</strong> box with a character counter, and an <strong>Add pet</strong> button that's grayed out until there's a name.</p></div>
+      <div class="do"><span class="label">1. The About box</span>
+        <p>Add an <code>about</code> state and a <code>&lt;textarea&gt;</code> for it. A textarea works just like an input, with <code>value</code> and <code>onChange</code>, but it's several lines tall. Give it <code>maxLength={80}</code>. Use it in the new pet with <code>about: about.trim() || "Just arrived!"</code>, and empty it after adding.</p>
+      </div>
+      <div class="do"><span class="label">2. The counter</span>
+        <p>Under the box, show how much has been typed, like <strong>21 / 80</strong>. You don't need another state for it. What does <code>about.length</code> give you?</p>
+      </div>
+      <div class="do"><span class="label">3. The button</span>
+        <p>Give the button <code>disabled={name.trim() === ""}</code>, and add this to <code>index.css</code>:</p>
+        <div class="code"><pre>.card-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The button is faded until you type a name, and stays faded for a name of only spaces. Type <strong>Tiny and very fluffy.</strong> in the About box: the counter says <strong>21 / 80</strong>. Add the pet, and click <strong>Read more</strong> on its card: your words are there. The counter goes back to <strong>0 / 80</strong>.</p></div>
+      <details class="show-me"><summary>What does <code>about.trim() || "Just arrived!"</code> do?</summary>
+        <p><code>||</code> gives back the left side if it has something in it, and the right side if it's empty. An empty string counts as empty, so a pet with nothing written about it still says <strong>Just arrived!</strong></p>
+      </details>
+      <details class="show-me"><summary>The textarea doesn't look like the other boxes</summary>
+        <p>Add <code>.pet-form textarea</code> to the two CSS rules that style <code>input</code> and <code>select</code>, with a comma, like <code>.pet-form select</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>The staff can add any pet now. What's in the boxes lives in state, the form doesn't reload the page, and the ages are real numbers.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> The form adds a pet with the name, kind and age you typed, with the button or with <kbd>Enter</kbd>.</label></li>
+        <li><label><input type="checkbox"> The boxes empty after adding, and an empty form shows a message instead.</label></li>
+        <li><label><input type="checkbox"> A new pet's age is a number: <strong>Youngest first</strong> sorts it in the right place.</label></li>
+        <li><label><input type="checkbox"> The boxes get a teal ring when they're focused, and the console has no warnings.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "New arrival form"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 3 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy your <code>handleSubmit</code> function, and paste it into the Moodle answer box.</li>
+          <li>Under it, paste your <code>&lt;form&gt;</code>, from <code>&lt;form</code> to <code>&lt;/form&gt;</code>.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>What two props does a controlled input need?</summary><p><code>value</code>, to show the state, and <code>onChange</code>, to update it.</p></details>
+      <details class="show-me"><summary>Why does a form need <code>event.preventDefault()</code>?</summary><p>Without it, the browser sends the form the old way and loads the page again, which resets all the state.</p></details>
+      <details class="show-me"><summary>A number box gives you <code>"7"</code>. How do you get 7?</summary><p><code>Number("7")</code>. Every input gives back a string.</p></details>
+      <p><strong>Tomorrow:</strong> <code>App.jsx</code> is getting long. You'll move the form into a component of its own, and the likes up into <code>App</code>, so the header can count favorites. To do it, you'll pass functions down as props.</p>
+      <div class="links">
+        <a class="lk" href="https://react.dev/reference/react-dom/components/input" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">&lt;input&gt;</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Controlled inputs, value and onChange</p></a>
+        <a class="lk" href="https://react.dev/reference/react-dom/components/form" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">&lt;form&gt;</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Forms and submitting in React</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">:focus</span><span class="lk-host">developer.mozilla.org</span></span><p class="lk-desc">Styling the box that's ready for typing</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
