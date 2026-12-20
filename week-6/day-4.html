@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6, Day 4 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 6 <span aria-hidden="true">&rsaquo;</span> Day 4</p>
+
+  <div class="lesson" data-lesson="w6-d4.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 6, Day 4: Don't Build It Twice</h1>
+      <p class="lede">Some things look easy and aren't. A good pop-up takes days to get right, and thousands of teams need one. So someone built it, tested it, and gave it away. Today you'll use their components in Happy Paws.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>what a <strong>component library</strong> is, and how to add one</li>
+        <li>how to read its docs, and find the prop you need</li>
+        <li>how to make its components look like <em>your</em> site</li>
+        <li>what a library costs, and when not to use one</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>an interface</strong>: the part of something that you use, without knowing how the inside works. You can drive a car without building an engine. A component's interface is its props.</li>
+      </ul>
+      <p>You'll use <strong>Material UI</strong>, or MUI. It has buttons, pop-ups, menus, tabs and lots more, and many companies use it.</p>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Only a Pop-up">
+      <h2>Only a Pop-up</h2>
+      <p>When you remove a pet, <code>window.confirm</code> shows a plain box that you can't style. You could make your own: a <code>&lt;div&gt;</code> in the middle of the screen, with two buttons.</p>
+      <p><strong>Predict:</strong> which of these does a good pop-up have to do?</p>
+      <div class="quiz" data-answer="3">
+        <button type="button" class="choice">Close when you press <kbd>Esc</kbd>, or click outside it</button>
+        <button type="button" class="choice">Keep <kbd>Tab</kbd> inside the pop-up, and go back to the right button afterward</button>
+        <button type="button" class="choice">Tell people who use a screen reader that it opened, and what it's about</button>
+        <button type="button" class="choice">All of these</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>And the page behind it shouldn't scroll. Most homemade pop-ups miss two or three of these, and the person who made them never notices. A good library has already done them all.</p>
+      </div>
+    </section>
+
+    <section class="step" id="install" data-kind="Do This" data-title="Your First Library Component">
+      <h2>Your First Library Component</h2>
+      <p>The <strong>Visit us</strong> page needs answers to common questions. You'll show them in an <strong>accordion</strong>: click a question, and its answer opens.</p>
+      <div class="goal"><span class="label">Goal</span><p>Three questions on <strong>Visit us</strong> open and close.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Open your project, and install MUI. The two <code>emotion</code> packages are what it uses for its styles:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+code .
+npm install @mui/material @emotion/react @emotion/styled
+npm run dev</pre></div>
+        <ol start="2"><li>In <code>src/components</code>, make <code>Questions.jsx</code>:</li></ol>
+        <div class="code"><pre>import Accordion from &quot;@mui/material/Accordion&quot;;
+import AccordionSummary from &quot;@mui/material/AccordionSummary&quot;;
+import AccordionDetails from &quot;@mui/material/AccordionDetails&quot;;
+
+const questions = [
+  {
+    id: &quot;fee&quot;,
+    question: &quot;What does the adoption fee pay for?&quot;,
+    answer: &quot;Vaccines, a checkup and a week of food.&quot;,
+  },
+  {
+    id: &quot;meet&quot;,
+    question: &quot;Can I meet a pet before I decide?&quot;,
+    answer: &quot;Yes. Come by when we&#x27;re open, and stay a while.&quot;,
+  },
+  {
+    id: &quot;return&quot;,
+    question: &quot;What if it doesn&#x27;t work out?&quot;,
+    answer: &quot;Bring them back any time. There&#x27;s always room here.&quot;,
+  },
+];
+
+function Questions() {
+  return (
+    &lt;&gt;
+      {questions.map((item) =&gt; (
+        &lt;Accordion key={item.id}&gt;
+          &lt;AccordionSummary
+            id={`${item.id}-question`}
+            aria-controls={`${item.id}-answer`}
+            expandIcon={&lt;span aria-hidden=&quot;true&quot;&gt;▾&lt;/span&gt;}
+          &gt;
+            {item.question}
+          &lt;/AccordionSummary&gt;
+          &lt;AccordionDetails&gt;{item.answer}&lt;/AccordionDetails&gt;
+        &lt;/Accordion&gt;
+      ))}
+    &lt;/&gt;
+  );
+}
+
+export default Questions;</pre></div>
+        <ol start="3"><li>In <code>VisitPage.jsx</code>, import it, and put it at the end, inside a card:</li></ol>
+        <div class="code"><pre>&lt;Card title=&quot;Common questions&quot;&gt;
+  &lt;Questions /&gt;
+&lt;/Card&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Click a question: the answer slides open, and the arrow turns over. Now put the mouse down. Use <kbd>Tab</kbd> to reach a question, and <kbd>Enter</kbd> to open it. It works, and you wrote no code for that.</p></div>
+      <p>It's the same as using <code>Card</code>: import it, give it props and children. The only new thing is that somebody else wrote it.</p>
+      <details class="learn-more"><summary>What are <code>id</code> and <code>aria-controls</code> for?</summary>
+        <p>They tell a screen reader which answer belongs to which question. MUI's docs ask you to add them. A library does a lot for you, but not everything, so read the Accessibility part of the docs.</p>
+      </details>
+    </section>
+
+    <section class="step" id="docs" data-kind="Do This" data-title="Find It in the Docs">
+      <h2>Find It in the Docs</h2>
+      <p>Nobody remembers all the props. Knowing how to look them up is the real skill.</p>
+      <div class="goal"><span class="label">Goal</span><p>The first question is open when the page loads, and you found out how by yourself.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open the <a href="https://mui.com/material-ui/react-accordion/" target="_blank" rel="noopener">Accordion page</a> in MUI's docs. Look at the first few examples. Each one can show you its code.</li>
+          <li>Near the end of the page, under <strong>API</strong>, open <code>&lt;Accordion /&gt;</code>. Find the prop that makes it open at the start.</li>
+          <li>Use it, but only for the first question. <code>map</code> can give you the <code>index</code> too: <code>questions.map((item, index) =&gt; ...)</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Refresh <strong>Visit us</strong>. The first answer is showing, and the other two are closed.</p></div>
+      <div class="tbl"><table><thead><tr><th>On a docs page, look for</th><th>It tells you</th></tr></thead><tbody><tr><td>The examples</td><td>What it can do. Find the one closest to what you want</td></tr><tr><td>The <strong>props</strong> table</td><td>Every prop, what it takes, and its default</td></tr><tr><td><strong>Accessibility</strong></td><td>What you still have to add yourself</td></tr><tr><td>The version number</td><td>That you're not reading docs for an old version</td></tr></tbody></table></div>
+      <details class="show-me"><summary>Show me the prop</summary>
+        <div class="code"><pre>&lt;Accordion key={item.id} defaultExpanded={index === 0}&gt;</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="dialog" data-kind="Do This" data-title="A Real Pop-up">
+      <h2>A Real Pop-up</h2>
+      <div class="goal"><span class="label">Goal</span><p><strong>Remove</strong> opens a pop-up that looks like your site, with your own buttons in it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>src/components</code>, make <code>RemoveDialog.jsx</code>:</li></ol>
+        <div class="code"><pre>import Dialog from &quot;@mui/material/Dialog&quot;;
+import DialogTitle from &quot;@mui/material/DialogTitle&quot;;
+import DialogContent from &quot;@mui/material/DialogContent&quot;;
+import DialogActions from &quot;@mui/material/DialogActions&quot;;
+import Button from &quot;./Button.jsx&quot;;
+
+function RemoveDialog({ pet, onCancel, onConfirm }) {
+  return (
+    &lt;Dialog open onClose={onCancel}&gt;
+      &lt;DialogTitle&gt;Remove {pet.name}?&lt;/DialogTitle&gt;
+      &lt;DialogContent&gt;
+        {pet.name} will be gone for good. You can&#x27;t undo this.
+      &lt;/DialogContent&gt;
+      &lt;DialogActions&gt;
+        &lt;Button onClick={onCancel}&gt;Keep {pet.name}&lt;/Button&gt;
+        &lt;Button look=&quot;danger&quot; onClick={onConfirm}&gt;Remove&lt;/Button&gt;
+      &lt;/DialogActions&gt;
+    &lt;/Dialog&gt;
+  );
+}
+
+export default RemoveDialog;</pre></div>
+        <ol start="2"><li>In <code>App.jsx</code>, import it. Add a state for the pet you're asking about. It's <code>null</code> when you're not asking:</li></ol>
+        <div class="code"><pre>const [petToRemove, setPetToRemove] = useState(null);</pre></div>
+        <ol start="3"><li>Change the <code>PetCard</code>'s <code>onRemove</code>. Now it only asks:</li></ol>
+        <div class="code"><pre>onRemove={() =&gt; setPetToRemove(pet)}</pre></div>
+        <ol start="4"><li>In <code>PetCard.jsx</code>, the <strong>Remove</strong> button doesn't save anything by itself anymore, so it doesn't need <code>run</code>:</li></ol>
+        <div class="code"><pre>&lt;Button look=&quot;danger&quot; disabled={busy} onClick={onRemove}&gt;</pre></div>
+        <ol start="5"><li>In <code>App.jsx</code>, in <code>handleRemovePet</code>, replace the <code>window.confirm</code> line with one that closes the pop-up:</li></ol>
+        <div class="code"><pre>async function handleRemovePet(pet) {
+  setPetToRemove(null);
+  const { data, error } = await supabase
+    .from(&quot;pets&quot;)
+    .delete()
+    .eq(&quot;id&quot;, pet.id)
+    .select();
+  if (error || data.length === 0) {
+    console.error(error);
+    setActionError(`Sorry, ${pet.name} wasn&#x27;t removed.`);
+    return;
+  }
+  setActionError(null);
+  setPets((current) =&gt; current.filter((p) =&gt; p.id !== pet.id));
+}</pre></div>
+        <ol start="6"><li>Show the pop-up. Put this right above <code>&lt;Footer /&gt;</code>:</li></ol>
+        <div class="code"><pre>{petToRemove &amp;&amp; (
+  &lt;RemoveDialog
+    pet={petToRemove}
+    onCancel={() =&gt; setPetToRemove(null)}
+    onConfirm={() =&gt; handleRemovePet(petToRemove)}
+  /&gt;
+)}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Log in, and add a test pet called Noodle. Click <strong>Remove</strong> on it. Press <kbd>Tab</kbd> a few times: you never leave the pop-up. Press <kbd>Esc</kbd>: it closes, Noodle is still there, and you're back on the same <strong>Remove</strong> button. Open it again and click <strong>Remove</strong>: Noodle is gone.</p></div>
+      <p>Those are MUI's pop-up and <em>your</em> <code>Button</code>. They mix, because they're all just components. (MUI has a <code>Button</code> too. Yours already fits your site, so keep it.)</p>
+      <p>Before, <code>window.confirm</code> stopped everything and waited. A React pop-up can't do that, so it takes two parts: one click to ask, and another one to act.</p>
+    </section>
+
+    <section class="step" id="on-close" data-kind="Break It" data-title="Break It on Purpose: The Pop-up That Won&#x27;t Close">
+      <h2>Break It on Purpose: The Pop-up That Won't Close</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know who's in charge: you, or the library.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>RemoveDialog.jsx</code>, change <code>&lt;Dialog open onClose={onCancel}&gt;</code> to <code>&lt;Dialog open&gt;</code>. Save.</li>
+        <li>Open the pop-up. Press <kbd>Esc</kbd>, and click outside it.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Nothing happens, and there's no error. Only your two buttons still close it.</p></div>
+      <p>MUI noticed the <kbd>Esc</kbd>. But it doesn't close anything by itself. It calls <code>onClose</code>, so that <strong>you</strong> can change your state, and then React takes the pop-up away. It's like an <code>&lt;input&gt;</code> with a <code>value</code>: without <code>onChange</code>, nothing changes.</p>
+      <p class="break-note"><strong>Now fix it:</strong> put <code>onClose={onCancel}</code> back.</p>
+      <p>Most libraries work this way. If a component won't open or close, look for an <code>open</code> prop and the function that goes with it.</p>
+    </section>
+
+    <section class="step" id="toast" data-kind="Do This" data-title="Say That It Worked">
+      <h2>Say That It Worked</h2>
+      <p>You show a message when something fails. When it works, the pet just disappears. MUI's <strong>Snackbar</strong> shows a short message at the bottom of the screen, and then goes away.</p>
+      <div class="goal"><span class="label">Goal</span><p>Adding or removing a pet shows a message for four seconds.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>App.jsx</code>, import it, and add a state:</li></ol>
+        <div class="code"><pre>import Snackbar from &quot;@mui/material/Snackbar&quot;;</pre></div>
+        <div class="code"><pre>const [toast, setToast] = useState({ open: false, text: &quot;&quot; });</pre></div>
+        <ol start="2"><li>At the end of <code>handleRemovePet</code>, add:</li></ol>
+        <div class="code"><pre>setToast({ open: true, text: `${pet.name} was removed.` });</pre></div>
+        <ol start="3"><li>In <code>handleAddPet</code>, add the same kind of line above <code>return true</code>. Use <code>data.name</code>.</li>
+        <li>Show it, right above <code>&lt;Footer /&gt;</code>:</li></ol>
+        <div class="code"><pre>&lt;Snackbar
+  open={toast.open}
+  message={toast.text}
+  autoHideDuration={4000}
+  onClose={() =&gt; setToast({ ...toast, open: false })}
+/&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Add Noodle: <strong>Noodle was added.</strong> shows at the bottom, and goes away after about four seconds. Remove Noodle: you get the other message.</p></div>
+      <ul>
+        <li>Here's <code>open</code> and <code>onClose</code> again. MUI counts the four seconds, and you close it.</li>
+        <li>Closing keeps the <code>text</code>. The message takes a moment to fade out, and it would look strange if it went empty first.</li>
+        <li>People call this a <strong>toast</strong>, because it pops up. Use it for good news. A problem should stay on the page until someone has read it.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="switch" data-kind="Do This" data-title="A Switch You Can Undo">
+      <h2>A Switch You Can Undo</h2>
+      <p><strong>Hide adopted</strong> has had a problem since Week 3. It throws the adopted pets out of state, so the only way to get them back is to refresh. Something you can turn on and off should look like it.</p>
+      <div class="goal"><span class="label">Goal</span><p>A switch hides the adopted pets, and shows them again.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>App.jsx</code>, import two components:</li></ol>
+        <div class="code"><pre>import FormControlLabel from &quot;@mui/material/FormControlLabel&quot;;
+import Switch from &quot;@mui/material/Switch&quot;;</pre></div>
+        <ol start="2"><li>Delete <code>handleHideAdopted</code>. Add a state under <code>kindFilter</code>, and one more test for <code>shown</code>:</li></ol>
+        <div class="code"><pre>const [hideAdopted, setHideAdopted] = useState(false);
+const shown = pets.filter((pet) =&gt; {
+  const nameMatches = pet.name.toLowerCase().includes(search.toLowerCase());
+  const kindMatches = kindFilter === &quot;All&quot; || pet.kind === kindFilter;
+  const homeMatches = !hideAdopted || !pet.adopted;
+  return nameMatches &amp;&amp; kindMatches &amp;&amp; homeMatches;
+});</pre></div>
+        <ol start="3"><li>Replace the <strong>Hide adopted</strong> button with:</li></ol>
+        <div class="code"><pre>&lt;FormControlLabel
+  label=&quot;Hide adopted&quot;
+  control={
+    &lt;Switch
+      checked={hideAdopted}
+      onChange={(event) =&gt; setHideAdopted(event.target.checked)}
+    /&gt;
+  }
+/&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Turn it on: Mochi and Luna are gone. Turn it off: they're back. Search for a name while it's on: both work together.</p></div>
+      <p>A switch is a checkbox in a nicer coat. That's why it's <code>checked</code> and <code>event.target.checked</code>, instead of <code>value</code>.</p>
+      <p>But it's <strong>blue</strong>. Nothing else in Happy Paws is blue. You'll fix that next.</p>
+    </section>
+
+    <section class="step" id="theme" data-kind="Do This" data-title="Make It Yours">
+      <h2>Make It Yours</h2>
+      <p>You could find the blue and change it, for this one switch. Then again for the next component. A <strong>theme</strong> tells every MUI component about your colors at once.</p>
+      <div class="goal"><span class="label">Goal</span><p>MUI uses your brand color, from the same one line as the rest of the site.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>MUI needs your colors in JavaScript. In <code>src/styles</code>, make <code>forJs.module.scss</code>:</li></ol>
+        <div class="code"><pre>@use &quot;colors&quot;;
+
+:export {
+  brand: colors.$brand;
+  danger: colors.$danger;
+}</pre></div>
+        <ol start="2"><li>In <code>src</code>, make <code>theme.js</code>:</li></ol>
+        <div class="code"><pre>import { createTheme } from &quot;@mui/material/styles&quot;;
+import colors from &quot;./styles/forJs.module.scss&quot;;
+
+export const theme = createTheme({
+  palette: {
+    primary: { main: colors.brand },
+    error: { main: colors.danger },
+  },
+  typography: { fontFamily: &quot;inherit&quot; },
+  shape: { borderRadius: 12 },
+});</pre></div>
+        <ol start="3"><li>In <code>main.jsx</code>, import it, and wrap your app in a <code>ThemeProvider</code>:</li></ol>
+        <div class="code"><pre>import { ThemeProvider } from &#x27;@mui/material/styles&#x27;
+import { theme } from &#x27;./theme.js&#x27;</pre></div>
+        <div class="code"><pre>&lt;ThemeProvider theme={theme}&gt;
+  &lt;BrowserRouter&gt;
+    &lt;App /&gt;
+  &lt;/BrowserRouter&gt;
+&lt;/ThemeProvider&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The switch is teal when it's on. The pop-up and the questions use your site's font, with rounder corners. Change <code>$brand</code> to <code>#7c3aed</code>: the switch turns purple with everything else. Change it back.</p></div>
+      <ul>
+        <li><code>:export</code> hands SASS values to JavaScript. You import them just like class names.</li>
+        <li><code>primary</code> is MUI's name for your main color. Most of its components use it.</li>
+        <li><code>ThemeProvider</code> goes around everything, like <code>BrowserRouter</code>. Every MUI component inside it, however deep, can read the theme.</li>
+      </ul>
+      <p><strong>Changing just one?</strong> Every MUI component has an <code>sx</code> prop for that, like <code>&lt;Accordion sx={{ backgroundColor: "#fffbeb" }}&gt;</code>. If you write the same <code>sx</code> twice, it belongs in the theme.</p>
+    </section>
+
+    <section class="step" id="cost" data-kind="Quiz" data-title="What Does It Cost?">
+      <h2>What Does It Cost?</h2>
+      <p>A library is free to download, but not for your visitors. They have to download it too.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've measured what MUI added.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In a second terminal, in the same folder, run <code>npm run build</code>. Look at the line that ends in <code>.js</code>, and find the number after <code>gzip</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>It's about <strong>198 kB</strong>. Yesterday it was about <strong>143 kB</strong>. On a slow phone, that difference matters. Vite also warns you that a file is larger than 500 kB. That's advice, not an error.</p></div>
+      <p>You only pay for what you import. That's why you write <code>"@mui/material/Dialog"</code>, and use three or four components for things that are hard to build.</p>
+      <p><strong>Quiz:</strong> your site needs a box with a border and a title. What do you do?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Install a component library, because it has a <code>Card</code></button>
+        <button type="button" class="choice">Write it yourself</button>
+        <button type="button" class="choice">Copy the library's code into your project</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>It's five lines of CSS, and you already made one. Save the library for things that are hard to do well, like pop-ups, menus and date pickers. If the library is already in your project, though, its <code>Card</code> is fine.</p>
+      </div>
+    </section>
+
+    <section class="step" id="choose" data-kind="Quiz" data-title="Choosing a Library">
+      <h2>Choosing a Library</h2>
+      <p>MUI isn't the only one. What you learned today, installing it, reading the props, and setting a theme, works with the others too:</p>
+      <div class="tbl"><table><thead><tr><th>Library</th><th>Good to know</th></tr></thead><tbody><tr><td><strong>Material UI</strong></td><td>Very popular, and has nearly everything. Looks like Google's apps until you change the theme</td></tr><tr><td><strong>Mantine</strong></td><td>Lots of components, and handy hooks too</td></tr><tr><td><strong>React Bootstrap</strong></td><td>Bootstrap's look, as React components</td></tr><tr><td><strong>shadcn/ui</strong></td><td>Copies the components into your project, so you own the code. Made for Tailwind</td></tr></tbody></table></div>
+      <p>Before you install <em>any</em> library, check:</p>
+      <ul>
+        <li>Does it work with your version of React?</li>
+        <li>Was it updated this year?</li>
+        <li>Are the docs clear enough that you could use it alone?</li>
+        <li>Can you use it with only a keyboard?</li>
+      </ul>
+      <p><strong>Quiz:</strong> you found a nice date picker. It has great pictures. It was last updated six years ago. What's the biggest risk?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">It may not work with the React you have, and nobody will fix it</button>
+        <button type="button" class="choice">It will look old</button>
+        <button type="button" class="choice">It will cost money</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>React has changed a lot in six years. When something breaks, or turns out to be unsafe, nobody is there to fix it, and it's inside <em>your</em> site.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Be the Pop-up">
+      <h2>Practice: Be the Pop-up</h2>
+      <p>In a pop-up, <kbd>Tab</kbd> goes to the next button, and from the last one back to the first. <kbd>Shift</kbd> + <kbd>Tab</kbd> goes the other way. Write that part.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>nextFocus(index, count, back)</code> gives back the index to go to. <code>count</code> is how many buttons there are. <code>back</code> is <code>true</code> for <kbd>Shift</kbd> + <kbd>Tab</kbd>.</p></div>
+      <pre class="out">nextFocus(0, 3, false) // gives back 1
+nextFocus(2, 3, false) // gives back 0
+nextFocus(0, 3, true)  // gives back 2</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;nextFocus(0, 3, false)&quot;, &quot;show&quot;: &quot;1&quot;, &quot;want&quot;: 1}, {&quot;call&quot;: &quot;nextFocus(2, 3, false)&quot;, &quot;show&quot;: &quot;0&quot;, &quot;want&quot;: 0}, {&quot;call&quot;: &quot;nextFocus(2, 3, true)&quot;, &quot;show&quot;: &quot;1&quot;, &quot;want&quot;: 1}, {&quot;call&quot;: &quot;nextFocus(0, 3, true)&quot;, &quot;show&quot;: &quot;2&quot;, &quot;want&quot;: 2}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">const nextFocus = (index, count, back) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>There are two special cases: going back from the first one, and going forward from the last one. The last index is <code>count - 1</code>. Everything else is one more, or one less.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Welcome Pop-up">
+      <h2>Puzzle: A Welcome Pop-up</h2>
+      <p>These lines make a pop-up that shows when the page opens, and closes with <kbd>Esc</kbd> or its button. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>import Dialog from "@mui/material/Dialog";</code></li>
+        <li><code>function Welcome() {</code></li>
+        <li><code>  const [open, setOpen] = useState(true);</code></li>
+        <li><code>  return (</code></li>
+        <li><code>    &lt;Dialog open={open} onClose={() =&gt; setOpen(false)}&gt;</code></li>
+        <li><code>      &lt;button onClick={() =&gt; setOpen(false)}&gt;Hi!&lt;/button&gt;</code></li>
+        <li><code>    &lt;/Dialog&gt;</code></li>
+        <li><code>  );</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Gray Boxes While You Wait">
+      <h2>Challenge: Gray Boxes While You Wait</h2>
+      <p>While the pets load, there's one line of text, and then the whole page jumps. Many sites show gray shapes where the content will be. MUI has a component for that, called <code>Skeleton</code>. This time you only get its name.</p>
+      <div class="goal"><span class="label">Goal</span><p>While the pets load, six gray cards show in the same place.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Find <code>Skeleton</code> in <a href="https://mui.com/material-ui/all-components/" target="_blank" rel="noopener">MUI's list of components</a>. Look for the prop that makes it a rectangle with round corners, and the ones for its size.</li>
+          <li>While <code>loading</code> is <code>true</code>, show six of them inside a <code>&lt;div className="pet-list"&gt;</code>.</li>
+          <li>Keep the words <strong>Loading our pets...</strong> too. A screen reader can't see gray boxes.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Choose <strong>Slow 4G</strong> in the Network tab, and refresh: six gray cards pulse, and then the pets take their place.</p></div>
+      <details class="show-me"><summary>A hint for making six</summary>
+        <p>You can <code>map</code> over <code>[1, 2, 3, 4, 5, 6]</code>, and use the number as the <code>key</code>.</p>
+      </details>
+      <details class="show-me"><summary>A hint for the size</summary>
+        <p>Your pet cards grow to fill the row, because of <code>flex: 1 1 220px</code>. Give the skeletons the same, with <code>sx={{ flex: "1 1 220px" }}</code>, and a <code>height</code> of about 400.</p>
+      </details>
+      <details class="show-me"><summary>Show me one</summary>
+        <div class="code"><pre>&lt;Skeleton
+  key={number}
+  variant=&quot;rounded&quot;
+  height={400}
+  sx={{ flex: &quot;1 1 220px&quot; }}
+/&gt;</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Happy Paws has a pop-up, a message, a switch and an accordion, and they all work with a keyboard. You wrote almost none of the hard parts.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> The questions on <strong>Visit us</strong> open and close, with a mouse and with the keyboard.</label></li>
+        <li><label><input type="checkbox"> <strong>Remove</strong> opens your pop-up, and <kbd>Esc</kbd> closes it.</label></li>
+        <li><label><input type="checkbox"> Searching the project for <code>window.confirm</code> finds nothing.</label></li>
+        <li><label><input type="checkbox"> Adding and removing a pet each show a message.</label></li>
+        <li><label><input type="checkbox"> The <strong>Hide adopted</strong> switch works both ways, and it's in your brand color.</label></li>
+        <li><label><input type="checkbox"> Your test pets are removed, and your work is committed: <code>git add .</code> and <code>git commit -m "Add Material UI"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 6 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy your <code>RemoveDialog.jsx</code>, and paste it into the Moodle answer box.</li>
+          <li>Under it, write one or two sentences: name something MUI's pop-up does that you would have had to build yourself, and something you would <em>not</em> use a library for.</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> the library's parts work for everyone. Does the rest of your site? On Day 5, you'll test it on a phone, with a keyboard, and for people who can't see the screen well.</p>
+      <div class="links">
+        <a class="lk" href="https://mui.com/material-ui/all-components/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">All components</span><span class="lk-host">mui.com</span></span><p class="lk-desc">Everything MUI has, with pictures</p></a>
+        <a class="lk" href="https://mui.com/material-ui/react-dialog/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Dialog</span><span class="lk-host">mui.com</span></span><p class="lk-desc">More kinds of pop-ups, like full screen and with a form</p></a>
+        <a class="lk" href="https://mui.com/material-ui/customization/theming/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Theming</span><span class="lk-host">mui.com</span></span><p class="lk-desc">What else a theme can change</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

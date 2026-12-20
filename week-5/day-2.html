@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5, Day 2 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 5 <span aria-hidden="true">&rsaquo;</span> Day 2</p>
+
+  <div class="lesson" data-lesson="w5-d2.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 5, Day 2: Pets from the Database</h1>
+      <p class="lede">Yesterday you made a database. Today Happy Paws reads its pets from it. Change a pet in Supabase, refresh your site, and the change is there, without touching your code.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>the Supabase <strong>client</strong>, which sends queries from JavaScript</li>
+        <li><code>.env.local</code>, a file for settings that don't go on GitHub</li>
+        <li><code>select</code>, and the <code>data</code> and <code>error</code> it gives back</li>
+        <li>a <strong>policy</strong>, which says who may read a table</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>client and server</strong>: the client (your site, in someone's browser) asks. The server (Supabase) checks who is asking, and decides what to send back.</li>
+      </ul>
+      <p>You need your <code>pets</code> table from yesterday, with six pets in it.</p>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="SQL in JavaScript">
+      <h2>SQL in JavaScript</h2>
+      <p>In React, you don't write SQL. You call functions that mean the same thing:</p>
+      <pre class="out">supabase
+  .from(&quot;pets&quot;)
+  .select(&quot;name, age&quot;)
+  .eq(&quot;kind&quot;, &quot;Dog&quot;)</pre>
+      <p><strong>Predict:</strong> which query is this? (<code>eq</code> is short for "equals".)</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice"><code>SELECT name, age FROM pets WHERE kind = 'Dog';</code></button>
+        <button type="button" class="choice"><code>SELECT * FROM pets WHERE name = 'Dog';</code></button>
+        <button type="button" class="choice"><code>UPDATE pets SET kind = 'Dog';</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden><code>from</code> picks the table, <code>select</code> picks the columns, and <code>eq</code> is a <code>WHERE</code>. It's the same question, so everything you learned yesterday still works.</p>
+      </div>
+    </section>
+
+    <section class="step" id="env-file" data-kind="Do This" data-title="Install It, and Save Your Settings">
+      <h2>Install It, and Save Your Settings</h2>
+      <p>Your site needs two things to reach your database: its address, and a key that says which project is asking.</p>
+      <div class="goal"><span class="label">Goal</span><p>The package is installed, and your settings are in a file that Git ignores.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Open your project, and install Supabase's package:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+code .
+npm install @supabase/supabase-js</pre></div>
+        <ol start="2">
+          <li>In your Supabase project, click <strong>Connect</strong> at the top. Find the <strong>Project URL</strong> and the <strong>publishable key</strong>. The key starts with <code>sb_publishable_</code>.</li>
+          <li>In VS Code, make a file called <code>.env.local</code>, with the dot at the start. Put it next to <code>package.json</code>, <strong>not</strong> in <code>src</code>. Type these two lines, with your own values:</li>
+        </ol>
+        <div class="code"><pre>VITE_SUPABASE_URL=https://your-project-id.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key</pre></div>
+        <ol start="4"><li>Save it. Then run:</li></ol>
+        <div class="code"><pre>git status</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><code>git status</code> lists <code>package.json</code> and <code>package-lock.json</code>, and <strong>not</strong> <code>.env.local</code>. Vite's <code>.gitignore</code> has the line <code>*.local</code>, which hides it.</p></div>
+      <ul>
+        <li>No spaces around the <code>=</code>, and no quotes.</li>
+        <li>These are <strong>environment variables</strong>: settings that can be different on each computer. Your classmates run the same code with their own databases.</li>
+      </ul>
+      <details class="show-me"><summary>I can't find the key</summary>
+        <p>Look in <strong>Settings</strong>, then <strong>API Keys</strong>. Copy the <strong>publishable</strong> one. Never copy a key that says <strong>secret</strong> or <strong>service_role</strong>.</p>
+      </details>
+      <details class="show-me"><summary>Git does list <code>.env.local</code></summary>
+        <p>Check the name: it starts with a dot, ends with <code>.local</code>, and has no <code>.txt</code> after it. Then check that <code>.gitignore</code> has a line that says <code>*.local</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="client" data-kind="Do This" data-title="Make the Client">
+      <h2>Make the Client</h2>
+      <p>The client is one object that knows your address and key. Make it once, and import it wherever you need data.</p>
+      <div class="goal"><span class="label">Goal</span><p>Any component can import <code>supabase</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Make a folder <code>src/lib</code>, and in it, <code>supabaseClient.js</code>:</p>
+        <div class="code"><pre>import { createClient } from &quot;@supabase/supabase-js&quot;;
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+export const supabase = createClient(supabaseUrl, supabaseKey);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Run <code>npm run dev</code>. Happy Paws looks just like before. Nothing uses the client yet.</p></div>
+      <p><code>import.meta.env</code> is where Vite puts the settings from your <code>.env.local</code>.</p>
+    </section>
+
+    <section class="step" id="load" data-kind="Do This" data-title="Load the Pets">
+      <h2>Load the Pets</h2>
+      <p>Getting data from a database is like any other fetch, so it goes in an effect, like last week.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>App</code> asks Supabase for the pets when the page opens.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>App.jsx</code>, replace the line that imports <code>starterPets</code> with:</li></ol>
+        <div class="code"><pre>import { supabase } from &quot;./lib/supabaseClient.js&quot;;</pre></div>
+        <ol start="2"><li>Start with no pets: change the pets state to <code>useState([])</code>. Right under it, add the effect:</li></ol>
+        <div class="code"><pre>useEffect(() =&gt; {
+  async function loadPets() {
+    const { data, error } = await supabase
+      .from(&quot;pets&quot;)
+      .select(&quot;*&quot;)
+      .order(&quot;id&quot;);
+    console.log(&quot;data:&quot;, data, &quot;error:&quot;, error);
+    if (error) return;
+    setPets(data);
+  }
+  loadPets();
+}, []);</pre></div>
+        <ol start="3"><li>Save, and look at your page. Then look in the console.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>All your pets are gone! The page even says <strong>Everyone has found a home!</strong> And the console says:</p>
+        <pre class="out">data: [] error: null</pre>
+        <p>That's right, for now. No error, but no pets. The next step explains why.</p>
+      </div>
+      <ul>
+        <li><code>{ data, error }</code> is destructuring. Supabase always gives back both. If it worked, <code>error</code> is <code>null</code>. If it didn't, <code>data</code> is.</li>
+        <li><code>.order("id")</code> is your <code>ORDER BY id</code>. Remember how Biscuit could move to the end of the list yesterday?</li>
+      </ul>
+      <details class="show-me"><summary>The page is blank, and the console says <code>supabaseUrl is required</code></summary>
+        <p>Your app can't find <code>.env.local</code>. Check that it's next to <code>package.json</code>, and that both names start with <code>VITE_</code>. Then stop <code>npm run dev</code> and start it again.</p>
+      </details>
+      <details class="show-me"><summary>The console says <code>Invalid API key</code></summary>
+        <p>Copy the publishable key again, all of it. Check that the URL and the key are from the same project.</p>
+      </details>
+      <details class="show-me"><summary>The console says <code>permission denied for table pets</code></summary>
+        <p>That's fine too. Some projects lock a new table in two ways. The next step opens both.</p>
+      </details>
+    </section>
+
+    <section class="step" id="policy" data-kind="Do This" data-title="Let People Read">
+      <h2>Let People Read</h2>
+      <p>Yesterday you turned on <strong>Row Level Security</strong>. Now the database checks every row: is this person allowed to see it? There are no rules yet, so the answer is always no. You can see the rows in the dashboard because you own the project. Your site is a visitor.</p>
+      <div class="goal"><span class="label">Goal</span><p>Visitors can read the pets, and do nothing else.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In Supabase's <strong>SQL Editor</strong>, run this:</li></ol>
+        <div class="code"><pre>GRANT SELECT ON pets TO anon, authenticated;
+
+CREATE POLICY &quot;Anyone can see the pets&quot;
+ON pets
+FOR SELECT
+TO anon, authenticated
+USING (true);</pre></div>
+        <ol start="2">
+          <li>Refresh Happy Paws.</li>
+          <li>In the <strong>Table Editor</strong>, change Biscuit's <code>age</code> to 4. Refresh Happy Paws again.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>All six pets are back. After the second refresh, Biscuit is <strong>4 years old</strong>, and you didn't change any code.</p></div>
+      <div class="tbl"><table><thead><tr><th>Part</th><th>What it means</th></tr></thead><tbody><tr><td><code>GRANT SELECT ON pets</code></td><td>These people may use <code>SELECT</code> on this table</td></tr><tr><td><code>anon</code></td><td>Visitors who haven't logged in</td></tr><tr><td><code>authenticated</code></td><td>People who have logged in. You'll get there on Friday.</td></tr><tr><td><code>FOR SELECT</code></td><td>This rule is only about reading</td></tr><tr><td><code>USING (true)</code></td><td>Which rows? Every row passes</td></tr></tbody></table></div>
+      <p>A rule like this is called a <strong>policy</strong>.</p>
+      <details class="show-me"><summary>It says the policy already exists</summary>
+        <p>You ran it twice. That's fine: it's there. Refresh Happy Paws.</p>
+      </details>
+      <details class="show-me"><summary>I still have no pets, and no error</summary>
+        <p>Look in the Table Editor. Does <code>pets</code> have rows? If it does, check in <strong>Database</strong>, then <strong>Policies</strong>, that your policy is on the <code>pets</code> table, in the same project as the URL in your <code>.env.local</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="messages" data-kind="Do This" data-title="Loading and Error Messages">
+      <h2>Loading and Error Messages</h2>
+      <p>Refresh, and watch closely: for a moment, the page says <strong>Everyone has found a home!</strong> That isn't true. The pets just aren't here yet.</p>
+      <div class="goal"><span class="label">Goal</span><p>The page says when it's loading, and when something went wrong.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Under the pets state, add two more:</li></ol>
+        <div class="code"><pre>const [loading, setLoading] = useState(true);
+const [loadError, setLoadError] = useState(null);</pre></div>
+        <ol start="2"><li>In <code>loadPets</code>, replace the <code>console.log</code> and the two lines under it with:</li></ol>
+        <div class="code"><pre>if (error) {
+  console.error(error);
+  setLoadError(&quot;Sorry, our pets didn&#x27;t load. Try again later.&quot;);
+} else {
+  setPets(data);
+}
+setLoading(false);</pre></div>
+        <ol start="3"><li>In <code>homePage</code>, replace the <code>&lt;p&gt;</code> that counts the pets looking for a home with:</li></ol>
+        <div class="code"><pre>{loading &amp;&amp; &lt;p className=&quot;notice loading&quot;&gt;Loading our pets...&lt;/p&gt;}
+{loadError &amp;&amp; &lt;p className=&quot;notice error&quot;&gt;{loadError}&lt;/p&gt;}
+{!loading &amp;&amp; !loadError &amp;&amp; (
+  &lt;p&gt;
+    {available.length === 0
+      ? &quot;Everyone has found a home!&quot;
+      : `${available.length} pets are looking for a home.`}
+  &lt;/p&gt;
+)}</pre></div>
+        <ol start="4"><li>Do the same for the line that says no pets match:</li></ol>
+        <div class="code"><pre>{!loading &amp;&amp; !loadError &amp;&amp; shown.length === 0 &amp;&amp; (
+  &lt;p className=&quot;no-match&quot;&gt;No pets match your search.&lt;/p&gt;
+)}</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>In the Network tab, choose <strong>Slow 4G</strong> and refresh: <strong>Loading our pets...</strong>, with your spinner, then the pets. Set it back to <strong>No throttling</strong>.</p></div>
+      <p>Last week, you needed <code>try</code>, <code>catch</code> and <code>response.ok</code>. Supabase does that work for you: if the request goes wrong, you find out in <code>error</code>. But you still have to look at it.</p>
+      <details class="learn-more"><summary>What if the internet is down?</summary>
+        <p>Supabase tries a few more times before it gives up, so your error message can take several seconds to show. Until then, people see the loading message.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-table" data-kind="Break It" data-title="Break It on Purpose: Two Kinds of Nothing">
+      <h2>Break It on Purpose: Two Kinds of Nothing</h2>
+      <div class="goal"><span class="label">Goal</span><p>You can tell "something is wrong" from "there's nothing to show".</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>loadPets</code>, change <code>"pets"</code> to <code>"pet"</code>. Save, and look at the page and the console.</li>
+          <li>Change it back. Then add a filter that matches nothing, above <code>.order("id")</code>: <code>.eq("kind", "dog")</code></li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>With <code>"pet"</code>, your red error message shows, and the error in the console has this in it:</p>
+        <pre class="out">Could not find the table &#x27;public.pet&#x27; in the schema cache</pre>
+        <p>With <code>"dog"</code>, there's no error at all: an empty list, and <strong>Everyone has found a home!</strong> Your data says <code>'Dog'</code>, with a capital D.</p>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> take the <code>.eq</code> line out. When you get <code>[]</code> and no error, ask two questions. Does my filter match anything? Does a policy let me see it?</p>
+    </section>
+
+    <section class="step" id="break-env" data-kind="Break It" data-title="Break It on Purpose: Lose the Prefix">
+      <h2>Break It on Purpose: Lose the Prefix</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know what <code>VITE_</code> is for.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>In <code>.env.local</code>, delete <code>VITE_</code> from the start of the first line, so it says <code>SUPABASE_URL=...</code>. Save it.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The terminal says the server restarted. The page is completely blank, and the console says:</p>
+        <pre class="out">supabaseUrl is required.</pre>
+      </div>
+      <p class="break-note"><strong>Now fix it:</strong> put <code>VITE_</code> back. Vite only shares names that start with <code>VITE_</code> with your app. It's a safety catch, so a private setting doesn't end up in a public page by accident.</p>
+    </section>
+
+    <section class="step" id="keys" data-kind="Quiz" data-title="Which Key Is Safe?">
+      <h2>Which Key Is Safe?</h2>
+      <p>Everything your site uses is sent to the browser, and that includes your key. Run <code>npm run build</code>, then search the <code>.js</code> file in <code>dist/assets</code> for <code>sb_publishable</code>. There it is. Anyone who visits can find it.</p>
+      <div class="tbl"><table><thead><tr><th>Key</th><th>Starts with</th><th>What it can do</th><th>Where it can go</th></tr></thead><tbody><tr><td><strong>Publishable</strong></td><td><code>sb_publishable_</code></td><td>Only what your policies allow</td><td>In your site</td></tr><tr><td><strong>Secret</strong></td><td><code>sb_secret_</code></td><td>Everything. It skips every policy</td><td>Never in a site, on GitHub, or in a chat</td></tr></tbody></table></div>
+      <p>So <code>.env.local</code> doesn't keep the publishable key secret. It keeps your settings out of your code. What protects your data is your policies.</p>
+      <p><strong>Quiz:</strong> a stranger copies the publishable key out of your site. What can they do with your <code>pets</code> table today?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Delete all the pets</button>
+        <button type="button" class="choice">Read the pets, like any visitor</button>
+        <button type="button" class="choice">Nothing, because the key is in <code>.env.local</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The key only says which project is asking. Your one policy lets visitors read <code>pets</code>, so that's all anyone can do to that table with it. If you ever share a <em>secret</em> key by mistake, make a new one in Supabase right away, and delete the old one.</p>
+      </div>
+    </section>
+
+    <section class="step" id="filters" data-kind="Quiz" data-title="More Ways to Ask">
+      <h2>More Ways to Ask</h2>
+      <p>Each function adds one piece to the query:</p>
+      <div class="tbl"><table><thead><tr><th>SQL</th><th>Supabase</th></tr></thead><tbody><tr><td><code>WHERE kind = 'Cat'</code></td><td><code>.eq("kind", "Cat")</code></td></tr><tr><td><code>WHERE age &lt; 5</code></td><td><code>.lt("age", 5)</code></td></tr><tr><td><code>WHERE age &gt;= 4</code></td><td><code>.gte("age", 4)</code></td></tr><tr><td><code>ORDER BY age DESC</code></td><td><code>.order("age", { ascending: false })</code></td></tr><tr><td><code>LIMIT 3</code></td><td><code>.limit(3)</code></td></tr></tbody></table></div>
+      <p>Use two filters, and a row has to pass both, like <code>AND</code>.</p>
+      <p><strong>Quiz:</strong> Happy Paws has a search box. Every pet is already in state. Should typing in it send a new query to Supabase?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">Yes, databases are faster at searching</button>
+        <button type="button" class="choice">Yes, or the search won't work</button>
+        <button type="button" class="choice">No, keep using <code>filter</code> on the pets you have</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>It's the rule from last Wednesday: filter what you have, fetch what you don't. With six pets, <code>filter</code> is instant. With six million, you'd ask the database, because you could never load them all.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Unpack the Answer">
+      <h2>Practice: Unpack the Answer</h2>
+      <p>Plain JavaScript: take what Supabase gives back, and turn it into a message for the page.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>petMessage(result)</code> gives back the right message for each kind of answer.</p></div>
+      <pre class="out">petMessage({ data: null, error: { message: &quot;Oops&quot; } })
+// gives back &quot;Something went wrong&quot;
+
+petMessage({ data: [], error: null })
+// gives back &quot;No pets found&quot;
+
+petMessage({ data: [{ name: &quot;Mochi&quot; }], error: null })
+// gives back &quot;Pets: 1&quot;</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;petMessage({ data: null, error: { message: \&quot;Oops\&quot; } })&quot;, &quot;show&quot;: &quot;\&quot;Something went wrong\&quot;&quot;, &quot;want&quot;: &quot;Something went wrong&quot;}, {&quot;call&quot;: &quot;petMessage({ data: [], error: null })&quot;, &quot;show&quot;: &quot;\&quot;No pets found\&quot;&quot;, &quot;want&quot;: &quot;No pets found&quot;}, {&quot;call&quot;: &quot;petMessage({ data: [{ name: \&quot;Mochi\&quot; }], error: null })&quot;, &quot;show&quot;: &quot;\&quot;Pets: 1\&quot;&quot;, &quot;want&quot;: &quot;Pets: 1&quot;}, {&quot;call&quot;: &quot;petMessage({ data: [{ name: \&quot;Mochi\&quot; }, { name: \&quot;Luna\&quot; }], error: null })&quot;, &quot;show&quot;: &quot;\&quot;Pets: 2\&quot;&quot;, &quot;want&quot;: &quot;Pets: 2&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">const petMessage = (result) =&gt; {
+  const { data, error } = result;
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Check <code>error</code> first, because when there's an error, <code>data</code> is <code>null</code>, and <code>null.length</code> crashes. Then check <code>data.length === 0</code>. Last, give back <code>`Pets: ${data.length}`</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: Load the Cats">
+      <h2>Puzzle: Load the Cats</h2>
+      <p>These lines load the cats, oldest first. Filter before you sort, and check for an error before you use the data. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>async function loadCats() {</code></li>
+        <li><code>  const { data, error } = await supabase</code></li>
+        <li><code>    .from("pets")</code></li>
+        <li><code>    .select("*")</code></li>
+        <li><code>    .eq("kind", "Cat")</code></li>
+        <li><code>    .order("age", { ascending: false });</code></li>
+        <li><code>  if (error) return;</code></li>
+        <li><code>  setCats(data);</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Golden Oldies">
+      <h2>Challenge: Golden Oldies</h2>
+      <p>Older pets often wait longest for a home. Give them a spot on the <strong>Visit us</strong> page, in a card that asks the database itself.</p>
+      <div class="goal"><span class="label">Goal</span><p>A card on <code>/visit</code> lists the two oldest pets that still need a home.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make <code>src/components/GoldenOldies.jsx</code>, with its own state and effect.</li>
+          <li>Ask for pets where <code>adopted</code> is <code>false</code>, oldest first, and only two of them. Let the database do all of it: no <code>filter</code> or <code>sort</code> in your code.</li>
+          <li>Show each name and age in a <code>Card</code>, with a loading message. Use it in <code>VisitPage</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The card shows <strong>Ziggy, 7</strong> and a 4-year-old. In the Table Editor, mark Ziggy as adopted and refresh: Ziggy is gone from the card. Then change Ziggy back.</p></div>
+      <details class="show-me"><summary>A hint for the query</summary>
+        <div class="code"><pre>const { data, error } = await supabase
+  .from(&quot;pets&quot;)
+  .select(&quot;*&quot;)
+  .eq(&quot;adopted&quot;, false)
+  .order(&quot;age&quot;, { ascending: false })
+  .limit(2);</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Happy Paws runs on a real database. The pets come from Supabase, and one policy says what visitors may do: read.</p>
+      <p>Adding and liking pets still only changes state, so it's gone when you refresh. You'll fix adding tomorrow, and liking on Thursday.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> All six pets show, and none of them come from <code>pets.js</code>.</label></li>
+        <li><label><input type="checkbox"> A change in the Table Editor shows on your site after a refresh.</label></li>
+        <li><label><input type="checkbox"> There's a loading message, and an error message when the table's name is wrong.</label></li>
+        <li><label><input type="checkbox"> <code>git status</code> doesn't list <code>.env.local</code>.</label></li>
+        <li><label><input type="checkbox"> The console has no errors.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Load pets from Supabase"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 5 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy your <code>loadPets</code> function, and paste it into the Moodle answer box.</li>
+          <li>Under it, write one sentence: why were there no pets, and no error, before you added the policy?</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> on Day 3, your new arrival form saves pets in the database, so they're still there tomorrow.</p>
+      <div class="links">
+        <a class="lk" href="https://supabase.com/docs/reference/javascript/select" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Fetch data: select()</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">Every way to read rows, with examples</p></a>
+        <a class="lk" href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Row Level Security</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">How policies work</p></a>
+        <a class="lk" href="https://vite.dev/guide/env-and-mode" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Env variables</span><span class="lk-host">vite.dev</span></span><p class="lk-desc">.env files, and the VITE_ prefix</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

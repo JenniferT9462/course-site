@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 Project | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 5 <span aria-hidden="true">&rsaquo;</span> Project</p>
+
+  <div class="lesson" data-lesson="w5-project.html">
+
+    <section class="step" id="start" data-kind="Project" data-title="Start">
+      <h1>Week 5 Project: Give It a Memory</h1>
+      <p class="lede">Put your own site's data in a real database. Anyone can look at it. Only you, logged in, can change it. It uses something from every day this week.</p>
+      <div class="tbl"><table><thead><tr><th>Day</th><th>What your project uses from it</th></tr></thead><tbody><tr><td>Day 1</td><td>A table you designed, with types, defaults and a rule</td></tr><tr><td>Day 2</td><td>Loading rows with <code>select</code>, with loading and error messages</td></tr><tr><td>Day 3</td><td>A form that saves a new row</td></tr><tr><td>Day 4</td><td>Changing a row, removing a row, and checking that it happened</td></tr><tr><td>Day 5</td><td>A login, and policies that only let you change things</td></tr></tbody></table></div>
+      <p>The easiest start is your Week 4 Project. The list on your home page moves from a file into the database, and your search and pages stay.</p>
+      <p>One table is enough. One list that always saves is better than three that sometimes do.</p>
+      <p><strong>Due:</strong> Sunday night. The exact time is in Moodle.</p>
+      <p>The next step is the list your project is checked against. Read it first, then build.</p>
+    </section>
+
+    <section class="step" id="done" data-kind="Checklist" data-title="What Counts as Done">
+      <h2>What Counts as Done</h2>
+      <p>Every line is something someone else can check by running your project or opening your repo. Tick each one when it's true. Your ticks are saved in this browser.</p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> You have a table of your own, not <code>pets</code>, with at least three columns besides <code>id</code>. It uses <code>NOT NULL</code>, a <code>DEFAULT</code> and a <code>CHECK</code>. <em>(Day 1)</em></label></li>
+        <li><label><input type="checkbox"> All the SQL that makes your table and policies is in <code>schema.sql</code>, in your repo. <em>(Day 1)</em></label></li>
+        <li><label><input type="checkbox"> Your list comes from Supabase, with a loading message, an error message, and a message when there's nothing in it. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> <code>.env.local</code> is not on GitHub. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> A form adds a row, and it's still there after a refresh. The button waits while it saves, and if it fails, there's a message and nothing typed is lost. <em>(Day 3)</em></label></li>
+        <li><label><input type="checkbox"> A button changes one thing about a row, and it lasts. <em>(Day 4)</em></label></li>
+        <li><label><input type="checkbox"> A button removes a row. It asks first, and your code checks that the row is really gone. <em>(Day 4)</em></label></li>
+        <li><label><input type="checkbox"> You can log in and out. Visitors see the list, without the tools that change it. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> Logged out, a <code>fetch</code> from the console that tries to add a row gives <strong>status: 401</strong>. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> <code>npm run build</code> finishes with no errors, and the console has no errors while everything works.</label></li>
+        <li><label><input type="checkbox"> <code>README.md</code> says what the site does, how to run it, and what's in your table.</label></li>
+        <li><label><input type="checkbox"> Your repo is on GitHub, and you can explain every file you wrote.</label></li>
+      </ul>
+      <p>The points are in the rubric in Moodle.</p>
+    </section>
+
+    <section class="step" id="plan" data-kind="Plan" data-title="Design Your Table">
+      <h2>Design Your Table</h2>
+      <p>Changing a table later is harder than getting it right now, so plan it on paper first.</p>
+      <div class="goal"><span class="label">Goal</span><p>A plan for one table: its columns, their types and their rules.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Say what one row is, in one sentence, like "One row is one book on my shelf."</li>
+        <li>Fill in this table for your own site. Here it is for a bookshelf:</li></ol>
+        <div class="tbl"><table><thead><tr><th>Column</th><th>Type</th><th>Empty?</th><th>Default</th><th>Rule</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>text</code></td><td>No</td><td>-</td><td>-</td></tr><tr><td><code>author</code></td><td><code>text</code></td><td>No</td><td>-</td><td>-</td></tr><tr><td><code>stars</code></td><td><code>integer</code></td><td>No</td><td>3</td><td>1 to 5</td></tr><tr><td><code>finished</code></td><td><code>boolean</code></td><td>No</td><td><code>false</code></td><td>-</td></tr></tbody></table></div>
+        <ol start="3"><li>Mark the column a button will change, like <code>finished</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You have at least three columns, one default and one rule. Nothing in the plan can be worked out from something else. You don't need a <code>bookCount</code> column: you can count the rows.</p></div>
+      <div class="tbl"><table><thead><tr><th>Topic</th><th>One row is</th><th>A button changes</th><th>A rule</th></tr></thead><tbody><tr><td>TV shows</td><td>One show I want to watch</td><td><code>watched</code></td><td>Seasons can't be below 1</td></tr><tr><td>Recipes</td><td>One recipe I've tried</td><td><code>favorite</code></td><td>Minutes can't be below 1</td></tr><tr><td>Characters</td><td>One character on my team</td><td><code>active</code></td><td>Power is from 1 to 100</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Set Up the Project">
+      <h2>Set Up the Project</h2>
+      <div class="goal"><span class="label">Goal</span><p>A new project in <code>week-5</code> that runs your Week 4 site and can reach Supabase.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make the new project. Use your own name for it:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3
+mkdir -p week-5
+cd week-5
+npm create vite@latest my-bookshelf-v4 -- --template react --no-interactive
+cd my-bookshelf-v4
+npm install
+npm install react-router @supabase/supabase-js
+code .</pre></div>
+        <ol start="2">
+          <li>Delete the new project's <code>src</code> and <code>public</code> folders. Copy in <code>src</code> and <code>public</code> from your Week 4 Project.</li>
+          <li>From <strong>Happy Paws</strong>, copy <code>.env.local</code> into the new project's folder, next to <code>package.json</code>. Copy <code>src/lib/supabaseClient.js</code> too, into the same place in the new project.</li>
+          <li>Run <code>npm run dev</code>, and check that your Week 4 site shows.</li>
+          <li>Commit: <code>git init</code>, <code>git add .</code>, <code>git commit -m "Start from my Week 4 site"</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your site works as before. Run <code>git ls-files</code>: <code>.env.local</code> is <strong>not</strong> in the list.</p></div>
+      <p><strong>Use the same Supabase project as Happy Paws.</strong> One project can hold many tables, and a free account only gets two active projects. You'll want the second one for your capstone.</p>
+      <details class="show-me"><summary>I'm starting a new idea instead</summary>
+        <p>Make the project the same way, then clear it out like in Week 2. You need a home page for your list, and React Router for the login page.</p>
+      </details>
+    </section>
+
+    <section class="step" id="schema" data-kind="Do This" data-title="Make the Table and Its Policies">
+      <h2>Make the Table and Its Policies</h2>
+      <p>Same steps as Days 1 and 5. This time, keep your SQL in a file. Then anyone who has your repo can make the same table.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your table exists, with a few rows in it. Anyone can read it, and only someone who's logged in can change it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In your project's folder, make <code>schema.sql</code>. Write your <code>CREATE TABLE</code> from your plan, and turn on Row Level Security:</li></ol>
+        <div class="code"><pre>CREATE TABLE books (
+  id bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  title text NOT NULL,
+  author text NOT NULL,
+  stars integer NOT NULL DEFAULT 3
+    CHECK (stars &gt;= 1 AND stars &lt;= 5),
+  finished boolean NOT NULL DEFAULT false
+);
+
+ALTER TABLE books ENABLE ROW LEVEL SECURITY;</pre></div>
+        <ol start="2"><li>Under it, add the grants and the four policies, with your table's name:</li></ol>
+        <div class="code"><pre>GRANT SELECT ON books TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON books TO authenticated;
+
+CREATE POLICY &quot;Anyone can see the books&quot;
+ON books FOR SELECT
+TO anon, authenticated
+USING (true);
+
+CREATE POLICY &quot;Owner can add books&quot;
+ON books FOR INSERT
+TO authenticated
+WITH CHECK (true);
+
+CREATE POLICY &quot;Owner can change books&quot;
+ON books FOR UPDATE
+TO authenticated
+USING (true)
+WITH CHECK (true);
+
+CREATE POLICY &quot;Owner can remove books&quot;
+ON books FOR DELETE
+TO authenticated
+USING (true);</pre></div>
+        <ol start="3"><li>Copy the whole file into Supabase's SQL Editor, and run it. Then add at least three rows:</li></ol>
+        <div class="code"><pre>INSERT INTO books (title, author, stars, finished)
+VALUES
+  (&#x27;Hatchet&#x27;, &#x27;Gary Paulsen&#x27;, 5, true),
+  (&#x27;Wonder&#x27;, &#x27;R. J. Palacio&#x27;, 4, true),
+  (&#x27;Holes&#x27;, &#x27;Louis Sachar&#x27;, 4, false);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The Table Editor shows your rows. Try to insert one that breaks your rule, like a book with 9 stars: the database refuses it.</p></div>
+      <details class="show-me"><summary>I made a mistake in the table, and want to start it again</summary>
+        <p><code>DROP TABLE books;</code> removes the table, its rows and its policies, for good. Check the name twice, so you don't drop <code>pets</code>. Then fix <code>schema.sql</code>, and run it again.</p>
+      </details>
+    </section>
+
+    <section class="step" id="load" data-kind="Do This" data-title="Load Your List">
+      <h2>Load Your List</h2>
+      <p>Same steps as Day 2.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your home page shows the rows from Supabase, and no longer uses your data file.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>App</code>, start the list as <code>useState([])</code>, and add states for loading and for a load error.</li>
+          <li>Load the rows in an effect:</li>
+        </ol>
+        <div class="code"><pre>const { data, error } = await supabase
+  .from(&quot;books&quot;)
+  .select(&quot;*&quot;)
+  .order(&quot;id&quot;);</pre></div>
+        <ol start="3"><li>Show a message for each case: loading, error, and an empty list. Then delete your old data file.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your rows show. Change one in the Table Editor and refresh: the page changes too. Misspell the table's name in your code: your error message shows. Then fix it.</p></div>
+      <details class="show-me"><summary>My cards are empty, or something is missing</summary>
+        <p>Your column names may be different from the names in your old data file. Look at the names in the Table Editor, and use those in your cards.</p>
+      </details>
+    </section>
+
+    <section class="step" id="login" data-kind="Do This" data-title="Add the Login">
+      <h2>Add the Login</h2>
+      <p>Same steps as Day 5. You need this before your form, because only someone who's logged in can save.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can log in and out, and <code>App</code> knows if someone is logged in.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Copy <code>LoginForm.jsx</code> from Happy Paws, and the CSS file it uses. Make a page for it, a route, and a link in your menu.</li>
+          <li>In <code>App</code>, add the <code>user</code> state and the <code>onAuthStateChange</code> effect.</li>
+          <li>Show who's logged in, with a <strong>Log out</strong> button.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Log in with your staff account from Day 5. It's the same Supabase project, so it's the same account. Refresh: you're still logged in.</p></div>
+    </section>
+
+    <section class="step" id="add" data-kind="Do This" data-title="A Form That Saves">
+      <h2>A Form That Saves</h2>
+      <p>Same steps as Day 3.</p>
+      <div class="goal"><span class="label">Goal</span><p>Logged in, you can add a row, and it stays.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>If you have a form from Week 3, use it. Take out the <code>id</code>, and anything the database fills in.</li>
+          <li>In <code>App</code>, save the new row, and get it back with <code>.select().single()</code>:</li>
+        </ol>
+        <div class="code"><pre>async function handleAddBook(newBook) {
+  const { data, error } = await supabase
+    .from(&quot;books&quot;)
+    .insert(newBook)
+    .select()
+    .single();
+  if (error) {
+    console.error(error);
+    return false;
+  }
+  setBooks((current) =&gt; [...current, data]);
+  return true;
+}</pre></div>
+        <ol start="3">
+          <li>In the form, wait for the answer. Turn the button off while it saves, and only empty the boxes if it worked.</li>
+          <li>Only show the form when <code>user</code> isn't <code>null</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Add a row and refresh: it's there. Go offline in the Network tab and add another: you see a message, and your words are still in the boxes.</p></div>
+    </section>
+
+    <section class="step" id="change" data-kind="Do This" data-title="Change and Remove">
+      <h2>Change and Remove</h2>
+      <p>Same steps as Day 4.</p>
+      <div class="goal"><span class="label">Goal</span><p>One button changes a row, one removes it, and neither can fail silently.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Write one function that saves any change, like <code>handleUpdatePet</code>. Use it for the button you marked in your plan:</li>
+        </ol>
+        <div class="code"><pre>onClick={() =&gt; onUpdate(book.id, { finished: !book.finished })}</pre></div>
+        <ol start="2">
+          <li>Write one that removes a row. Ask with <code>window.confirm</code> first, and check the rows you get back:</li>
+        </ol>
+        <div class="code"><pre>const { data, error } = await supabase
+  .from(&quot;books&quot;)
+  .delete()
+  .eq(&quot;id&quot;, book.id)
+  .select();
+if (error || data.length === 0) {
+  setActionError(`Sorry, ${book.title} wasn&#x27;t removed.`);
+  return;
+}</pre></div>
+        <ol start="3"><li>Show an error message on the page when either one fails. Only show the buttons when you're logged in.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Change a row and refresh: it lasted. Click <strong>Remove</strong>, then <strong>Cancel</strong>: nothing happens. Click it again, then <strong>OK</strong>: it's gone, and still gone after a refresh.</p></div>
+    </section>
+
+    <section class="step" id="test-it" data-kind="Break It" data-title="Try to Break In">
+      <h2>Try to Break In</h2>
+      <div class="goal"><span class="label">Goal</span><p>You've proved that strangers can't change your data, and that your site handles bad days.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li><strong>Log out.</strong> In the console, try to add a row without your page. Use your own address, key and columns:</li>
+        </ol>
+        <div class="code"><pre>await fetch(&quot;https://your-project-id.supabase.co/rest/v1/books&quot;, {
+  method: &quot;POST&quot;,
+  headers: {
+    apikey: &quot;sb_publishable_your-key&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+  },
+  body: JSON.stringify({ title: &quot;Sneaky&quot;, author: &quot;Nobody&quot; }),
+});</pre></div>
+        <ol start="2">
+          <li>Open your site in a private window, where you're not logged in. Look for any button or form a visitor shouldn't see.</li>
+          <li>Log in, and submit the form empty, with only spaces, and with a value that breaks your rule.</li>
+          <li>Choose <strong>Slow 4G</strong>, and click your buttons twice, fast.</li>
+          <li>Run <code>npm run build</code> and <code>npm run preview</code>, and try it once more.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The <code>fetch</code> gives <strong>status: 401</strong>, and nothing called Sneaky is in your table. Nothing is saved twice, and there's always a message when something goes wrong.</p></div>
+      <details class="show-me"><summary>My <code>fetch</code> says 201</summary>
+        <p>Your table let a stranger in. Delete Sneaky. Then look in <strong>Database</strong>, then <strong>Policies</strong>, for a policy on your table that lets <code>anon</code> insert, and remove it. Check that Row Level Security is on.</p>
+      </details>
+    </section>
+
+    <section class="step" id="readme" data-kind="Do This" data-title="README and GitHub">
+      <h2>README and GitHub</h2>
+      <p>Someone who downloads your repo won't have your <code>.env.local</code>. Tell them what goes in it, without your values.</p>
+      <div class="goal"><span class="label">Goal</span><p>Someone new could run your project with their own Supabase project.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make a file called <code>.env.example</code>, with the names and no values. This one <em>does</em> go on GitHub:</li></ol>
+        <div class="code"><pre>VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=</pre></div>
+        <ol start="2"><li>Replace <strong>everything</strong> in <code>README.md</code> with this shape, and fill in every part:</li></ol>
+        <div class="code"><pre># My Site&#x27;s Name
+
+This site lets you ___.
+
+## Run it
+
+You need Node v24 or higher, and a Supabase project.
+
+1. Run `schema.sql` in Supabase&#x27;s SQL Editor.
+2. Copy `.env.example` to `.env.local`, and fill in your values.
+3. Run `npm install`, then `npm run dev`.
+
+## The table
+
+One row in `books` is ___.
+
+- `title` ___
+- `stars` ___
+- `finished` ___
+
+## Who can do what
+
+- Visitors can ___
+- People who are logged in can ___</pre></div>
+        <ol start="3"><li>Commit your work:</li></ol>
+        <div class="code"><pre>git add .
+git commit -m &quot;Week 5 project&quot;</pre></div>
+        <ol start="4"><li>On GitHub, make a new repository with the same name as your folder. Leave <strong>Add a README</strong> unchecked. Then run the commands GitHub shows under <strong>...or push an existing repository from the command line</strong>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>On GitHub, you see <code>schema.sql</code>, <code>.env.example</code> and your <code>README.md</code>. You do <strong>not</strong> see <code>.env.local</code>, <code>node_modules</code> or <code>dist</code>.</p></div>
+      <details class="show-me"><summary>My <code>.env.local</code> is on GitHub</summary>
+        <p>Run <code>git rm --cached .env.local</code>, check that <code>.gitignore</code> has <code>*.local</code> in it, then commit and push. Your publishable key is safe to be seen. But if a <strong>secret</strong> key was ever in there, make a new one in Supabase right away and delete the old one, because it stays in your repo's history.</p>
+      </details>
+    </section>
+
+    <section class="step" id="hand-in" data-kind="Hand In" data-title="Hand In">
+      <h2>Hand In</h2>
+      <p>Go back to <a href="#done">What Counts as Done</a> and check every line one last time.</p>
+      <p>Your instructor needs to run your project, and to log in. In Supabase, under <strong>Authentication</strong>, then <strong>Users</strong>, make one more user for them, like <code>instructor@example.com</code>. Give it a new password that you don't use anywhere else.</p>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 5 Project: Give It a Memory</strong>. Paste these, and submit:</p>
+        <ol>
+          <li>Your GitHub repo link, like <code>https://github.com/your-username/my-bookshelf-v4</code></li>
+          <li>The two lines from your <code>.env.local</code></li>
+          <li>The email and password you made for your instructor</li>
+        </ol>
+        <p>Never hand in a <strong>secret</strong> key, your database password, or your own login.</p>
+      </div>
+      <p>Keep your Supabase project awake until your work is graded. A free project is paused after about a week with nobody using it, so open your site now and then.</p>
+      <p><strong>Be ready to explain:</strong> why each column has its type, what happens from clicking Save to seeing the new row, what each policy allows, and why your publishable key can be seen but your data is still safe.</p>
+      <p>Finished early? If your site has a search from Week 4, add a button to each result that saves it to your table: <strong>Add to my shelf</strong>. You already have the function. It only needs an object with the right columns. It's optional.</p>
+      <div class="links">
+        <a class="lk" href="https://supabase.com/docs/guides/database/tables" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Tables and data</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">Columns, types and primary keys</p></a>
+        <a class="lk" href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Row Level Security</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">Policies, with many examples</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 Project | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 6 <span aria-hidden="true">&rsaquo;</span> Project</p>
+
+  <div class="lesson" data-lesson="w6-project.html">
+
+    <section class="step" id="start" data-kind="Project" data-title="Start">
+      <h1>Week 6 Project: A New Look</h1>
+      <p class="lede">Your site works. Now make it look like you meant it, on every screen and for every visitor. It uses something from every day this week.</p>
+      <div class="tbl"><table><thead><tr><th>Day</th><th>What your project uses from it</th></tr></thead><tbody><tr><td>Day 1</td><td>CSS Modules, and one <code>Button</code> component for the whole site</td></tr><tr><td>Day 2</td><td>Your colors in one SASS file, and a mixin</td></tr><tr><td>Day 3</td><td>One page or component styled with Tailwind</td></tr><tr><td>Day 4</td><td>One component from Material UI, in your colors</td></tr><tr><td>Day 5</td><td>Works on a phone, with a keyboard, and for a screen reader</td></tr></tbody></table></div>
+      <p>You'll start from your Week 5 Project. Don't add new features. This week, the work is how it looks and who can use it.</p>
+      <p><strong>You'll also show this project in your Week 6 Badge Interview</strong>, live, with a TA or instructor. The last steps help you get ready.</p>
+      <p><strong>Due:</strong> Sunday night. The exact time is in Moodle.</p>
+      <p>The next step is the list your project is checked against. Read it first, then build.</p>
+    </section>
+
+    <section class="step" id="done" data-kind="Checklist" data-title="What Counts as Done">
+      <h2>What Counts as Done</h2>
+      <p>Every line is something someone else can check by running your project or opening your repo. Tick each one when it's true. Your ticks are saved in this browser.</p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> At least two components have their own <code>.module.css</code> or <code>.module.scss</code> file. <em>(Day 1)</em></label></li>
+        <li><label><input type="checkbox"> Every button on the site is one <code>Button</code> component, with at least two looks. <em>(Day 1)</em></label></li>
+        <li><label><input type="checkbox"> Your colors are in <code>_colors.scss</code>, and changing the main one changes the whole site. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> A mixin is used in at least two places. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> One page or component is styled with Tailwind only, and changes with the screen size, with a class like <code>sm:</code>. <em>(Day 3)</em></label></li>
+        <li><label><input type="checkbox"> One Material UI component does a real job on your site, in your own colors. <em>(Day 4)</em></label></li>
+        <li><label><input type="checkbox"> At 375 pixels wide, every page is easy to read, and nothing scrolls sideways. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> Everything works with only a keyboard, and you can always see where you are. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> Every page gets 95 or more for accessibility in Lighthouse. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> Everything from your Week 5 Project still works: login, add, change and remove. Visitors still can't change anything.</label></li>
+        <li><label><input type="checkbox"> <code>npm run build</code> finishes with no errors, and <code>.env.local</code> is not on GitHub.</label></li>
+        <li><label><input type="checkbox"> <code>README.md</code> has a picture from before and one from after, and says which tool you used where, and why.</label></li>
+      </ul>
+      <p>The points are in the rubric in Moodle.</p>
+    </section>
+
+    <section class="step" id="plan" data-kind="Plan" data-title="Pick a Look">
+      <h2>Pick a Look</h2>
+      <p>Decide first. Trying colors while you code can take all weekend.</p>
+      <div class="goal"><span class="label">Goal</span><p>A plan that fits on one small piece of paper.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li><strong>Take a picture of your site now</strong>, as <code>before.png</code>. You can't get this one back later.</li>
+          <li>Choose three words for how your site should feel, like "calm, old, cozy" or "loud, fast, fun".</li>
+          <li>Pick a main color, and one more for buttons. Check each one with white in the <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">Contrast Checker</a>. You need at least 4.5.</li>
+          <li>Decide which tool does what. Here it is for a bookshelf:</li>
+        </ol>
+        <div class="tbl"><table><thead><tr><th>Part of the site</th><th>How I'll style it</th></tr></thead><tbody><tr><td>Buttons, book rows</td><td>CSS Modules, with SASS colors</td></tr><tr><td>Boxes in the forms and the search</td><td>A SASS mixin</td></tr><tr><td>Search results</td><td>Tailwind: one column on a phone, three on a computer</td></tr><tr><td>"Remove this book?"</td><td>Material UI's <code>Dialog</code></td></tr></tbody></table></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your two colors pass, and every tool from this week has a job.</p></div>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Set Up the Project">
+      <h2>Set Up the Project</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your Week 5 site runs in a new project, with all of this week's tools. It looks the same as before.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make the new project. Use your own name for it:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3
+mkdir -p week-6
+cd week-6
+npm create vite@latest my-bookshelf-v5 -- --template react --no-interactive
+cd my-bookshelf-v5
+npm install
+npm install react-router @supabase/supabase-js
+npm install tailwindcss @tailwindcss/vite
+npm install @mui/material @emotion/react @emotion/styled
+npm install -D sass@1
+code .</pre></div>
+        <ol start="2">
+          <li>Delete the new project's <code>src</code> and <code>public</code> folders. Copy in <code>src</code>, <code>public</code>, <code>schema.sql</code>, <code>.env.example</code> and <code>.env.local</code> from your Week 5 Project.</li>
+          <li>Add the Tailwind plugin to <code>vite.config.js</code>, and make <code>src/tailwind.css</code>. It's the same as in <a href="../week-6/day-3.html#install">Day 3</a>. Use the three-line version, because your site already has styles. Import it in <code>main.jsx</code>, above your own CSS.</li>
+          <li>Run <code>npm run dev</code>, and log in.</li>
+          <li>Commit: <code>git init</code>, <code>git add .</code>, <code>git commit -m "Start from my Week 5 site"</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your site looks and works like last week. Run <code>git ls-files</code>: <code>.env.local</code> is <strong>not</strong> in the list.</p></div>
+      <p>It's the same Supabase project and the same table as last week, so your rows are already there.</p>
+    </section>
+
+    <section class="step" id="colors" data-kind="Do This" data-title="Colors and Buttons First">
+      <h2>Colors and Buttons First</h2>
+      <p>Days 1 and 2. They change the most, with the least work.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your new colors are on every page, from one file.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make <code>src/styles/_colors.scss</code>, with your two colors, named by their job. Work out the lighter and darker ones with <code>color.scale</code>.</li>
+          <li>Copy <code>Button.jsx</code> and <code>Button.module.scss</code> from Happy Paws. Change the styles until they fit <em>your</em> three words. Then use it for every button.</li>
+          <li>Move your CSS files to <code>.scss</code>, one at a time, and use your color names.</li>
+          <li>Find styles you wrote twice, like the boxes in your forms, and make them a mixin.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Change your main color to <code>red</code> for a moment. Click through every page. Anything that isn't red has a color you still need to replace.</p></div>
+      <p>Commit after each file that works. If something breaks, you only have one small change to look through.</p>
+    </section>
+
+    <section class="step" id="layout" data-kind="Do This" data-title="One Part with Tailwind">
+      <h2>One Part with Tailwind</h2>
+      <p>Day 3. Pick a part that shows a lot of things next to each other, like search results or your list.</p>
+      <div class="goal"><span class="label">Goal</span><p>One page or component has only Tailwind classes, and fits every screen.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Take out that component's old CSS file and class names. Two ways of styling on one element get in each other's way.</li>
+          <li>Start with the phone: one column, with no prefix.</li>
+          <li>Add <code>sm:</code> or <code>lg:</code> for what changes when there's more room.</li>
+          <li>Want your own colors in Tailwind? Connect them with <code>@theme inline</code>, like in <a href="../week-6/day-3.html#brand">Day 3</a>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Make the window narrow, and then wide. The number of columns changes, and nothing ever gets cut off.</p></div>
+      <details class="show-me"><summary>A class isn't doing anything</summary>
+        <p>Inspect the element. If the class is there but has no CSS, you may have built its name from pieces. If the CSS is there but crossed out, one of your own rules is winning.</p>
+      </details>
+    </section>
+
+    <section class="step" id="library" data-kind="Do This" data-title="One Part from Material UI">
+      <h2>One Part from Material UI</h2>
+      <p>Day 4. Use it for something that's hard to build well.</p>
+      <div class="goal"><span class="label">Goal</span><p>One MUI component does a real job, and looks like the rest of your site.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Pick one:</li>
+        </ol>
+        <div class="tbl"><table><thead><tr><th>If your site has</th><th>You could use</th></tr></thead><tbody><tr><td>A Remove button with <code>window.confirm</code></td><td><code>Dialog</code></td></tr><tr><td>Something that can be on or off, like <code>finished</code></td><td><code>Switch</code></td></tr><tr><td>Stars, or a score from 1 to 5</td><td><code>Rating</code></td></tr><tr><td>Things that save without saying so</td><td><code>Snackbar</code></td></tr><tr><td>Long text on every card</td><td><code>Accordion</code></td></tr></tbody></table></div>
+        <ol start="2">
+          <li>Open its page in <a href="https://mui.com/material-ui/all-components/" target="_blank" rel="noopener">MUI's docs</a>. Start from the example that's closest to what you need.</li>
+          <li>Make a theme with your main color, and wrap your app in <code>ThemeProvider</code>, like in <a href="../week-6/day-4.html#theme">Day 4</a>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>It works with the mouse and with the keyboard, nothing on your site is MUI's blue, and what it changes is still there after a refresh, if it's something you save.</p></div>
+    </section>
+
+    <section class="step" id="everyone" data-kind="Break It" data-title="Try to Break It">
+      <h2>Try to Break It</h2>
+      <p>Day 5. Do this on <strong>every</strong> page, logged in and logged out.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your site works for people who aren't you.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li><strong>Phone:</strong> set the width to 375. Look for text at the edge, broken menus, and anything that scrolls sideways.</li>
+          <li><strong>Keyboard:</strong> put the mouse away. Log in, add something, change it, remove it, and log out.</li>
+          <li><strong>Names:</strong> do two buttons have the same words for different things? Give them an <code>aria-label</code>. Do your pictures have an <code>alt</code>, and your errors <code>role="alert"</code>?</li>
+          <li><strong>Lighthouse:</strong> run Accessibility on each page, and fix what it finds.</li>
+          <li><strong>Long words:</strong> add a row with a very long title. Does the card hold it? Then remove it.</li>
+          <li><strong>Still safe?</strong> Log out, and run last week's <code>fetch</code> from the console. It should still give <strong>status: 401</strong>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Every page gets 95 or more, and you did the whole tour without a mouse.</p></div>
+      <details class="show-me"><summary>A long title sticks out of its card</summary>
+        <p>Add <code>overflow-wrap: anywhere</code> to it, or Tailwind's <code>wrap-anywhere</code>. If it's inside a flex row, its box may also need <code>min-width: 0</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="readme" data-kind="Do This" data-title="README and GitHub">
+      <h2>README and GitHub</h2>
+      <div class="goal"><span class="label">Goal</span><p>Someone can see what you changed without running it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Take a picture of the same page as before. Put <code>before.png</code> and <code>after.png</code> in a folder called <code>screenshots</code>, in your project.</li>
+        <li>Copy last week's <code>README.md</code> into the new project, and add this part:</li></ol>
+        <div class="code"><pre>## A new look
+
+| Before | After |
+| --- | --- |
+| ![Before](screenshots/before.png) | ![After](screenshots/after.png) |
+
+## How it&#x27;s styled
+
+- CSS Modules: ___, because ___
+- SASS: ___, because ___
+- Tailwind: ___, because ___
+- Material UI: ___, because ___
+
+## Who can use it
+
+I tested it at ___ pixels, with only a keyboard, and with Lighthouse.
+The hardest thing to fix was ___.</pre></div>
+        <ol start="3"><li>Commit your work:</li></ol>
+        <div class="code"><pre>git add .
+git commit -m &quot;Week 6 project&quot;</pre></div>
+        <ol start="4"><li>On GitHub, make a new repository with the same name as your folder. Leave <strong>Add a README</strong> unchecked. Then run the commands GitHub shows under <strong>...or push an existing repository from the command line</strong>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your repo's front page shows both pictures. You do <strong>not</strong> see <code>.env.local</code>, <code>node_modules</code> or <code>dist</code>.</p></div>
+      <details class="show-me"><summary>The pictures don't show</summary>
+        <p>The names have to match exactly, with the same capital letters. <code>Before.PNG</code> isn't <code>before.png</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="interview" data-kind="Practice" data-title="Get Ready for Your Interview">
+      <h2>Get Ready for Your Interview</h2>
+      <p>In your Week 6 Badge Interview, you'll show this project, explain how it works, and make one small change while you share your screen. It covers <strong>Weeks 5 and 6</strong>: Supabase and styling. Practice both.</p>
+      <p><strong>Can you answer these out loud?</strong> Say your answer first, then open it.</p>
+      <details class="show-me"><summary>What happens from clicking Save to seeing the new row?</summary><p>The form calls a function in <code>App</code>. It sends an <code>insert</code> to Supabase. The policies and the table's rules check it. The saved row comes back with its <code>id</code>, goes into state, and React draws it.</p></details>
+      <details class="show-me"><summary>Anyone can find your publishable key. Why is your data safe?</summary><p>The key only says which project it is. Row Level Security decides what each person can do, and your policies only let logged-in people change things.</p></details>
+      <details class="show-me"><summary>A row won't change, and there's no error. Why?</summary><p>No policy lets you update it, or the filter matches nothing. Both change zero rows. Asking for the row back shows it.</p></details>
+      <details class="show-me"><summary>What does a CSS Module do that a plain CSS file doesn't?</summary><p>It gives every class its own name, so styles can't leak into other components.</p></details>
+      <details class="show-me"><summary>Why did you use a library for that part, and not for the others?</summary><p>Your own answer. A good one says what would have been hard to build, like a pop-up that works with a keyboard, and what the library costs.</p></details>
+      <p><strong>Practice these small changes.</strong> Give yourself ten minutes for each, then undo it:</p>
+      <ul>
+        <li>Change your main color, and show every place that followed.</li>
+        <li>Show the list in a different order, with <code>.order</code>.</li>
+        <li>Show only some of the rows, with <code>.eq</code>.</li>
+        <li>Make your Tailwind part show one more column on a big screen.</li>
+        <li>Add a new look to your <code>Button</code>.</li>
+      </ul>
+      <p>It's fine to pause, to read your own code, and to say "let me check". Your project should already run before the interview starts, so have <code>npm run dev</code> going, and be logged in to Supabase.</p>
+    </section>
+
+    <section class="step" id="hand-in" data-kind="Hand In" data-title="Hand In">
+      <h2>Hand In</h2>
+      <p>Go back to <a href="#done">What Counts as Done</a> and check every line one last time.</p>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 6 Project: A New Look</strong>. Paste these, and submit:</p>
+        <ol>
+          <li>Your GitHub repo link, like <code>https://github.com/your-username/my-bookshelf-v5</code></li>
+          <li>The two lines from your <code>.env.local</code></li>
+          <li>The instructor login you made last week, or a new one</li>
+        </ol>
+        <p>Never hand in a <strong>secret</strong> key, your database password, or your own login.</p>
+        <p>Your interview has its own place in Moodle: <strong>Week 6 - Badge Interview</strong>. Hand in the same link there.</p>
+      </div>
+      <p>Keep your Supabase project awake until your work is graded and your interview is done. A free project is paused after about a week with nobody using it, so open your site now and then.</p>
+      <p>Finished early? Add a dark mode, with CSS variables and <code>prefers-color-scheme</code>. Check the contrast again: it has to pass in both. It's optional.</p>
+      <div class="links">
+        <a class="lk" href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Contrast Checker</span><span class="lk-host">webaim.org</span></span><p class="lk-desc">Check your colors before you build with them</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">prefers-color-scheme</span><span class="lk-host">developer.mozilla.org</span></span><p class="lk-desc">For the optional dark mode</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1, Day 3 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 1 <span aria-hidden="true">&rsaquo;</span> Day 3</p>
+
+  <div class="lesson" data-lesson="w1-d3.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 1, Day 3: Split Your Code into Files</h1>
+      <p class="lede">Yesterday you imported a package someone else wrote. Today you write the file that gets imported.</p>
+      <p>Real projects aren't one long file. Each file has one job, and files share code with <code>export</code> and <code>import</code>. A React app is dozens of small files that work this way, so today's ideas show up in every lesson from Week 2 on.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li><code>export</code> and <code>import</code>, to share code between your own files</li>
+        <li><strong>arrow functions</strong>, a shorter way to write a function</li>
+        <li><strong>template strings</strong>, an easier way to put values in a string</li>
+        <li><strong>destructuring</strong>, a quick way to pull values out of an object or array</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>module</strong>: a file that shares some of its code with other files and keeps the rest to itself</li>
+      </ul>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="What Can Another File See?">
+      <h2>What Can Another File See?</h2>
+      <p><code>math.js</code> has two functions. Only one has <code>export</code> in front of it:</p>
+      <div class="code"><pre>export function add(a, b) {
+  return a + b;
+}
+
+function secret() {
+  return 42;
+}</pre></div>
+      <p><strong>Predict:</strong> another file runs <code>import { secret } from "./math.js";</code>. What happens?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">It works. Every function in a file can be imported.</button>
+        <button type="button" class="choice">Node stops with an error, because <code>secret</code> wasn't exported.</button>
+        <button type="button" class="choice">It works, but <code>secret()</code> gives back <code>undefined</code>.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>A module only shares what it exports. Everything else stays private to its own file. You'll see the exact error in a few steps.</p>
+      </div>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Set Up Today&#x27;s Project">
+      <h2>Set Up Today's Project</h2>
+      <p>Same start as yesterday. This time you know what each command does.</p>
+      <div class="goal"><span class="label">Goal</span><p>A <code>day-3</code> project that uses <code>import</code>, with a <code>start</code> script.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <div class="code"><pre>cd ~/codex-level-3/week-1
+mkdir day-3
+cd day-3
+npm init -y
+code .</pre></div>
+        <p>Then, in <code>package.json</code>:</p>
+        <ol>
+          <li>Change <code>"type": "commonjs"</code> to <code>"type": "module"</code>.</li>
+          <li>Add a <code>start</code> script: <code>"start": "node index.js",</code> as the first line inside <code>"scripts"</code>.</li>
+          <li>Save.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Your <code>package.json</code> has these lines:</p>
+        <pre class="out">&quot;scripts&quot;: {
+  &quot;start&quot;: &quot;node index.js&quot;,
+  &quot;test&quot;: &quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;
+},
+...
+&quot;type&quot;: &quot;module&quot;</pre>
+      </div>
+      <details class="show-me"><summary>Why change <code>"type"</code> before writing any code?</summary>
+        <p>Every file today uses <code>import</code> or <code>export</code>, and Node only allows them when <code>"type"</code> is <code>"module"</code>. Doing it first saves you yesterday's <code>SyntaxError</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="export-import" data-kind="Do This" data-title="Export and Import">
+      <h2>Export and Import</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>index.js</code> uses two functions that live in <code>math.js</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>math.js</code>:</li></ol>
+        <div class="code"><pre>export function add(a, b) {
+  return a + b;
+}
+
+export function double(n) {
+  return n * 2;
+}</pre></div>
+        <ol start="2"><li>Make <code>index.js</code>:</li></ol>
+        <div class="code"><pre>import { add, double } from &quot;./math.js&quot;;
+
+console.log(add(2, 3));
+console.log(double(21));</pre></div>
+        <ol start="3"><li>Save both, and run <code>npm start</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">5
+42</pre>
+      </div>
+      <p><strong>Read the import line:</strong></p>
+      <ul>
+        <li><code>{ add, double }</code> lists the names you want. They must match the exported names exactly.</li>
+        <li><code>"./math.js"</code> is the file. <code>./</code> means "in this folder". Your own files always need <code>./</code> and <code>.js</code>.</li>
+        <li>Yesterday's <code>import chalk from "chalk"</code> had no <code>./</code>. A plain name means "a package in <code>node_modules</code>".</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-imports" data-kind="Break It" data-title="Break It on Purpose: Two Import Errors">
+      <h2>Break It on Purpose: Two Import Errors</h2>
+      <p>These are the two import errors you'll see most this term. Make each one, read it, then fix it.</p>
+      <div class="do"><span class="label">Do this</span>
+        <p><strong>1. Leave off <code>.js</code>.</strong> Change the import line to <code>from "./math"</code>, save, and run <code>npm start</code>.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Error [ERR_MODULE_NOT_FOUND]: Cannot find module &#x27;.../day-3/math&#x27;
+imported from .../day-3/index.js
+Did you mean to import &quot;./math.js&quot;?</pre>
+        <p>Node even tells you the fix. Put <code>.js</code> back.</p>
+      </div>
+      <div class="do"><span class="label">Do this</span>
+        <p><strong>2. Ask for a name that isn't exported.</strong> Change <code>{ add, double }</code> to <code>{ ad, double }</code>, save, and run it.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">import { ad, double } from &quot;./math.js&quot;;
+         ^^
+SyntaxError: The requested module &#x27;./math.js&#x27; does not provide an export named &#x27;ad&#x27;</pre>
+        <p>The <code>^^</code> points at the name Node couldn't find. Fix the spelling.</p>
+      </div>
+      <p class="break-note"><strong>Remember these.</strong> <code>Cannot find module</code> means the path is wrong: check <code>./</code>, the file name and <code>.js</code>. <code>does not provide an export named</code> means the name is wrong, or that file forgot <code>export</code>. That's what your prediction would have shown.</p>
+    </section>
+
+    <section class="step" id="default-export" data-kind="Do This" data-title="One Main Thing: export default">
+      <h2>One Main Thing: export default</h2>
+      <p>When a file has one main thing to share, it can use <code>export default</code>. You'll see this in every React file: each component is the default export of its own file.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can import a default export, and tell it apart from a named one.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>greet.js</code>:</li></ol>
+        <div class="code"><pre>export default function greet(name) {
+  return &quot;Hi, &quot; + name + &quot;!&quot;;
+}</pre></div>
+        <ol start="2"><li>At the top of <code>index.js</code>, add this import, and at the bottom, a line that uses it. Then run <code>npm start</code>.</li></ol>
+        <div class="code"><pre>import greet from &quot;./greet.js&quot;;
+
+console.log(greet(&quot;Sam&quot;));</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">5
+42
+Hi, Sam!</pre>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Named export</th><th>Default export</th></tr></thead>
+        <tbody>
+          <tr><td>Export</td><td><code>export function add</code></td><td><code>export default function greet</code></td></tr>
+          <tr><td>Import</td><td><code>import { add } from "./math.js"</code></td><td><code>import greet from "./greet.js"</code></td></tr>
+          <tr><td>How many?</td><td>As many as you like</td><td>One per file</td></tr>
+        </tbody>
+      </table></div>
+      <div class="quiz" data-answer="2">
+        <p><strong><code>chalk</code>'s page said <code>import chalk from 'chalk'</code>. What kind of export is <code>chalk</code>?</strong></p>
+        <button type="button" class="choice">Named, because it has a name.</button>
+        <button type="button" class="choice">Neither. Packages work differently.</button>
+        <button type="button" class="choice">Default, because there are no curly braces.</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>No curly braces means a default export. Packages use exactly the same rules as your own files.</p>
+      </div>
+    </section>
+
+    <section class="step" id="arrow-functions" data-kind="Read" data-title="Arrow Functions">
+      <h2>Arrow Functions</h2>
+      <p>An <strong>arrow function</strong> is a shorter way to write a function. React code uses them everywhere, so you need to be able to read them.</p>
+      <p>These three do exactly the same thing. They're three ways to write one function, so a file would only have one of them:</p>
+      <div class="code"><pre>function double(n) {
+  return n * 2;
+}
+
+const double = (n) =&gt; {
+  return n * 2;
+};
+
+const double = (n) =&gt; n * 2;</pre></div>
+      <ul>
+        <li>The arrow function is saved in a <code>const</code>, and <code>=&gt;</code> comes after the parameters.</li>
+        <li>If the body is just one value to give back, leave off the <code>{ }</code> and the <code>return</code>. It's given back for you.</li>
+        <li>With <code>{ }</code>, you need <code>return</code>, just like a regular function.</li>
+      </ul>
+      <div class="quiz" data-answer="1">
+        <p><strong>Which one gives back <code>undefined</code>?</strong></p>
+        <button type="button" class="choice"><code>const shout = (word) =&gt; word.toUpperCase();</code></button>
+        <button type="button" class="choice"><code>const shout = (word) =&gt; { word.toUpperCase(); };</code></button>
+        <button type="button" class="choice"><code>const shout = (word) =&gt; { return word.toUpperCase(); };</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Once you add <code>{ }</code>, nothing is given back unless you write <code>return</code>. This is the most common arrow-function bug.</p>
+      </div>
+      <div class="do"><span class="label">Try it in your project</span>
+        <p>In <code>math.js</code>, change <code>double</code> to <code>export const double = (n) =&gt; n * 2;</code> and run <code>npm start</code>. It still prints <code>42</code>.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice-arrow" data-kind="Practice" data-title="Practice: Even or Not">
+      <h2>Practice: Even or Not</h2>
+      <div class="goal"><span class="label">Goal</span><p>An arrow function <code>isEven</code> that gives back <code>true</code> for even numbers and <code>false</code> for odd ones.</p></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;isEven(4)&quot;, &quot;show&quot;: &quot;true&quot;, &quot;want&quot;: true}, {&quot;call&quot;: &quot;isEven(7)&quot;, &quot;show&quot;: &quot;false&quot;, &quot;want&quot;: false}, {&quot;call&quot;: &quot;isEven(0)&quot;, &quot;show&quot;: &quot;true&quot;, &quot;want&quot;: true}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">const isEven = (n) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p><code>n % 2</code> is the remainder when you divide by 2. Even numbers have a remainder of <code>0</code>. <code>n % 2 === 0</code> is already <code>true</code> or <code>false</code>, so you can give it back as it is.</p>
+      </details>
+    </section>
+
+    <section class="step" id="template-strings" data-kind="Do This" data-title="Template Strings">
+      <h2>Template Strings</h2>
+      <p>Putting values in a string with <code>+</code> is easy to get wrong: a missing space, a missing quote. A <strong>template string</strong> uses backticks, and puts each value in <code>${ }</code>:</p>
+      <div class="code"><pre>const name = &quot;Sam&quot;;
+const level = 3;
+
+console.log(&quot;Hi, &quot; + name + &quot;! You are on level &quot; + level + &quot;.&quot;);
+console.log(`Hi, ${name}! You are on level ${level}.`);</pre></div>
+      <p>Both lines print the same thing. The backtick key is usually at the top left of your keyboard, next to <kbd>1</kbd>.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>greet.js</code> uses a template string.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>greet.js</code>, change the return line to <code>return `Hi, ${name}!`;</code></li>
+          <li>Run <code>npm start</code>. It still prints <code>Hi, Sam!</code>.</li>
+          <li>Now break it: change the backticks to double quotes, <code>"Hi, ${name}!"</code>, and run it.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Hi, ${name}!</pre>
+        <p>With regular quotes, <code>${name}</code> is just text. Only backticks fill in the value. Put the backticks back.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice-template" data-kind="Practice" data-title="Practice: A Level Badge">
+      <h2>Practice: A Level Badge</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>badge("Sam", 3)</code> gives back <code>"Sam is on level 3"</code>. Use an arrow function and a template string.</p></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;badge(\&quot;Sam\&quot;, 3)&quot;, &quot;show&quot;: &quot;\&quot;Sam is on level 3\&quot;&quot;, &quot;want&quot;: &quot;Sam is on level 3&quot;}, {&quot;call&quot;: &quot;badge(\&quot;Ana\&quot;, 10)&quot;, &quot;show&quot;: &quot;\&quot;Ana is on level 10\&quot;&quot;, &quot;want&quot;: &quot;Ana is on level 10&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">const badge = (name, level) =&gt; </textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Start with backticks: <code>`${name} is on level ...`</code>. Fill in the last value the same way.</p>
+      </details>
+    </section>
+
+    <section class="step" id="destructuring" data-kind="Do This" data-title="Destructuring">
+      <h2>Destructuring</h2>
+      <p><strong>Destructuring</strong> pulls values out of an object or array and saves each one in its own variable, in one line.</p>
+      <div class="code"><pre>const player = { name: &quot;Ana&quot;, score: 12 };
+
+// the long way
+const name = player.name;
+const score = player.score;
+
+// destructuring: the same two variables
+const { name, score } = player;</pre></div>
+      <ul>
+        <li>For an <strong>object</strong>, use <code>{ }</code>. The variable names must match the keys.</li>
+        <li>For an <strong>array</strong>, use <code>[ ]</code>. Values come out in order: <code>const [first, second] = ["red", "blue"];</code></li>
+        <li>You can destructure a parameter too: <code>const cardLine = ({ name, score }) =&gt; ...</code>. Every React component you write gets its data this way.</li>
+      </ul>
+      <div class="goal"><span class="label">Goal</span><p>You've used destructuring, and seen what happens when a key is missing.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Add this to the bottom of <code>index.js</code>, and run <code>npm start</code>:</p>
+        <div class="code"><pre>const player = { name: &quot;Ana&quot;, score: 12 };
+const { name, score, level } = player;
+
+console.log(`${name} has ${score} points`);
+console.log(level);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Ana has 12 points
+undefined</pre>
+        <p><code>player</code> has no <code>level</code> key, so <code>level</code> is <code>undefined</code>. There's no error, so a misspelled key is easy to miss. If you ever see <code>undefined</code> where you expected a value, check the spelling first.</p>
+      </div>
+      <details class="learn-more"><summary>Isn't <code>import { add }</code> destructuring?</summary>
+        <p>It looks the same, and it works a lot like it: you list the names you want inside <code>{ }</code>. But it's its own syntax, just for imports. Using one doesn't change the other.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: Put the File in Order">
+      <h2>Puzzle: Put the File in Order</h2>
+      <p>These lines make an <code>index.js</code> that prints <code>Hello, Ana!</code> and then <code>Ana: 12 points</code>. Put them in order. Remember: imports go at the top of a file, and you can't use a variable before the line that makes it.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>import { cardLine } from "./cards.js";</code></li>
+        <li><code>const player = { name: "Ana", score: 12 };</code></li>
+        <li><code>const { name } = player;</code></li>
+        <li><code>console.log(`Hello, ${name}!`);</code></li>
+        <li><code>console.log(cardLine(player));</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: A Module of Your Own">
+      <h2>Challenge: A Module of Your Own</h2>
+      <p>Now put all four of today's ideas together. Write <code>cardLine</code>: it takes a player object and gives back one line of text.</p>
+      <pre class="out">cardLine({ name: &quot;Ana&quot;, score: 12 })
+// gives back &quot;Ana: 12 points&quot;</pre>
+      <div class="goal"><span class="label">Goal</span><p><code>cardLine</code> is an arrow function that uses destructuring and a template string.</p></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;cardLine({ name: \&quot;Ana\&quot;, score: 12 })&quot;, &quot;show&quot;: &quot;\&quot;Ana: 12 points\&quot;&quot;, &quot;want&quot;: &quot;Ana: 12 points&quot;}, {&quot;call&quot;: &quot;cardLine({ name: \&quot;Leo\&quot;, score: 0 })&quot;, &quot;show&quot;: &quot;\&quot;Leo: 0 points\&quot;&quot;, &quot;want&quot;: &quot;Leo: 0 points&quot;}]">
+        <label>Type your code here (leave off <code>export</code> in this box):
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">const cardLine = (player) =&gt; {
+  // 1. pull name and score out of player
+  // 2. give back a template string
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Inside the braces: <code>const { name, score } = player;</code>, then <code>return</code> a template string. Or destructure right in the parameter, <code>({ name, score }) =&gt;</code>, and leave off the braces and <code>return</code>.</p>
+      </details>
+      <div class="do"><span class="label">Then make it a module</span>
+        <ol>
+          <li>Make <code>cards.js</code>. Paste your function in, with <code>export</code> in front of <code>const</code>.</li>
+          <li>Replace everything in <code>index.js</code> with the five puzzle lines, in your order.</li>
+          <li>Run <code>npm start</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">Hello, Ana!
+Ana: 12 points</pre>
+      </div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Your code now lives in more than one file. You also wrote arrow functions, template strings and destructuring, three things you'll read in every React file.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>npm start</code> prints <code>Hello, Ana!</code> and <code>Ana: 12 points</code>.</label></li>
+        <li><label><input type="checkbox"> <code>cards.js</code> exports <code>cardLine</code>, and <code>index.js</code> imports it.</label></li>
+        <li><label><input type="checkbox"> You can say what <code>Cannot find module</code> and <code>does not provide an export named</code> each mean.</label></li>
+        <li><label><input type="checkbox"> You can read <code>const double = (n) =&gt; n * 2;</code> out loud and say what it gives back.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 1 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>In VS Code's terminal, in your <code>day-3</code> folder, run <code>npm start</code>.</li>
+          <li>Copy what it printed, then copy all of <code>cards.js</code>: <kbd>Ctrl</kbd> + <kbd>C</kbd> (Windows), <kbd>Command</kbd> + <kbd>C</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> in the Chromebook terminal.</li>
+          <li>Paste both into the Moodle answer box and submit.</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>Why <code>"./cards.js"</code> but just <code>"chalk"</code>?</summary><p><code>./</code> means a file of your own, in this folder. A plain name means a package in <code>node_modules</code>.</p></details>
+      <details class="show-me"><summary>When do you use curly braces in an import?</summary><p>For named exports: <code>import { add }</code>. A default export has none: <code>import greet</code>.</p></details>
+      <details class="show-me"><summary>What does <code>const { name } = player;</code> do?</summary><p>It makes a variable <code>name</code> holding <code>player.name</code>.</p></details>
+      <p><strong>Tomorrow:</strong> you'll read files and take input from the terminal. Keep today's <code>cards.js</code>: your Week 1 Project, which opens after Day 5, needs a module of your own just like it.</p>
+      <div class="links">
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">JavaScript modules</span><span class="lk-host">MDN</span></span><p class="lk-desc">export, import and default, with examples</p></a>
+        <a class="lk" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Destructuring</span><span class="lk-host">MDN</span></span><p class="lk-desc">Objects, arrays and parameters</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

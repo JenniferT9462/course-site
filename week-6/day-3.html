@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6, Day 3 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 6 <span aria-hidden="true">&rsaquo;</span> Day 3</p>
+
+  <div class="lesson" data-lesson="w6-d3.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 6, Day 3: Style Without Leaving Your JSX</h1>
+      <p class="lede">So far, you've written a class name in one file and its style in another. Tailwind gives you hundreds of tiny classes that are already written. You put them together right in your JSX.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how to read and write <strong>utility classes</strong>, like <code>p-4</code> and <code>text-xl</code></li>
+        <li>how to add Tailwind to a site that already has styles</li>
+        <li><code>hover:</code>, and classes for different screen sizes, like <code>sm:</code></li>
+        <li>the mistake almost everyone makes with Tailwind and JavaScript</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>composition</strong>: building something big out of small pieces that each do one job. You already do it with functions and components. Today you do it with styles.</li>
+      </ul>
+      <p>Did you try Tailwind in Week 3? The first class names will look familiar. Adding it to a real site, and using it with props, will be new.</p>
+      <p>There are 16 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Read the Classes">
+      <h2>Read the Classes</h2>
+      <p>You've never seen this component, and there's no CSS file to look at:</p>
+      <pre class="out">&lt;button className=&quot;rounded-full bg-green-700 px-4 py-2
+  font-bold text-white hover:bg-green-900&quot;&gt;
+  Adopt me
+&lt;/button&gt;</pre>
+      <p><strong>Predict:</strong> what happens when you point at it?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">The background gets darker</button>
+        <button type="button" class="choice">The words turn green</button>
+        <button type="button" class="choice">It gets bigger</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Each class does one thing, and its name says what. <code>hover:</code> in front means "only when you point at it". Colors go from 50, the lightest, to 950, the darkest, so 900 is darker than 700. <code>px</code> is padding on the left and right, and <code>py</code> is top and bottom.</p>
+      </div>
+    </section>
+
+    <section class="step" id="install" data-kind="Do This" data-title="Add Tailwind to Happy Paws">
+      <h2>Add Tailwind to Happy Paws</h2>
+      <div class="goal"><span class="label">Goal</span><p>Tailwind is ready to use, and every page still looks the same.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Open your project, and install Tailwind and its Vite plugin:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+code .
+npm install tailwindcss @tailwindcss/vite</pre></div>
+        <ol start="2"><li>Change <code>vite.config.js</code> to use the plugin:</li></ol>
+        <div class="code"><pre>import react from &#x27;@vitejs/plugin-react&#x27;
+import tailwindcss from &#x27;@tailwindcss/vite&#x27;
+import { defineConfig } from &#x27;vite&#x27;
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})</pre></div>
+        <ol start="3"><li>In <code>src</code>, make <code>tailwind.css</code>. It's a normal <code>.css</code> file, not <code>.scss</code>:</li></ol>
+        <div class="code"><pre>@layer theme, base, components, utilities;
+@import &quot;tailwindcss/theme.css&quot; layer(theme);
+@import &quot;tailwindcss/utilities.css&quot; layer(utilities);</pre></div>
+        <ol start="4"><li>In <code>main.jsx</code>, import it on the line <strong>above</strong> <code>index.scss</code>:</li></ol>
+        <div class="code"><pre>import &#x27;./tailwind.css&#x27;
+import &#x27;./index.scss&#x27;</pre></div>
+        <ol start="5"><li>Run <code>npm run dev</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The site looks exactly the same on every page. That's what you want: you haven't used any classes yet.</p></div>
+      <p>Tailwind reads your files, finds the classes you used, and writes CSS for <strong>only those</strong>. It isn't a huge file that visitors have to download.</p>
+      <p>VS Code can help you a lot here. Install the extension <strong>Tailwind CSS IntelliSense</strong>. It suggests class names as you type, and shows the CSS when you point at one.</p>
+    </section>
+
+    <section class="step" id="reset" data-kind="Break It" data-title="Break It on Purpose: The Big Reset">
+      <h2>Break It on Purpose: The Big Reset</h2>
+      <p>Most tutorials tell you to write one line: <code>@import "tailwindcss";</code>. You wrote three. See why.</p>
+      <div class="goal"><span class="label">Goal</span><p>You know what Tailwind's reset does.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>tailwind.css</code>, replace all three lines with this one, and save:</li></ol>
+        <div class="code"><pre>@import &quot;tailwindcss&quot;;</pre></div>
+        <ol start="2"><li>Look at the pets page.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The paw jumped to the left. The shelter's name and the pets' names are small and plain. The space between the lines of text is gone.</p></div>
+      <p>Browsers have styles of their own: big headings, space around a <code>&lt;p&gt;</code>. Tailwind's short version includes a <strong>reset</strong> that removes them, so that every browser starts the same. Happy Paws was counting on them.</p>
+      <p class="break-note"><strong>Now fix it:</strong> put the three lines back. They bring in Tailwind's colors and sizes, and its classes, without the reset.</p>
+      <p><strong>For a new project, use the short version.</strong> Starting from zero is nicer when nothing is built yet. Just remember that your headings will need classes too.</p>
+    </section>
+
+    <section class="step" id="page" data-kind="Do This" data-title="A Page with No Style">
+      <h2>A Page with No Style</h2>
+      <p>The shelter wants a page for pets who found a home. First the content, then the style.</p>
+      <div class="goal"><span class="label">Goal</span><p>A plain <strong>Happy tails</strong> page lists the adopted pets.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>src/components</code>, make <code>StoryCard.jsx</code>:</li></ol>
+        <div class="code"><pre>function StoryCard({ name, kind, about, photo }) {
+  return (
+    &lt;article&gt;
+      {photo &amp;&amp; &lt;img src={photo} alt={`${name} the ${kind}`} /&gt;}
+      &lt;h3&gt;{name}&lt;/h3&gt;
+      &lt;p&gt;{kind}&lt;/p&gt;
+      &lt;p&gt;{about}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+export default StoryCard;</pre></div>
+        <ol start="2"><li>In <code>src/pages</code>, make <code>StoriesPage.jsx</code>:</li></ol>
+        <div class="code"><pre>import StoryCard from &quot;../components/StoryCard.jsx&quot;;
+
+function StoriesPage({ pets }) {
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Happy tails&lt;/h2&gt;
+      &lt;p&gt;These pets found a home. Yours could be next.&lt;/p&gt;
+      &lt;div&gt;
+        {pets.map((pet) =&gt; (
+          &lt;StoryCard
+            key={pet.id}
+            name={pet.name}
+            kind={pet.kind}
+            about={pet.about}
+            photo={pet.photo}
+          /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default StoriesPage;</pre></div>
+        <ol start="3"><li>In <code>App.jsx</code>, import the page, and add a route above the <code>*</code> one:</li></ol>
+        <div class="code"><pre>&lt;Route
+  path=&quot;/stories&quot;
+  element={&lt;StoriesPage pets={pets.filter((pet) =&gt; pet.adopted)} /&gt;}
+/&gt;</pre></div>
+        <ol start="4"><li>In <code>NavBar.jsx</code>, add a link to <code>/stories</code> that says <strong>Happy tails</strong>. Copy how your other links are written.</li>
+        <li>Log in as staff, and mark Ziggy and Pepper as adopted too. You can undo it at the end of the day.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><strong>Happy tails</strong> shows four pets, one under the other: Mochi, Pepper, Ziggy and Luna. It isn't pretty yet.</p></div>
+    </section>
+
+    <section class="step" id="first-classes" data-kind="Do This" data-title="Style the Card">
+      <h2>Style the Card</h2>
+      <div class="goal"><span class="label">Goal</span><p>Each story is a white card with a shadow, and there's still no new CSS file.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>StoryCard.jsx</code>, give the <code>article</code> one class: <code>className="bg-white"</code>. Save, and look.</li>
+          <li>Add <code>p-4</code>, then <code>rounded-xl</code>, then <code>shadow-md</code>. Save after each one, and watch what it does.</li>
+          <li>Now the rest of the card:</li>
+        </ol>
+        <div class="code"><pre>function StoryCard({ name, kind, about, photo }) {
+  return (
+    &lt;article className=&quot;rounded-xl bg-white p-4 shadow-md&quot;&gt;
+      {photo &amp;&amp; (
+        &lt;img
+          className=&quot;h-40 w-full object-contain&quot;
+          src={photo}
+          alt={`${name} the ${kind}`}
+        /&gt;
+      )}
+      &lt;h3 className=&quot;my-2 text-xl font-bold&quot;&gt;{name}&lt;/h3&gt;
+      &lt;p className=&quot;m-0 text-sm&quot;&gt;{kind}&lt;/p&gt;
+      &lt;p className=&quot;mt-3 mb-0 text-gray-600&quot;&gt;{about}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+export default StoryCard;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Four wide white cards. The names are big and bold, and the text about each pet is gray.</p></div>
+      <div class="tbl"><table><thead><tr><th>Class</th><th>The CSS it stands for</th></tr></thead><tbody><tr><td><code>p-4</code></td><td><code>padding: 16px</code>. One step is 4 pixels, so 4 is 16</td></tr><tr><td><code>my-2</code></td><td>Margin on the top and bottom, 8 pixels</td></tr><tr><td><code>mt-3</code>, <code>mb-0</code></td><td>Margin on the top only, and on the bottom only</td></tr><tr><td><code>h-40</code>, <code>w-full</code></td><td><code>height: 160px</code>, <code>width: 100%</code></td></tr><tr><td><code>text-xl</code>, <code>font-bold</code></td><td>Bigger text, thicker text</td></tr><tr><td><code>rounded-xl</code>, <code>shadow-md</code></td><td>Round corners, a medium shadow</td></tr></tbody></table></div>
+      <p>It's the CSS you know, with short names. Forgot one? Search the <a href="https://tailwindcss.com/docs" target="_blank" rel="noopener">Tailwind docs</a> for the CSS word, like "margin". Everybody does.</p>
+      <details class="learn-more"><summary>Is it really 16 pixels?</summary>
+        <p>It's <code>1rem</code>, which is 16 pixels for most people. If someone makes the text bigger in their browser's settings, the spacing grows with it.</p>
+      </details>
+    </section>
+
+    <section class="step" id="brand" data-kind="Do This" data-title="Teach It Your Colors">
+      <h2>Teach It Your Colors</h2>
+      <p>Tailwind has a <code>teal-600</code>, but it doesn't know <em>your</em> brand color. Don't type the code again: yesterday you made one source of truth, in <code>_colors.scss</code>. Connect to it.</p>
+      <div class="goal"><span class="label">Goal</span><p>Classes like <code>text-brand-dark</code> work, and changing <code>$brand</code> still changes everything.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>index.scss</code>, under the <code>@use</code> lines, hand the SASS colors to the browser as CSS variables:</li></ol>
+        <div class="code"><pre>:root {
+  --brand: #{colors.$brand};
+  --brand-dark: #{colors.$brand-dark};
+}</pre></div>
+        <ol start="2"><li>At the end of <code>tailwind.css</code>, tell Tailwind about them:</li></ol>
+        <div class="code"><pre>@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+}</pre></div>
+        <ol start="3"><li>In <code>StoryCard</code>, add <code>text-brand-dark</code> to the name's classes. In <code>StoriesPage</code>, style the top:</li></ol>
+        <div class="code"><pre>&lt;section className=&quot;p-4&quot;&gt;
+  &lt;h2 className=&quot;m-0 text-3xl font-bold text-brand-dark&quot;&gt;
+    Happy tails
+  &lt;/h2&gt;
+  &lt;p className=&quot;mt-2 mb-6 text-lg&quot;&gt;
+    These pets found a home. Yours could be next.
+  &lt;/p&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The heading and the names are dark teal. In <code>_colors.scss</code>, change <code>$brand</code> to <code>#7c3aed</code>: they turn purple, along with the pet cards. Change it back.</p></div>
+      <ul>
+        <li><code>#{ }</code> means "work this out, and put the answer here". It's SASS's <code>${ }</code>.</li>
+        <li>In <code>@theme</code>, the start of the name matters. <code>--color-brand</code> gives you <code>text-brand</code>, <code>bg-brand</code> and <code>border-brand</code>, all at once.</li>
+      </ul>
+      <details class="show-me"><summary>VS Code says <code>Unknown at rule @theme</code></summary>
+        <p>VS Code doesn't know Tailwind by itself, but Vite does. It still works. The Tailwind CSS IntelliSense extension helps VS Code understand it.</p>
+      </details>
+    </section>
+
+    <section class="step" id="grid" data-kind="Do This" data-title="A Grid That Fits the Screen">
+      <h2>A Grid That Fits the Screen</h2>
+      <div class="goal"><span class="label">Goal</span><p>One column on a phone, two on a tablet, and four on a big screen.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>StoriesPage</code>, give the <code>&lt;div&gt;</code> around the cards some classes:</li></ol>
+        <div class="code"><pre>&lt;div className=&quot;grid gap-4 sm:grid-cols-2 lg:grid-cols-4&quot;&gt;</pre></div>
+        <ol start="2"><li>Make your browser window narrow, and slowly make it wider.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The cards go from one column to two, and then to four in a row.</p></div>
+      <div class="tbl"><table><thead><tr><th>You write</th><th>It works on screens</th></tr></thead><tbody><tr><td><code>grid</code></td><td>Of every size</td></tr><tr><td><code>sm:grid-cols-2</code></td><td>640 pixels wide, <strong>and wider</strong></td></tr><tr><td><code>md:grid-cols-3</code></td><td>768 pixels wide, and wider</td></tr><tr><td><code>lg:grid-cols-4</code></td><td>1024 pixels wide, and wider</td></tr></tbody></table></div>
+      <p>Classes with nothing in front are for every screen, starting with the smallest. Then you add what changes as there's more room. That's called <strong>mobile first</strong>. <code>sm:</code> doesn't mean "on small screens". It means "from small, and up".</p>
+      <p>Each one is a media query, but you didn't have to write it.</p>
+    </section>
+
+    <section class="step" id="dynamic" data-kind="Break It" data-title="Break It on Purpose: A Class Made of Pieces">
+      <h2>Break It on Purpose: A Class Made of Pieces</h2>
+      <p>Each kind of animal should get its own color. You know JavaScript, so you build the class name with a template literal. This is the mistake almost everyone makes.</p>
+      <div class="goal"><span class="label">Goal</span><p>You know why Tailwind can't see a class that's put together in code.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>StoryCard.jsx</code>, above the function, add:</li></ol>
+        <div class="code"><pre>const kindColors = {
+  Dog: &quot;amber&quot;,
+  Cat: &quot;violet&quot;,
+  Rabbit: &quot;pink&quot;,
+  &quot;Guinea pig&quot;: &quot;green&quot;,
+};</pre></div>
+        <ol start="2"><li>Replace the <code>&lt;p&gt;</code> that shows the kind:</li></ol>
+        <div class="code"><pre>&lt;p
+  className={`m-0 inline-block rounded-full px-3 py-1 text-sm
+    bg-${kindColors[kind]}-200`}
+&gt;
+  {kind}
+&lt;/p&gt;</pre></div>
+        <ol start="3"><li>Save. Then right-click the word <strong>Cat</strong> on a card, and choose <strong>Inspect</strong>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The class <code>bg-violet-200</code> <strong>is there</strong> in the HTML, but there's no background color. No error, either.</p></div>
+      <p>Tailwind doesn't run your code. It only <strong>reads</strong> your files as text, looking for class names. The text <code>bg-violet-200</code> isn't in any file. There's only <code>bg-${kindColors[kind]}-200</code>, so Tailwind never wrote that CSS.</p>
+      <p class="break-note"><strong>You'll fix it in the next step.</strong></p>
+      <details class="show-me"><summary>Mine did get a color</summary>
+        <p>Then the full name is written somewhere in your project, maybe in a comment. Tailwind reads those too.</p>
+      </details>
+    </section>
+
+    <section class="step" id="lookup" data-kind="Do This" data-title="Write the Whole Name">
+      <h2>Write the Whole Name</h2>
+      <div class="goal"><span class="label">Goal</span><p>Each kind has its own color.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Put whole class names in the object, and give it a better name:</li></ol>
+        <div class="code"><pre>const kindClasses = {
+  Dog: &quot;bg-amber-200 text-amber-950&quot;,
+  Cat: &quot;bg-violet-200 text-violet-950&quot;,
+  Rabbit: &quot;bg-pink-200 text-pink-950&quot;,
+  &quot;Guinea pig&quot;: &quot;bg-green-200 text-green-950&quot;,
+};</pre></div>
+        <ol start="2"><li>Use it:</li></ol>
+        <div class="code"><pre>&lt;p
+  className={`m-0 inline-block rounded-full px-3 py-1 text-sm
+    ${kindClasses[kind]}`}
+&gt;
+  {kind}
+&lt;/p&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The cats' labels are violet, Pepper's is pink, and Ziggy's is amber, a kind of yellow.</p></div>
+      <p>Now Tailwind can find every name in the file. The rule: <strong>choose between whole class names. Never build one.</strong> This is fine too:</p>
+      <pre class="out">className={adopted ? &quot;bg-green-200&quot; : &quot;bg-gray-200&quot;}</pre>
+    </section>
+
+    <section class="step" id="who-wins" data-kind="Break It" data-title="Break It on Purpose: Two Bosses">
+      <h2>Break It on Purpose: Two Bosses</h2>
+      <p>What happens if you use Tailwind on something your own CSS already styles?</p>
+      <div class="goal"><span class="label">Goal</span><p>You know which one wins.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PetCard.jsx</code>, make the name red: <code>&lt;h2 className="text-red-600"&gt;{name}&lt;/h2&gt;</code>. Save, and look at the pets page.</li>
+        <li>Inspect a pet's name, and find the two colors in the <strong>Styles</strong> panel.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The names are still teal. In the Styles panel, the red is there, but crossed out.</p></div>
+      <p>Tailwind keeps its classes in a <strong>layer</strong>, and normal CSS that isn't in a layer always beats CSS that is. Your <code>.card h2</code> rule isn't in one, so it wins. That's good news for an old site: adding Tailwind can't take over styles that you wrote.</p>
+      <p class="break-note"><strong>Now fix it:</strong> take the <code>className</code> out again. Use one way of styling for each component: <code>PetCard</code> is SASS, and <code>StoryCard</code> is Tailwind.</p>
+    </section>
+
+    <section class="step" id="compare" data-kind="Quiz" data-title="Three Ways to Style">
+      <h2>Three Ways to Style</h2>
+      <p>You've used three this week. Teams choose different ones, and none of them is wrong:</p>
+      <div class="tbl"><table><thead><tr><th></th><th>Good</th><th>Not so good</th></tr></thead><tbody><tr><td><strong>CSS Modules</strong></td><td>Normal CSS, and names can't clash</td><td>Two files open, and you think up every name</td></tr><tr><td><strong>SASS</strong></td><td>Nothing is said twice, and typos stop the build</td><td>Another language to learn. It needs modules to stop leaks</td></tr><tr><td><strong>Tailwind</strong></td><td>Fast. No names, no extra files, and sizes that match</td><td>Long lines of classes, and the names take time to learn</td></tr></tbody></table></div>
+      <p>About those long lines: if you're copying the same ten classes to a second place, it's time for a <strong>component</strong>, like <code>StoryCard</code> or <code>Button</code>. Then they're written once.</p>
+      <p><strong>Quiz:</strong> which one of these will work?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice"><code>className={"p-" + size}</code></button>
+        <button type="button" class="choice"><code>className={`text-${color}-600`}</code></button>
+        <button type="button" class="choice"><code>className={big ? "p-8" : "p-2"}</code></button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Both <code>p-8</code> and <code>p-2</code> are in the file as whole words, so Tailwind finds them. The other two only exist once the code runs, and that's too late.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: How Many Pixels?">
+      <h2>Practice: How Many Pixels?</h2>
+      <p>Write the part of Tailwind that turns a spacing class into pixels.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>toPixels(className)</code> takes a class like <code>"p-4"</code>. It gives back the size as text, like <code>"16px"</code>. One step is 4 pixels.</p></div>
+      <pre class="out">toPixels(&quot;p-4&quot;)   // gives back &quot;16px&quot;
+toPixels(&quot;gap-2&quot;) // gives back &quot;8px&quot;</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;toPixels(\&quot;p-4\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;16px\&quot;&quot;, &quot;want&quot;: &quot;16px&quot;}, {&quot;call&quot;: &quot;toPixels(\&quot;gap-2\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;8px\&quot;&quot;, &quot;want&quot;: &quot;8px&quot;}, {&quot;call&quot;: &quot;toPixels(\&quot;mt-10\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;40px\&quot;&quot;, &quot;want&quot;: &quot;40px&quot;}, {&quot;call&quot;: &quot;toPixels(\&quot;m-0\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;0px\&quot;&quot;, &quot;want&quot;: &quot;0px&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off">const toPixels = (className) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p><code>className.split("-")</code> gives you an array, like <code>["p", "4"]</code>. Take the second part, turn it into a number with <code>Number()</code>, and multiply.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Label for a Cat">
+      <h2>Puzzle: A Label for a Cat</h2>
+      <p>These lines make a label with a different color for each kind, in a way that Tailwind can read. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>const colors = {</code></li>
+        <li><code>  Dog: "bg-amber-200", Cat: "bg-violet-200",</code></li>
+        <li><code>};</code></li>
+        <li><code>function KindLabel({ kind }) {</code></li>
+        <li><code>  return (</code></li>
+        <li><code>    &lt;span className={`rounded-full px-3 ${colors[kind]}`}&gt;</code></li>
+        <li><code>      {kind}</code></li>
+        <li><code>    &lt;/span&gt;</code></li>
+        <li><code>  );</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Same Look, No CSS File">
+      <h2>Challenge: Same Look, No CSS File</h2>
+      <p>Rebuild the <strong>Dog walkers wanted</strong> notice from Day 1 with only Tailwind classes.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>HelpWanted.module.css</code> is gone, and you can hardly tell.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Take a screenshot of the notice on <strong>Visit us</strong>, so you can compare.</li>
+          <li>Go through <code>HelpWanted.module.css</code>, one line at a time, and find a class for each. Search the docs when you're stuck.</li>
+          <li>Take out the import, delete the CSS file, and compare with your screenshot.</li>
+          <li>Add something you didn't have before, like a different look with <code>hover:</code>, or more padding from <code>md:</code> and up.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The notice has a dashed brown border, a light yellow background, and a brown <strong>New</strong> label with white text. <code>HelpWanted.jsx</code> doesn't import any CSS.</p></div>
+      <details class="show-me"><summary>A hint for the colors</summary>
+        <p>Tailwind's <code>amber</code> is very close. Try <code>amber-700</code> for the brown, and <code>amber-50</code> for the background.</p>
+      </details>
+      <details class="show-me"><summary>A hint for the border</summary>
+        <p>It takes three classes: one for how thick it is, one for dashed, and one for the color. Search the docs for "border style".</p>
+      </details>
+      <details class="show-me"><summary>Show me</summary>
+        <div class="code"><pre>&lt;section className=&quot;m-4 rounded-xl border-2 border-dashed
+  border-amber-700 bg-amber-50 p-4&quot;&gt;
+  &lt;p className=&quot;m-0 inline-block rounded-sm bg-amber-700
+    px-2.5 py-0.5 font-bold text-white&quot;&gt;New&lt;/p&gt;</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Happy Paws has a new page, and you styled it without writing a CSS rule.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <strong>Happy tails</strong> is in the menu, and shows the adopted pets.</label></li>
+        <li><label><input type="checkbox"> The cards go from one column to two to four as the window gets wider.</label></li>
+        <li><label><input type="checkbox"> Each kind of animal has its own color label.</label></li>
+        <li><label><input type="checkbox"> The other pages look the same as yesterday.</label></li>
+        <li><label><input type="checkbox"> Ziggy and Pepper are looking for a home again, if you want them to be.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Add Happy tails with Tailwind"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 6 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Copy your <code>StoryCard.jsx</code>, and paste it into the Moodle answer box.</li>
+          <li>Under it, write one or two sentences: why didn't <code>bg-${kindColors[kind]}-200</code> work?</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> today, somebody else wrote your classes. On Day 4, somebody else writes the whole component.</p>
+      <div class="links">
+        <a class="lk" href="https://tailwindcss.com/docs/styling-with-utility-classes" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Styling with utility classes</span><span class="lk-host">tailwindcss.com</span></span><p class="lk-desc">How Tailwind wants you to think about styles</p></a>
+        <a class="lk" href="https://tailwindcss.com/docs/detecting-classes-in-source-files" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Detecting classes in source files</span><span class="lk-host">tailwindcss.com</span></span><p class="lk-desc">Why a class made of pieces doesn't work</p></a>
+        <a class="lk" href="https://tailwindcss.com/docs/responsive-design" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Responsive design</span><span class="lk-host">tailwindcss.com</span></span><p class="lk-desc">sm:, md:, lg: and mobile first</p></a>
+        <a class="lk" href="https://tailwindcss.com/docs/preflight" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Preflight</span><span class="lk-host">tailwindcss.com</span></span><p class="lk-desc">The reset, and how to leave it out</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

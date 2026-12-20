@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 Project | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 1 <span aria-hidden="true">&rsaquo;</span> Project</p>
+
+  <div class="lesson" data-lesson="w1-project.html">
+
+    <section class="step" id="start" data-kind="Project" data-title="Start">
+      <h1>Week 1 Project: A Terminal Mini-Project</h1>
+      <p class="draft"><strong>Draft.</strong> This is a sample. The official requirements are coming, and your instructor will tell you if anything changes.</p>
+      <p class="lede">Build a small program that runs in the terminal when you type <code>npm start</code>. It uses something from every day this week.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Day</th><th>What your project uses from it</th></tr></thead>
+        <tbody>
+          <tr><td>Days 1 and 2</td><td>A Node project with a <code>start</code> script, and a package from npm</td></tr>
+          <tr><td>Day 3</td><td>A module of your own, and modern JavaScript</td></tr>
+          <tr><td>Day 4</td><td>Input from the terminal, or a file it reads or saves</td></tr>
+          <tr><td>Day 5</td><td>A test that checks your module</td></tr>
+        </tbody>
+      </table></div>
+      <p>Keep it small. A program that does one thing well is better than a big one that half works.</p>
+      <p><strong>Due:</strong> Sunday night. The exact time is in Moodle. You hand in one link: your GitHub repo.</p>
+      <p>The next step is the list your project is checked against. Read it first, then build.</p>
+    </section>
+
+    <section class="step" id="done" data-kind="Checklist" data-title="What Counts as Done">
+      <h2>What Counts as Done</h2>
+      <p>Every line is something someone else can check by running your project or opening your repo. Tick each one when it's true. Your ticks are saved in this browser.</p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>npm start</code> runs your program from a fresh terminal. <em>(Days 1 and 2)</em></label></li>
+        <li><label><input type="checkbox"> <code>package.json</code> has your project's name, <code>"type": "module"</code> and a <code>start</code> script. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> Your program uses <strong>one package you installed</strong> with <code>npm install</code>. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> Your program uses <strong>one module of your own</strong>: a file that exports a function, imported in <code>index.js</code>. <em>(Day 3)</em></label></li>
+        <li><label><input type="checkbox"> Your code uses at least two of this week's ideas: an arrow function, a template string, destructuring, <code>map</code>, <code>filter</code>, <code>find</code> or spread. <em>(Days 3 and 4)</em></label></li>
+        <li><label><input type="checkbox"> Your program takes input from <code>process.argv</code>, or reads or saves a file. <em>(Day 4)</em></label></li>
+        <li><label><input type="checkbox"> <code>npm test</code> runs at least one test of your module's function, and it passes. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> <code>.gitignore</code> keeps <code>node_modules</code> off GitHub. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> <code>README.md</code> says what it does, how to install it, and how to run it.</label></li>
+        <li><label><input type="checkbox"> Your repo is on GitHub, and you can explain every file in it.</label></li>
+      </ul>
+      <p>The points for each line are in the rubric in Moodle.</p>
+    </section>
+
+    <section class="step" id="pick-your-idea" data-kind="Plan" data-title="Pick Your Idea">
+      <h2>Pick Your Idea</h2>
+      <div class="goal"><span class="label">Goal</span><p>One sentence that says what your program does.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Pick one of these, or make up your own. Then finish this sentence: <em>"When you run my program, it ___."</em></p>
+        <div class="tbl"><table>
+          <thead><tr><th>Idea</th><th>What it does</th><th>Its input</th><th>A good package for it</th></tr></thead>
+          <tbody>
+            <tr><td>Fortune teller</td><td>Prints a random fortune</td><td><code>npm start Sam</code> gives Sam's fortune</td><td><code>chalk</code> for color</td></tr>
+            <tr><td>Team picker</td><td>Splits a list of names into teams</td><td>Reads the names from <code>names.txt</code></td><td><code>chalk</code> for each team's color</td></tr>
+            <tr><td>Menu printer</td><td>Prints a food truck menu with prices</td><td><code>npm start tacos</code> shows only tacos</td><td><code>chalk</code> for headings</td></tr>
+            <tr><td>Compliment machine</td><td>Builds a random compliment from word lists</td><td><code>npm start Ana</code> compliments Ana</td><td><code>figlet</code> for big letters</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You can say your sentence out loud in one breath.</p></div>
+    </section>
+
+    <section class="step" id="set-up" data-kind="Do This" data-title="Set Up the Project">
+      <h2>Set Up the Project</h2>
+      <div class="goal"><span class="label">Goal</span><p>A new project folder with a <code>package.json</code>, a <code>.gitignore</code> and a start script that works.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make the folder and the project:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-1
+mkdir mini-project
+cd mini-project
+npm init -y
+code .</pre></div>
+        <ol start="2">
+          <li>In <code>package.json</code>, change <code>"type": "commonjs"</code> to <code>"type": "module"</code>, like you did on Day 2. Then add a <code>start</code> script, so <code>"scripts"</code> looks like this:</li>
+        </ol>
+        <div class="code"><pre>&quot;scripts&quot;: {
+  &quot;start&quot;: &quot;node index.js&quot;,
+  &quot;test&quot;: &quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;
+},</pre></div>
+        <ol start="3">
+          <li>Make <code>index.js</code> with one line: <code>console.log("It works!");</code></li>
+          <li>Make a file named <code>.gitignore</code> (with the dot) with one line: <code>node_modules</code></li>
+          <li>Run <code>npm start</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <pre class="out">&gt; mini-project@1.0.0 start
+&gt; node index.js
+
+It works!</pre>
+      </div>
+      <details class="show-me"><summary>It says <code>Missing script: "start"</code></summary>
+        <p>Open <code>package.json</code>. Check that <code>"start"</code> is spelled right, is inside <code>"scripts"</code>, and that the line before it ends with a comma. Save, then run it again.</p>
+      </details>
+    </section>
+
+    <section class="step" id="your-module" data-kind="Do This" data-title="A Module of Your Own">
+      <h2>A Module of Your Own</h2>
+      <div class="goal"><span class="label">Goal</span><p><code>index.js</code> prints something that a function in another file made.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make a second file for your program's main job, like <code>fortunes.js</code>. Write a function in it and <strong>export</strong> it:</li></ol>
+        <div class="code"><pre>const fortunes = [
+  &quot;Today is a good day to commit.&quot;,
+  &quot;A bug will fix itself. Just kidding.&quot;,
+];
+
+export const pickFortune = () =&gt; {
+  const index = Math.floor(Math.random() * fortunes.length);
+  return fortunes[index];
+};</pre></div>
+        <ol start="2"><li>In <code>index.js</code>, <strong>import</strong> it and use it:</li></ol>
+        <div class="code"><pre>import { pickFortune } from &quot;./fortunes.js&quot;;
+
+console.log(pickFortune());</pre></div>
+        <ol start="3"><li>Run <code>npm start</code>. Run it a few times.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your program prints what your function returned, and it changes if your program is random.</p></div>
+      <details class="show-me"><summary>It says <code>Cannot use import statement outside a module</code></summary>
+        <p><code>package.json</code> still says <code>"type": "commonjs"</code>. Change it to <code>"type": "module"</code>, save and run again.</p>
+      </details>
+      <details class="show-me"><summary>It says <code>does not provide an export named</code></summary>
+        <p>The name in <code>import { ... }</code> must match the name after <code>export</code> exactly, capital letters too. Also check the path starts with <code>./</code> and ends with <code>.js</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="add-a-package" data-kind="Do This" data-title="Add a Package">
+      <h2>Add a Package</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your program uses code someone else wrote, installed with npm.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Install a package. This one adds color:</li></ol>
+        <div class="code"><pre>npm install chalk</pre></div>
+        <ol start="2"><li>At the top of <code>index.js</code>, import it, and use it on one line:</li></ol>
+        <div class="code"><pre>import chalk from &quot;chalk&quot;;
+import { pickFortune } from &quot;./fortunes.js&quot;;
+
+console.log(chalk.magenta.bold(&quot;Your fortune:&quot;));
+console.log(pickFortune());</pre></div>
+        <ol start="3"><li>Run <code>npm start</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The heading prints in color, and <code>package.json</code> lists your package under <code>"dependencies"</code>.</p>
+      </div>
+      <details class="learn-more"><summary>Using a different package</summary>
+        <p>Search <a href="https://www.npmjs.com/" target="_blank" rel="noopener">npmjs.com</a>. Read the package's page before you install it: its example shows how to import and use it. Check that it was updated recently and that lots of people download it each week.</p>
+      </details>
+    </section>
+
+    <section class="step" id="make-it-yours" data-kind="Do This" data-title="Make It Yours">
+      <h2>Make It Yours</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your program does your idea, and uses at least one of this week's ideas.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Build your idea from your sentence. Use at least two of these:</p>
+        <ul>
+          <li>an <strong>arrow function</strong>: <code>const pick = (list) =&gt; list[0];</code></li>
+          <li>a <strong>template string</strong>: <code>`Hello, ${name}!`</code></li>
+          <li><strong>destructuring</strong>: <code>const { name, price } = item;</code></li>
+          <li><code>map</code>, <code>filter</code> or <code>find</code>: <code>menu.filter((item) =&gt; item.price &lt; 5)</code></li>
+          <li><strong>spread</strong>: <code>[...names, "Leo"]</code></li>
+        </ul>
+        <p>Commit each time something new works.</p>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Someone who runs <code>npm start</code> sees what your sentence promised.</p></div>
+    </section>
+
+    <section class="step" id="take-input" data-kind="Do This" data-title="Take Input">
+      <h2>Take Input</h2>
+      <p>Make your program answer to the person running it. Pick one way, like you did on Day 4.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your program does something different depending on what's typed, or what's in a file.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p><strong>A word from the terminal.</strong> Words after <code>npm start</code> reach your program in <code>process.argv</code>:</p>
+        <div class="code"><pre>// in fortunes.js
+export const fortuneFor = (name) =&gt; `${name}, your fortune is: ${pickFortune()}`;
+
+// in index.js
+const name = process.argv[2] || &quot;friend&quot;;
+console.log(fortuneFor(name));</pre></div>
+        <p><strong>Or a file.</strong> Read a list from a file, or save something to one:</p>
+        <div class="code"><pre>import { readFile } from &quot;node:fs/promises&quot;;
+
+const text = await readFile(&quot;names.txt&quot;, &quot;utf8&quot;);
+const names = text.split(&quot;\n&quot;).map((line) =&gt; line.trim()).filter((line) =&gt; line !== &quot;&quot;);</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Run it two different ways, like <code>npm start Sam</code> and <code>npm start Ana</code>, or with two different files. The output changes.</p></div>
+      <details class="show-me"><summary>It prints <code>undefined</code> where the word should be</summary>
+        <p>Nothing was typed after <code>npm start</code>. Add <code>|| "a default"</code> after <code>process.argv[2]</code>, like on Day 4.</p>
+      </details>
+    </section>
+
+    <section class="step" id="add-a-test" data-kind="Do This" data-title="Add a Test">
+      <h2>Add a Test</h2>
+      <p>Same steps as Day 5, in this project.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>npm test</code> runs at least one test of your module's function, and it passes.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Install Jest as a dev dependency:</li></ol>
+        <div class="code"><pre>npm install --save-dev jest</pre></div>
+        <ol start="2"><li>In <code>package.json</code>, replace the whole <code>"test"</code> line with this one, and save:</li></ol>
+        <div class="code"><pre>&quot;test&quot;: &quot;node --experimental-vm-modules node_modules/jest/bin/jest.js&quot;</pre></div>
+        <ol start="3"><li>Make a test file named after your module, like <code>fortunes.test.js</code>. Import a function and check what it gives back:</li></ol>
+        <div class="code"><pre>import { fortuneFor } from &quot;./fortunes.js&quot;;
+
+test(&quot;the fortune starts with the name&quot;, () =&gt; {
+  expect(fortuneFor(&quot;Sam&quot;).startsWith(&quot;Sam&quot;)).toBe(true);
+});</pre></div>
+        <ol start="4"><li>Run <code>npm test</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><code>npm test</code> prints <code>PASS</code>. Then break your function on purpose: the test fails. Fix it again.</p></div>
+      <details class="show-me"><summary>My function is random. How do I test it?</summary>
+        <p>A random answer changes every run, so you can't <code>expect</code> one exact value. Either test something that's always true, like the example above, or move the part that isn't random into its own function and test that. For a fortune teller, that could be a function that builds the message from a name and a fortune.</p>
+      </details>
+    </section>
+
+    <section class="step" id="readme" data-kind="Do This" data-title="Write the README">
+      <h2>Write the README</h2>
+      <div class="goal"><span class="label">Goal</span><p>Someone who has never seen your project can install it and run it from your README alone.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <p>Make <code>README.md</code>. Use this shape and fill in every part:</p>
+        <div class="code"><pre># My Project&#x27;s Name
+
+When you run my program, it ___.
+
+## Install
+
+You need Node v24 or higher.
+
+```
+npm install
+```
+
+## Run
+
+```
+npm start
+```
+
+## Test
+
+```
+npm test
+```
+
+## How it works
+
+- `index.js` ___
+- `fortunes.js` ___
+- The `chalk` package ___</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Every blank is filled in, and each file in your project is named in <em>How it works</em>.</p></div>
+    </section>
+
+    <section class="step" id="test-it" data-kind="Break It" data-title="Test It Like a Stranger">
+      <h2>Test It Like a Stranger</h2>
+      <p>Someone who downloads your repo won't have your <code>node_modules</code> folder. Make sure your project still works without it.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your project installs and runs from nothing but its files.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Delete the <code>node_modules</code> folder in VS Code.</li>
+          <li>Run <code>npm start</code>. It fails: the package is gone.</li>
+          <li>Run <code>npm install</code>, then <code>npm start</code> again.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>After <code>npm install</code>, your program works again. That's what <code>package.json</code> and <code>package-lock.json</code> are for.</p></div>
+    </section>
+
+    <section class="step" id="push" data-kind="Do This" data-title="Put It on GitHub">
+      <h2>Put It on GitHub</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your repo is on GitHub, without <code>node_modules</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Commit your project:</li></ol>
+        <div class="code"><pre>git init
+git add .
+git commit -m &quot;Week 1 mini-project&quot;</pre></div>
+        <ol start="2">
+          <li>On GitHub, make a new repository named <code>mini-project</code>. Leave <strong>Add a README</strong> unchecked.</li>
+          <li>Run the commands GitHub shows under <strong>...or push an existing repository from the command line</strong>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Refresh your repo on GitHub. You see <code>index.js</code>, your module, your test file, <code>package.json</code>, <code>package-lock.json</code>, <code>.gitignore</code> and <code>README.md</code>. You do <strong>not</strong> see <code>node_modules</code>.</p>
+      </div>
+      <details class="show-me"><summary><code>node_modules</code> is on GitHub</summary>
+        <p>Check that <code>.gitignore</code> is named exactly that, with the dot, and contains <code>node_modules</code>. Then run:</p>
+        <div class="code"><pre>git rm -r --cached node_modules
+git commit -m &quot;Remove node_modules&quot;
+git push</pre></div>
+      </details>
+    </section>
+
+    <section class="step" id="hand-in" data-kind="Hand In" data-title="Hand In">
+      <h2>Hand In</h2>
+      <p>Go back to <a href="#done">What Counts as Done</a> and check every line one last time.</p>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 1 Project: A Terminal Mini-Project</strong>. Paste your GitHub repo link, like <code>https://github.com/your-username/mini-project</code>, and submit.</p>
+      </div>
+      <p><strong>Be ready to explain:</strong> what each file does, how <code>index.js</code> gets your function from your module, what your test checks, and what <code>npm install</code> would do on someone else's computer.</p>
+      <div class="links">
+        <a class="lk" href="https://docs.npmjs.com/cli/configuring-npm/package-json" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">package.json</span><span class="lk-host">docs.npmjs.com</span></span><p class="lk-desc">Every field, including scripts and dependencies</p></a>
+        <a class="lk" href="https://nodejs.org/api/esm.html" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">ECMAScript modules</span><span class="lk-host">nodejs.org</span></span><p class="lk-desc">How import and export work in Node</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
