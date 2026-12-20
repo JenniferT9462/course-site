@@ -1,7 +1,7 @@
 # Level 3 Lesson Site
 
 The student lessons for Level 3: one page per class day, built on the same
-code as the Prometheus break site, with Boris's Level 3A lesson format.
+code as the Prometheus break site.
 
 Open `index.html` in a browser to try it. There's nothing to install or build.
 
