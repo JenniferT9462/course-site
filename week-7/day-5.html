@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7, Day 5 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 7 <span aria-hidden="true">&rsaquo;</span> Day 5</p>
+
+  <div class="lesson" data-lesson="w7-d5.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 7, Day 5: One Flow, All the Way</h1>
+      <p class="lede">Your skeleton has every page, and none of them do anything. Today you pick the one flow from your plan, and make it work from the first click to the last. Then you write tests for your own components.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how to build a flow one screen at a time, and check it at each step</li>
+        <li>how to plan components that are easy to test</li>
+        <li>how to test a component that has a link in it</li>
+        <li>how to tell someone exactly what works right now</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>end-to-end</strong>: from one end of the app to the other. The person clicks, the data is saved, and the page shows the change. A flow isn't done when each piece works. It's done when the whole path works.</li>
+      </ul>
+      <p>The steps show how <strong>Thirsty Plants</strong> does it. Do the same in your own app, with your own flow.</p>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Where Does the Data Go?">
+      <h2>Where Does the Data Go?</h2>
+      <p>The plants page loads the plants. Each one is drawn by a <code>PlantCard</code>.</p>
+      <p><strong>Predict:</strong> which is easier to test?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">A <code>PlantCard</code> that gets its plant from props</button>
+        <button type="button" class="choice">A <code>PlantCard</code> that loads its own plant from Supabase</button>
+        <button type="button" class="choice">They're the same</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>With props, a test can give it any plant: a thirsty one, a happy one, one with a very long name. A card that loads its own data needs a real database in every test. So the page loads, and the cards only show.</p>
+      </div>
+    </section>
+
+    <section class="step" id="card" data-kind="Do This" data-title="One Item, From Props">
+      <h2>One Item, From Props</h2>
+      <p>Start with the smallest piece of your flow: one thing in your list.</p>
+      <div class="goal"><span class="label">Goal</span><p>A component that shows one item, and gets everything from props.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Thirsty Plants needs to know how long ago a plant was watered. A small helper goes in <code>src/lib/days.js</code>:</li></ol>
+        <div class="code"><pre>export function daysSince(time) {
+  const ms = Date.now() - new Date(time).getTime();
+  return Math.floor(ms / (24 * 60 * 60 * 1000));
+}</pre></div>
+        <ol start="2"><li>And <code>src/components/PlantCard.jsx</code>. Its name is a link to the plant's own page:</li></ol>
+        <div class="code"><pre>import { Link } from &quot;react-router&quot;;
+import { daysSince } from &quot;../lib/days.js&quot;;
+
+function PlantCard({ id, name, waterEvery, lastWatered }) {
+  const days = daysSince(lastWatered);
+  const thirsty = days &gt;= waterEvery;
+
+  return (
+    &lt;li&gt;
+      &lt;Link to={`/plants/${id}`}&gt;{name}&lt;/Link&gt;
+      &lt;p&gt;{thirsty ? &quot;Needs water!&quot; : `Watered ${days} days ago`}&lt;/p&gt;
+    &lt;/li&gt;
+  );
+}
+
+export default PlantCard;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your component has no <code>useEffect</code> and no <code>supabase</code> in it. Everything it shows comes from its props.</p></div>
+      <p><code>24 * 60 * 60 * 1000</code> is the number of milliseconds in a day. Dates in JavaScript are counted in milliseconds.</p>
+    </section>
+
+    <section class="step" id="list" data-kind="Do This" data-title="The List, With Every Message">
+      <h2>The List, With Every Message</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your first screen shows the list, and says something when it's loading, when it fails, and when it's empty.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make your page load the data, and draw one card for each item. Here's <code>PlantsPage.jsx</code>. You'll add the form in the next step, so it's already here:</li></ol>
+        <div class="code"><pre>import { useState, useEffect } from &quot;react&quot;;
+import { supabase } from &quot;../lib/supabaseClient.js&quot;;
+import PlantCard from &quot;../components/PlantCard.jsx&quot;;
+import AddPlantForm from &quot;../components/AddPlantForm.jsx&quot;;
+
+function PlantsPage() {
+  const [plants, setPlants] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
+
+  useEffect(() =&gt; {
+    async function loadPlants() {
+      const { data, error } = await supabase
+        .from(&quot;plants&quot;)
+        .select(&quot;*&quot;)
+        .order(&quot;last_watered&quot;);
+      if (error) {
+        console.error(error);
+        setLoadError(&quot;Sorry, your plants didn&#x27;t load.&quot;);
+      } else {
+        setPlants(data);
+      }
+      setLoading(false);
+    }
+    loadPlants();
+  }, []);
+
+  async function handleAdd(newPlant) {
+    const { data, error } = await supabase
+      .from(&quot;plants&quot;)
+      .insert(newPlant)
+      .select()
+      .single();
+    if (error) {
+      console.error(error);
+      return false;
+    }
+    setPlants([...plants, data]);
+    return true;
+  }
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;My plants&lt;/h1&gt;
+      &lt;AddPlantForm onAdd={handleAdd} /&gt;
+      {loading &amp;&amp; &lt;p&gt;Loading your plants...&lt;/p&gt;}
+      {loadError &amp;&amp; &lt;p role=&quot;alert&quot;&gt;{loadError}&lt;/p&gt;}
+      {!loading &amp;&amp; !loadError &amp;&amp; plants.length === 0 &amp;&amp; (
+        &lt;p&gt;No plants yet. Add your first one!&lt;/p&gt;
+      )}
+      &lt;ul&gt;
+        {plants.map((plant) =&gt; (
+          &lt;PlantCard
+            key={plant.id}
+            id={plant.id}
+            name={plant.name}
+            waterEvery={plant.water_every}
+            lastWatered={plant.last_watered}
+          /&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}
+
+export default PlantsPage;</pre></div>
+        <ol start="2"><li>Comment out the <code>AddPlantForm</code> line and its import for now, and look at your page.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your rows are there, in order. On <strong>Slow 4G</strong>, you see the loading message first. <strong>Offline</strong>, you see your error. Click a name: the address changes to its page.</p></div>
+      <ul>
+        <li><code>.order("last_watered")</code> puts the oldest first, so the thirstiest plants are at the top.</li>
+        <li>Notice the column names: <code>water_every</code> in the table, <code>waterEvery</code> as a prop. Each one follows the style of where it lives.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="form" data-kind="Do This" data-title="The Form">
+      <h2>The Form</h2>
+      <div class="goal"><span class="label">Goal</span><p>The form adds a row, and the new item shows up in the list.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make your form a component that calls a prop with the new item, and waits to hear if it was saved. It's the same idea as <code>NewPetForm</code>:</li></ol>
+        <div class="code"><pre>import { useState } from &quot;react&quot;;
+
+function AddPlantForm({ onAdd }) {
+  const [name, setName] = useState(&quot;&quot;);
+  const [waterEvery, setWaterEvery] = useState(&quot;7&quot;);
+  const [error, setError] = useState(&quot;&quot;);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (name.trim() === &quot;&quot;) {
+      setError(&quot;Please give your plant a name.&quot;);
+      return;
+    }
+    setError(&quot;&quot;);
+    const saved = await onAdd({
+      name: name.trim(),
+      water_every: Number(waterEvery),
+    });
+    if (saved) {
+      setName(&quot;&quot;);
+    } else {
+      setError(&quot;Sorry, that didn&#x27;t save.&quot;);
+    }
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;label&gt;
+        Name
+        &lt;input
+          value={name}
+          onChange={(event) =&gt; setName(event.target.value)}
+        /&gt;
+      &lt;/label&gt;
+      &lt;label&gt;
+        Water every
+        &lt;select
+          value={waterEvery}
+          onChange={(event) =&gt; setWaterEvery(event.target.value)}
+        &gt;
+          &lt;option value=&quot;2&quot;&gt;2 days&lt;/option&gt;
+          &lt;option value=&quot;7&quot;&gt;7 days&lt;/option&gt;
+          &lt;option value=&quot;14&quot;&gt;14 days&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      {error &amp;&amp; &lt;p role=&quot;alert&quot;&gt;{error}&lt;/p&gt;}
+      &lt;button type=&quot;submit&quot;&gt;Add plant&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default AddPlantForm;</pre></div>
+        <ol start="2"><li>Put the <code>AddPlantForm</code> line and its import back in the page. Add a plant.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The new plant is at the end of the list. Refresh: it's still there, at the end, because it was watered most recently. In the Table Editor, it has an <code>id</code> and a <code>last_watered</code> that you didn't send.</p></div>
+      <details class="show-me"><summary>Is my flow different?</summary>
+        <p>Probably. Yours might search an API, or save a favorite. Build the screens in the order of your flow, and check each one before the next.</p>
+      </details>
+    </section>
+
+    <section class="step" id="detail" data-kind="Do This" data-title="The Last Screen">
+      <h2>The Last Screen</h2>
+      <p>The end of the flow is where the job gets done. For Thirsty Plants, it's the plant's own page, and the button that saves.</p>
+      <div class="goal"><span class="label">Goal</span><p>The last step of your flow works, and its change is saved.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Here's the plant's page. It loads one row with <code>.eq("id", id)</code>, and changes it with <code>update</code>, like in Week 5:</li></ol>
+        <div class="code"><pre>import { useState, useEffect } from &quot;react&quot;;
+import { useParams, Link } from &quot;react-router&quot;;
+import { supabase } from &quot;../lib/supabaseClient.js&quot;;
+
+function PlantPage() {
+  const { id } = useParams();
+  const [plant, setPlant] = useState(null);
+  const [message, setMessage] = useState(&quot;&quot;);
+
+  useEffect(() =&gt; {
+    async function loadPlant() {
+      const { data, error } = await supabase
+        .from(&quot;plants&quot;)
+        .select(&quot;*&quot;)
+        .eq(&quot;id&quot;, id)
+        .single();
+      if (error) {
+        console.error(error);
+        setMessage(&quot;Sorry, that plant didn&#x27;t load.&quot;);
+      } else {
+        setPlant(data);
+      }
+    }
+    loadPlant();
+  }, [id]);
+
+  async function handleWatered() {
+    const { data, error } = await supabase
+      .from(&quot;plants&quot;)
+      .update({ last_watered: new Date().toISOString() })
+      .eq(&quot;id&quot;, id)
+      .select()
+      .single();
+    if (error) {
+      console.error(error);
+      setMessage(&quot;Sorry, that didn&#x27;t save.&quot;);
+      return;
+    }
+    setPlant(data);
+    setMessage(&quot;Thanks! Saved.&quot;);
+  }
+
+  if (!plant) {
+    return &lt;p role=&quot;alert&quot;&gt;{message || &quot;Loading...&quot;}&lt;/p&gt;;
+  }
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{plant.name}&lt;/h1&gt;
+      &lt;p&gt;Needs water every {plant.water_every} days.&lt;/p&gt;
+      &lt;button onClick={handleWatered}&gt;I watered it&lt;/button&gt;
+      {message &amp;&amp; &lt;p role=&quot;status&quot;&gt;{message}&lt;/p&gt;}
+      &lt;Link to=&quot;/&quot;&gt;Back to my plants&lt;/Link&gt;
+    &lt;/&gt;
+  );
+}
+
+export default PlantPage;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Open Fern. Click <strong>I watered it</strong>: it says <strong>Thanks! Saved.</strong> Go back: Fern isn't thirsty anymore, and it's at the end of the list.</p></div>
+      <ul>
+        <li><code>new Date().toISOString()</code> is right now, written the way the database likes.</li>
+        <li><code>role="status"</code> is like <code>role="alert"</code>, but polite: a screen reader says it when it's done talking.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-it" data-kind="Break It" data-title="Break It on Purpose: A Plant That Isn&#x27;t There">
+      <h2>Break It on Purpose: A Plant That Isn't There</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your last screen says something useful when the address is wrong.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Type an address with an <code>id</code> that isn't in your table, like <code>/plants/999</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The page says <strong>Sorry, that plant didn't load.</strong> The console has the reason:</p>
+        <pre class="out">Cannot coerce the result to a single JSON object</pre>
+      </div>
+      <p><code>.single()</code> asked for exactly one row, and there were zero. You saw the same words in Week 5. Without the <code>if (!plant)</code>, the page would try to read <code>plant.name</code> of <code>null</code>, and go blank.</p>
+      <p>Try it on your own last screen. If it goes blank, add a message.</p>
+    </section>
+
+    <section class="step" id="tests" data-kind="Do This" data-title="Test Your Own Components">
+      <h2>Test Your Own Components</h2>
+      <div class="goal"><span class="label">Goal</span><p>Tests for your card and your form, like the ones you wrote for Happy Paws.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Test the card. It has a link, so it goes inside <code>MemoryRouter</code>, like <code>NavBar</code> did yesterday:</li></ol>
+        <div class="code"><pre>import { render, screen } from &quot;@testing-library/react&quot;;
+import { MemoryRouter } from &quot;react-router&quot;;
+import PlantCard from &quot;./PlantCard.jsx&quot;;
+
+const DAY = 24 * 60 * 60 * 1000;
+const threeDaysAgo = new Date(Date.now() - 3 * DAY).toISOString();
+
+test(&quot;a plant that&#x27;s past its day needs water&quot;, () =&gt; {
+  render(
+    &lt;MemoryRouter&gt;
+      &lt;PlantCard
+        id={1}
+        name=&quot;Fern&quot;
+        waterEvery={2}
+        lastWatered={threeDaysAgo}
+      /&gt;
+    &lt;/MemoryRouter&gt;
+  );
+  expect(screen.getByText(&quot;Needs water!&quot;)).toBeInTheDocument();
+});
+
+test(&quot;the name links to the plant&#x27;s page&quot;, () =&gt; {
+  render(
+    &lt;MemoryRouter&gt;
+      &lt;PlantCard
+        id={1}
+        name=&quot;Fern&quot;
+        waterEvery={7}
+        lastWatered={threeDaysAgo}
+      /&gt;
+    &lt;/MemoryRouter&gt;
+  );
+  const link = screen.getByRole(&quot;link&quot;, { name: &quot;Fern&quot; });
+  expect(link).toHaveAttribute(&quot;href&quot;, &quot;/plants/1&quot;);
+  expect(screen.getByText(&quot;Watered 3 days ago&quot;)).toBeInTheDocument();
+});</pre></div>
+        <ol start="2"><li>Test the form, with a pretend <code>onAdd</code>:</li></ol>
+        <div class="code"><pre>import { render, screen } from &quot;@testing-library/react&quot;;
+import userEvent from &quot;@testing-library/user-event&quot;;
+import AddPlantForm from &quot;./AddPlantForm.jsx&quot;;
+
+test(&quot;sends the new plant&quot;, async () =&gt; {
+  const user = userEvent.setup();
+  const onAdd = vi.fn().mockResolvedValue(true);
+  render(&lt;AddPlantForm onAdd={onAdd} /&gt;);
+  await user.type(screen.getByLabelText(&quot;Name&quot;), &quot;Fern&quot;);
+  await user.selectOptions(screen.getByLabelText(&quot;Water every&quot;), &quot;2 days&quot;);
+  await user.click(screen.getByRole(&quot;button&quot;, { name: &quot;Add plant&quot; }));
+  expect(onAdd).toHaveBeenCalledWith({ name: &quot;Fern&quot;, water_every: 2 });
+});</pre></div>
+        <ol start="3"><li>Run <code>npm test</code>. Make each test fail once, on purpose.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><strong>Test Files 3 passed</strong>, with your NavBar test from yesterday.</p></div>
+      <ul>
+        <li><code>threeDaysAgo</code> is made once, at the top, and both tests use it. A value that every test needs can live outside the tests. <code>DAY</code> is the number of milliseconds in a day.</li>
+        <li><code>selectOptions</code> can pick an option by its words, <strong>2 days</strong>, or by its <code>value</code>, <code>"2"</code>.</li>
+      </ul>
+      <details class="show-me"><summary>Which of my components should I test?</summary>
+        <p>The ones with an <code>if</code> or a <code>?</code>, and the ones that call a prop. Pages that load from Supabase are harder, because the test would talk to your real database. Leave those for now.</p>
+      </details>
+    </section>
+
+    <section class="step" id="walk" data-kind="Do This" data-title="Walk the Whole Flow">
+      <h2>Walk the Whole Flow</h2>
+      <p>Pretend it's your Week 8 demo.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can do your whole user flow, out loud, with nothing going wrong.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open your plan. Do each step of your flow, in order, and say what you're doing.</li>
+          <li>Do it again, with only the keyboard.</li>
+          <li>Refresh in the middle. Does it still make sense?</li>
+          <li>Commit and push:</li>
+        </ol>
+        <div class="code"><pre>git add .
+git commit -m &quot;The main flow works&quot;
+git push</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Every step of your flow worked, and your last commit is on GitHub.</p></div>
+      <p>Anything that broke is now your first job for next week. Write it down.</p>
+    </section>
+
+    <section class="step" id="readme" data-kind="Do This" data-title="What Works Now">
+      <h2>What Works Now</h2>
+      <p>Someone opening your repo should know in ten seconds how far along it is.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your README says what works, what doesn't yet, and what's next.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add this to the end of <code>README.md</code>, and fill it in honestly:</li></ol>
+        <div class="code"><pre>## Where it&#x27;s at
+
+Working now:
+
+- ___
+
+Not working yet:
+
+- ___
+
+Next:
+
+- ___</pre></div>
+        <ol start="2"><li>In your musts, put <code>(done)</code> after each one that works.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>On GitHub, after you push, the README shows it.</p></div>
+    </section>
+
+    <section class="step" id="review" data-kind="Quiz" data-title="Week 7 Review">
+      <h2>Week 7 Review</h2>
+      <div class="tbl"><table><thead><tr><th>Day</th><th>You added</th><th>The big idea</th></tr></thead><tbody><tr><td>1</td><td>Vitest and your first component tests</td><td>Find things the way a person does: by role and name</td></tr><tr><td>2</td><td>Tests that click and type, and pretend functions</td><td>Test one component's job. Use a stand-in for the rest</td></tr><tr><td>3</td><td>A plan for your capstone</td><td>Build the smallest thing that does the main job first</td></tr><tr><td>4</td><td>The skeleton: every page, the data and a test</td><td>Go through every part early, to find the big problems early</td></tr><tr><td>5</td><td>One flow, from start to finish</td><td>Done means the whole path works</td></tr></tbody></table></div>
+      <details class="show-me"><summary>Why use <code>queryBy</code> with <code>.not</code>?</summary><p><code>getBy</code> fails if it finds nothing. <code>queryBy</code> gives back <code>null</code>, so you can check that something is missing.</p></details>
+      <details class="show-me"><summary>Why does a test of a link need <code>MemoryRouter</code>?</summary><p>A link only works inside a router. The test doesn't use <code>main.jsx</code>, so it brings its own.</p></details>
+      <details class="show-me"><summary>What's the <code>*</code> route for?</summary><p>Any address the other routes don't match. Without it, a wrong address shows an empty page.</p></details>
+      <p><strong>Quiz:</strong> your test clicks <strong>Save</strong>, and checks that the pretend <code>onAdd</code> was called. It fails, but the button works when you click it yourself. What's the most likely problem?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">The test needs the real database</button>
+        <button type="button" class="choice">The <code>user.click</code> line has no <code>await</code></button>
+        <button type="button" class="choice">Pretend functions can't be called by buttons</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Without <code>await</code>, the test checks before the click is done. The page is fine. The test looked too early.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Watered When?">
+      <h2>Practice: Watered When?</h2>
+      <p>Thirsty Plants says "Watered 1 days ago". Fix it with a function.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>wateredText(days)</code> gives back the right words for any number of days.</p></div>
+      <div class="tbl"><table><thead><tr><th>days</th><th>Gives back</th></tr></thead><tbody><tr><td>0</td><td><code>"Watered today"</code></td></tr><tr><td>1</td><td><code>"Watered yesterday"</code></td></tr><tr><td>4</td><td><code>"Watered 4 days ago"</code></td></tr></tbody></table></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;wateredText(0)&quot;, &quot;show&quot;: &quot;\&quot;Watered today\&quot;&quot;, &quot;want&quot;: &quot;Watered today&quot;}, {&quot;call&quot;: &quot;wateredText(1)&quot;, &quot;show&quot;: &quot;\&quot;Watered yesterday\&quot;&quot;, &quot;want&quot;: &quot;Watered yesterday&quot;}, {&quot;call&quot;: &quot;wateredText(4)&quot;, &quot;show&quot;: &quot;\&quot;Watered 4 days ago\&quot;&quot;, &quot;want&quot;: &quot;Watered 4 days ago&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">const wateredText = (days) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Two <code>if</code>s, each with a <code>return</code>, then a template literal for everything else.</p>
+      </details>
+      <p>Does your own app have a sentence like this? Put the function in <code>src/lib</code>, use it, and test it.</p>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: Test a Link">
+      <h2>Puzzle: Test a Link</h2>
+      <p>These lines test that the not-found page links back home. Put them in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>test("links back home", () =&gt; {</code></li>
+        <li><code>  render(</code></li>
+        <li><code>    &lt;MemoryRouter&gt;</code></li>
+        <li><code>      &lt;NotFoundPage /&gt;</code></li>
+        <li><code>    &lt;/MemoryRouter&gt;</code></li>
+        <li><code>  );</code></li>
+        <li><code>  const link = screen.getByRole("link", { name: "Back to my plants" });</code></li>
+        <li><code>  expect(link).toHaveAttribute("href", "/");</code></li>
+        <li><code>});</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: A Should">
+      <h2>Challenge: A Should</h2>
+      <p>Is your flow working? Then you've earned a <em>should</em>.</p>
+      <div class="goal"><span class="label">Goal</span><p>One should from your plan works, and the flow still works too.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Pick the should that makes your app safest or easiest to use. For most apps, that's letting only you change things.</li>
+          <li>For a login, copy <code>LoginForm.jsx</code> from your Week 5 Project, and make a user in your new project's <strong>Authentication</strong> page. Then change your policies from <code>anon, authenticated</code> to <code>authenticated</code>, like in <a href="../week-5/day-5.html">Week 5, Day 5</a>.</li>
+          <li>Walk the whole flow again, logged in and logged out.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Logged out, you can look, but not change anything. Logged in, the whole flow works.</p></div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Week 7. You can test what you build, and your capstone works from start to finish, a week before it's due.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> Your main user flow works from the first step to the last.</label></li>
+        <li><label><input type="checkbox"> Every screen in the flow says something when it's loading, and when it fails.</label></li>
+        <li><label><input type="checkbox"> You have tests for at least two of your own components, and they pass.</label></li>
+        <li><label><input type="checkbox"> Your README says what works now, and what's next.</label></li>
+        <li><label><input type="checkbox"> It's all pushed to GitHub.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 7 Check-ins</strong>, and click <strong>Edit submission</strong>. Add <strong>Day 5</strong> under yesterday's answer. Hand it in before you leave. If you miss a class, you can still add it until Sunday night.</p>
+        <ol>
+          <li>Run <code>npx vitest run</code> in your capstone, and paste everything from <code>RUN</code> to the <code>Duration</code> line.</li>
+          <li>Write one sentence: which step of your flow was the hardest to get working, and why?</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> the <a href="../week-7/project.html">Week 7 Project</a> opens now. It's your capstone, as it is on Sunday night: a checkpoint that uses something from every day this week. Next week, you finish it and show it.</p>
+      <div class="links">
+        <a class="lk" href="https://testing-library.com/docs/example-react-router/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Testing with React Router</span><span class="lk-host">testing-library.com</span></span><p class="lk-desc">More ways to test pages and links</p></a>
+        <a class="lk" href="https://supabase.com/docs/reference/javascript/single" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">single()</span><span class="lk-host">supabase.com</span></span><p class="lk-desc">Ask for exactly one row</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

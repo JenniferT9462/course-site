@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7, Day 2 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 7 <span aria-hidden="true">&rsaquo;</span> Day 2</p>
+
+  <div class="lesson" data-lesson="w7-d2.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 7, Day 2: Tests That Click and Type</h1>
+      <p class="lede">Yesterday's tests looked at a card. But people don't just look. They click, type and change their minds. Today your tests do that too.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how <strong>user-event</strong> clicks and types like a person</li>
+        <li>why those tests need <code>async</code> and <code>await</code></li>
+        <li>how a <strong>pretend function</strong> tells you if a prop was called, and with what</li>
+        <li>how to test a whole form</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>test double</strong>: a stand-in for the real thing in a test, like a stunt double in a movie. Your <code>PetCard</code> doesn't need the real <code>App</code> to be tested. It only needs <em>something</em> it can call.</li>
+      </ul>
+      <p>There are 13 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="What Did It Do?">
+      <h2>What Did It Do?</h2>
+      <p>When a staff member clicks <strong>Remove</strong>, <code>PetCard</code> only calls <code>onRemove</code>. <code>App</code> does the rest: the pop-up, Supabase, the new list.</p>
+      <p><strong>Predict:</strong> to test only <code>PetCard</code>'s part, what should the test check?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">That the pet is gone from the database</button>
+        <button type="button" class="choice">That <code>onRemove</code> was called, once</button>
+        <button type="button" class="choice">That the card disappears from the page</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>That's all <code>PetCard</code> promises. The card disappears because <code>App</code> changes its list, and the database is Supabase's job. A test for one component checks that component's job.</p>
+      </div>
+    </section>
+
+    <section class="step" id="click" data-kind="Do This" data-title="Click a Button">
+      <h2>Click a Button</h2>
+      <div class="goal"><span class="label">Goal</span><p>A test gives Biscuit a treat, and sees the count go up.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Start the tests:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+code .
+npm test</pre></div>
+        <ol start="2"><li>In <code>PetCard.test.jsx</code>, add this import under the others:</li></ol>
+        <div class="code"><pre>import userEvent from &quot;@testing-library/user-event&quot;;</pre></div>
+        <ol start="3"><li>Add a test at the end:</li></ol>
+        <div class="code"><pre>test(&quot;a treat adds one to the count&quot;, async () =&gt; {
+  const user = userEvent.setup();
+  render(&lt;PetCard name=&quot;Biscuit&quot; kind=&quot;Dog&quot; age={3} /&gt;);
+  const treat = screen.getByRole(&quot;button&quot;, {
+    name: &quot;Give a treat to Biscuit&quot;,
+  });
+  await user.click(treat);
+  expect(screen.getByText(&quot;Treats today: 1&quot;)).toBeInTheDocument();
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Five tests pass.</p></div>
+      <div class="tbl"><table><thead><tr><th>Line</th><th>What it does</th></tr></thead><tbody><tr><td><code>userEvent.setup()</code></td><td>Makes a pretend person, <code>user</code>, for this test</td></tr><tr><td><code>getByRole(...)</code></td><td>Finds the button, and keeps it in <code>treat</code></td></tr><tr><td><code>user.click(treat)</code></td><td>Moves to the button and clicks it, with every event a real click has</td></tr><tr><td><code>await</code></td><td>Waits until the click is done, and React has drawn the card again</td></tr><tr><td><code>async</code></td><td>Lets this test use <code>await</code></td></tr></tbody></table></div>
+      <details class="show-me"><summary>It says <code>`await` is only allowed within async functions</code></summary>
+        <p>The test needs <code>async</code> before its <code>()</code>: <code>test("...", async () =&gt; {</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="break-it" data-kind="Break It" data-title="Break It on Purpose: Forget await">
+      <h2>Break It on Purpose: Forget <code>await</code></h2>
+      <div class="goal"><span class="label">Goal</span><p>You know why every <code>user.</code> line needs <code>await</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In the treat test, delete <code>await</code> from the <code>user.click(treat)</code> line. Save.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The test fails. It can't find <strong>Treats today: 1</strong>, and the page it shows says <strong>Treats today: 0</strong>.</p></div>
+      <p>The click started, but the test didn't wait. It looked at the page too early, before React had drawn the change. Without <code>await</code>, you're checking the past.</p>
+      <p class="break-note"><strong>Now fix it:</strong> put <code>await</code> back. Five pass again.</p>
+    </section>
+
+    <section class="step" id="show" data-kind="Do This" data-title="Click, Then Look Again">
+      <h2>Click, Then Look Again</h2>
+      <p>A good test checks the page <strong>before</strong> and <strong>after</strong>. Then you know the click is what changed it.</p>
+      <div class="goal"><span class="label">Goal</span><p>A test shows that the about text is hidden, and then shown.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add this test:</li></ol>
+        <div class="code"><pre>test(&quot;Read more shows the about text&quot;, async () =&gt; {
+  const user = userEvent.setup();
+  render(
+    &lt;PetCard name=&quot;Biscuit&quot; kind=&quot;Dog&quot; age={3} about=&quot;Loves to swim.&quot; /&gt;
+  );
+  expect(screen.queryByText(&quot;Loves to swim.&quot;)).not.toBeInTheDocument();
+  const more = screen.getByRole(&quot;button&quot;, {
+    name: &quot;Read more about Biscuit&quot;,
+  });
+  await user.click(more);
+  expect(screen.getByText(&quot;Loves to swim.&quot;)).toBeInTheDocument();
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Six tests pass.</p></div>
+      <p>Every test you write has the same three parts. Some people call them <strong>arrange</strong>, <strong>act</strong> and <strong>assert</strong>:</p>
+      <div class="tbl"><table><thead><tr><th>Part</th><th>In this test</th></tr></thead><tbody><tr><td>Arrange: set it up</td><td><code>render</code> a card, with an <code>about</code></td></tr><tr><td>Act: do something</td><td>Click <strong>Read more</strong></td></tr><tr><td>Assert: check it</td><td>The about text is there now</td></tr></tbody></table></div>
+      <details class="show-me"><summary>Can I click it again, and check it's hidden?</summary>
+        <p>Yes. Click the button named <strong>Show less about Biscuit</strong>, and use <code>queryByText</code> with <code>.not</code>. The name changed, because your <code>aria-label</code> changes with <code>showMore</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="fake" data-kind="Do This" data-title="A Pretend Function">
+      <h2>A Pretend Function</h2>
+      <p>The staff buttons call functions that <code>App</code> passes in. In a test, there's no <code>App</code>. You pass in a pretend one, and it remembers every time it was called.</p>
+      <div class="goal"><span class="label">Goal</span><p>One test checks that visitors can't remove a pet. Another checks that staff can.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add these two tests:</li></ol>
+        <div class="code"><pre>test(&quot;visitors don&#x27;t see Remove&quot;, () =&gt; {
+  render(&lt;PetCard name=&quot;Biscuit&quot; kind=&quot;Dog&quot; age={3} isStaff={false} /&gt;);
+  const remove = screen.queryByRole(&quot;button&quot;, { name: &quot;Remove Biscuit&quot; });
+  expect(remove).not.toBeInTheDocument();
+});
+
+test(&quot;Remove tells App&quot;, async () =&gt; {
+  const user = userEvent.setup();
+  const onRemove = vi.fn();
+  render(
+    &lt;PetCard
+      name=&quot;Biscuit&quot;
+      kind=&quot;Dog&quot;
+      age={3}
+      isStaff
+      onRemove={onRemove}
+    /&gt;
+  );
+  const remove = screen.getByRole(&quot;button&quot;, { name: &quot;Remove Biscuit&quot; });
+  await user.click(remove);
+  expect(onRemove).toHaveBeenCalledTimes(1);
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Eight tests pass.</p></div>
+      <ul>
+        <li><code>vi.fn()</code> makes a pretend function. <code>vi</code> is Vitest's toolbox, like <code>jest</code> was in Jest.</li>
+        <li><code>toHaveBeenCalledTimes(1)</code> checks how many times it was called. Two would mean a double click got through.</li>
+        <li>The first test protects your Week 5 work: if someone deletes <code>isStaff &amp;&amp;</code>, it fails.</li>
+      </ul>
+      <details class="show-me"><summary>My Remove button has a different name</summary>
+        <p>Use the name from your <code>aria-label</code>. If you're not sure what it is, put <code>screen.debug();</code> after <code>render</code>. It prints the page in the terminal. Take it out afterward.</p>
+      </details>
+    </section>
+
+    <section class="step" id="names" data-kind="Break It" data-title="Break It on Purpose: The Wrong Name">
+      <h2>Break It on Purpose: The Wrong Name</h2>
+      <div class="goal"><span class="label">Goal</span><p>You can find out what a button is really called.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In the treat test, change the name to the words you can see on the button:</li></ol>
+        <div class="code"><pre>name: &quot;Give a treat&quot;,</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>It fails, and lists everything it found, by role, with its name:</p>
+        <pre class="out">TestingLibraryElementError: Unable to find an accessible element with the
+role &quot;button&quot; and name &quot;Give a treat&quot;
+
+Here are the accessible roles:
+
+  heading:
+
+  Name &quot;Biscuit&quot;:
+  &lt;h2 /&gt;
+
+  ...
+
+  button:
+
+  Name &quot;Give a treat to Biscuit&quot;:
+  &lt;button
+    aria-label=&quot;Give a treat to Biscuit&quot;
+    class=&quot;_button_d3d534&quot;
+  /&gt;
+
+  Name &quot;Read more about Biscuit&quot;:
+  ...</pre>
+      </div>
+      <p>On Week 6, Day 5, your <code>aria-label</code> replaced the button's words. The test hears what a screen reader hears. When you can't find something, this list tells you its real name.</p>
+      <p class="break-note"><strong>Now fix it:</strong> put the name back to <code>"Give a treat to Biscuit"</code>. Five pass.</p>
+    </section>
+
+    <section class="step" id="form" data-kind="Do This" data-title="Test the Form">
+      <h2>Test the Form</h2>
+      <p>The new arrival form has rules: no name or no age, no pet. Test the rule first.</p>
+      <div class="goal"><span class="label">Goal</span><p>A test clicks <strong>Add pet</strong> on an empty form, and gets the message.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>src/components/NewPetForm.test.jsx</code>:</li></ol>
+        <div class="code"><pre>import { render, screen } from &quot;@testing-library/react&quot;;
+import userEvent from &quot;@testing-library/user-event&quot;;
+import NewPetForm from &quot;./NewPetForm.jsx&quot;;
+
+test(&quot;an empty form shows a message, and saves nothing&quot;, async () =&gt; {
+  const user = userEvent.setup();
+  const onAddPet = vi.fn();
+  render(&lt;NewPetForm onAddPet={onAddPet} /&gt;);
+  await user.click(screen.getByRole(&quot;button&quot;, { name: &quot;Add pet&quot; }));
+  const message = screen.getByRole(&quot;alert&quot;);
+  expect(message).toHaveTextContent(&quot;Please fill in the name and age.&quot;);
+  expect(onAddPet).not.toHaveBeenCalled();
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The terminal says <strong>Test Files 2 passed</strong>.</p></div>
+      <ul>
+        <li><code>getByRole("alert")</code> finds your error, because you gave it <code>role="alert"</code> on Week 6, Day 5.</li>
+        <li><code>not.toHaveBeenCalled()</code> means nothing was sent. An empty pet never got near Supabase.</li>
+      </ul>
+      <details class="show-me"><summary>It can't find a button named Add pet</summary>
+        <p>Your button may say something else, or have an <code>aria-label</code>. Use <code>screen.debug();</code> to see it.</p>
+      </details>
+    </section>
+
+    <section class="step" id="type" data-kind="Do This" data-title="Type, Pick and Send">
+      <h2>Type, Pick and Send</h2>
+      <div class="goal"><span class="label">Goal</span><p>A test fills in the whole form, and checks exactly what it sends to <code>App</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add this test to <code>NewPetForm.test.jsx</code>:</li></ol>
+        <div class="code"><pre>test(&quot;sends the new pet to App&quot;, async () =&gt; {
+  const user = userEvent.setup();
+  const onAddPet = vi.fn().mockResolvedValue(true);
+  render(&lt;NewPetForm onAddPet={onAddPet} /&gt;);
+  await user.type(screen.getByLabelText(&quot;Name&quot;), &quot;Noodle&quot;);
+  await user.selectOptions(screen.getByLabelText(&quot;Kind&quot;), &quot;Cat&quot;);
+  await user.type(screen.getByLabelText(&quot;Age&quot;), &quot;2&quot;);
+  await user.click(screen.getByRole(&quot;button&quot;, { name: &quot;Add pet&quot; }));
+  expect(onAddPet).toHaveBeenCalledWith({
+    name: &quot;Noodle&quot;,
+    kind: &quot;Cat&quot;,
+    age: 2,
+    about: &quot;Just arrived!&quot;,
+  });
+  expect(screen.getByLabelText(&quot;Name&quot;)).toHaveValue(&quot;&quot;);
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Both form tests pass.</p></div>
+      <ul>
+        <li><code>user.type</code> types one letter at a time, like a person. Each letter calls your <code>onChange</code>.</li>
+        <li><code>getByLabelText("Name")</code> finds the box because it's inside the <strong>Name</strong> label. Without the label, a person with a screen reader wouldn't know what the box is for, and neither would your test.</li>
+        <li><code>handleSubmit</code> waits for <code>onAddPet</code>, and checks what it gives back. <code>mockResolvedValue(true)</code> makes the pretend one give back <code>true</code>, like a save that worked.</li>
+        <li>The last line checks that the form emptied itself after the save.</li>
+      </ul>
+      <details class="show-me"><summary>It says the object is different</summary>
+        <p>The message shows what was expected, with <code>-</code>, and what was sent, with <code>+</code>. If you did the About challenge in Week 3, yours sends your own <code>about</code>. Change the test to match your form.</p>
+      </details>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: The Form&#x27;s Rule">
+      <h2>Practice: The Form's Rule</h2>
+      <p>Write the rule your form checks, as a function on its own.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>formError(name, age)</code> gives back the message if something's missing, and <code>""</code> if the pet can be saved.</p></div>
+      <pre class="out">formError(&quot;&quot;, &quot;2&quot;)      // &quot;Please fill in the name and age.&quot;
+formError(&quot;Noodle&quot;, &quot;2&quot;) // &quot;&quot;</pre>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;formError(\&quot;\&quot;, \&quot;2\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;Please fill in the name and age.\&quot;&quot;, &quot;want&quot;: &quot;Please fill in the name and age.&quot;}, {&quot;call&quot;: &quot;formError(\&quot;   \&quot;, \&quot;2\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;Please fill in the name and age.\&quot;&quot;, &quot;want&quot;: &quot;Please fill in the name and age.&quot;}, {&quot;call&quot;: &quot;formError(\&quot;Noodle\&quot;, \&quot;\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;Please fill in the name and age.\&quot;&quot;, &quot;want&quot;: &quot;Please fill in the name and age.&quot;}, {&quot;call&quot;: &quot;formError(\&quot;Noodle\&quot;, \&quot;2\&quot;)&quot;, &quot;show&quot;: &quot;\&quot;\&quot;&quot;, &quot;want&quot;: &quot;&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">const formError = (name, age) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>It's the <code>if</code> from your <code>handleSubmit</code>: <code>name.trim() === "" || age === ""</code>. A name of only spaces counts as empty.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Click Test">
+      <h2>Puzzle: A Click Test</h2>
+      <p>These lines test that clicking <strong>Like</strong> calls <code>onToggleLike</code>. Start the way every test today did: make the pretend person first. Then put the rest in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>test("Like tells App", async () =&gt; {</code></li>
+        <li><code>  const user = userEvent.setup();</code></li>
+        <li><code>  const onToggleLike = vi.fn();</code></li>
+        <li><code>  render(&lt;PetCard name="Pepper" kind="Rabbit" age={2} isStaff onToggleLike={onToggleLike} /&gt;);</code></li>
+        <li><code>  await user.click(screen.getByRole("button", { name: /like pepper/i }));</code></li>
+        <li><code>  expect(onToggleLike).toHaveBeenCalledTimes(1);</code></li>
+        <li><code>});</code></li>
+      </ol>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Arrange, act, assert. The pretend function has to exist before the card can get it as a prop.</p>
+      </details>
+      <p><code>/like pepper/i</code> is a pattern: any name with those words in it, big or small letters. Use it when you're not sure of the exact name.</p>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: When the Save Fails">
+      <h2>Challenge: When the Save Fails</h2>
+      <p>In Week 5, you made sure a failed save doesn't lose what the staff typed. Prove it with a test.</p>
+      <div class="goal"><span class="label">Goal</span><p>A test where the save fails, and the name is still in the box.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make the pretend <code>onAddPet</code> give back <code>false</code>: <code>vi.fn().mockResolvedValue(false)</code>.</li>
+          <li>Type a name and an age, and click <strong>Add pet</strong>.</li>
+          <li>Check that the alert says the save didn't work, and that the Name box still has the name. Look up <code>toHaveValue</code>.</li>
+          <li>Make it fail once on purpose: in <code>NewPetForm.jsx</code>, move <code>setName("")</code> above the <code>if (!saved)</code>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your test passes, fails when you move the line, and passes again when you move it back.</p></div>
+      <details class="show-me"><summary>A hint</summary>
+        <div class="code"><pre>expect(screen.getByRole(&quot;alert&quot;)).toHaveTextContent(&quot;didn&#x27;t save&quot;);
+expect(screen.getByLabelText(&quot;Name&quot;)).toHaveValue(&quot;Olive&quot;);</pre></div>
+        <p><code>toHaveTextContent</code> passes if the text is anywhere inside, so you don't need the whole message.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Your tests click, type and pick, like a person. And they check the parts that matter most: who can remove a pet, and what the form sends.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>PetCard.test.jsx</code> has a test that clicks, and one that uses <code>vi.fn()</code>.</label></li>
+        <li><label><input type="checkbox"> <code>NewPetForm.test.jsx</code> tests the empty form, and a full one.</label></li>
+        <li><label><input type="checkbox"> Every <code>user.</code> line has <code>await</code>, and every test with one is <code>async</code>.</label></li>
+        <li><label><input type="checkbox"> All your tests pass.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Test clicks and the new pet form"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 7 Check-ins</strong>, and click <strong>Edit submission</strong>. Add <strong>Day 2</strong> under yesterday's answer. Hand it in before you leave. If you miss a class, you can still add it until Sunday night.</p>
+        <ol>
+          <li>Run <code>npx vitest run</code>, and paste everything from <code>RUN</code> to the <code>Duration</code> line. It says <strong>Test Files 2 passed</strong>.</li>
+          <li>Write one sentence: what does <code>vi.fn()</code> let you test that you couldn't test without it?</li>
+        </ol>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>Why does a click need <code>await</code>?</summary><p>A click takes a moment, and React draws the change afterward. Without <code>await</code>, the test looks too early.</p></details>
+      <details class="show-me"><summary>What's a test double?</summary><p>A stand-in for the real thing. <code>vi.fn()</code> stands in for the function <code>App</code> would pass, and remembers how it was called.</p></details>
+      <details class="show-me"><summary>A test can't find a button. What do you do?</summary><p>Read the list of roles in the error, or add <code>screen.debug()</code>. The name may be an <code>aria-label</code>.</p></details>
+      <p><strong>Tomorrow:</strong> you start your capstone. You'll pick an idea, and plan it small enough to finish.</p>
+      <div class="links">
+        <a class="lk" href="https://testing-library.com/docs/user-event/intro" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">user-event</span><span class="lk-host">testing-library.com</span></span><p class="lk-desc">Click, type, pick and more</p></a>
+        <a class="lk" href="https://vitest.dev/api/vi.html#vi-fn" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">vi.fn</span><span class="lk-host">vitest.dev</span></span><p class="lk-desc">Pretend functions, and what they remember</p></a>
+        <a class="lk" href="https://testing-library.com/docs/queries/byrole" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">getByRole</span><span class="lk-host">testing-library.com</span></span><p class="lk-desc">Every role, and how names work</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

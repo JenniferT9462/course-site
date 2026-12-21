@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 Project | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 7 <span aria-hidden="true">&rsaquo;</span> Project</p>
+
+  <div class="lesson" data-lesson="w7-project.html">
+
+    <section class="step" id="start" data-kind="Project" data-title="Start">
+      <h1>Week 7 Project: Capstone Checkpoint</h1>
+      <p class="lede">This week's project is your capstone, as it is on Sunday night. The main flow works, it has tests, and anyone can see where it's at. Next week, you finish it and show it.</p>
+      <div class="tbl"><table><thead><tr><th>Day</th><th>What your project uses from it</th></tr></thead><tbody><tr><td>Day 1</td><td>Tests that draw your components, and find things by role or label</td></tr><tr><td>Day 2</td><td>A test that clicks or types, and a pretend function</td></tr><tr><td>Day 3</td><td>Your plan: the idea, the user flow, and must, should and could</td></tr><tr><td>Day 4</td><td>Every page, the data connected, and a public repo</td></tr><tr><td>Day 5</td><td>The main user flow, working from start to finish</td></tr></tbody></table></div>
+      <p>Keep working in your capstone's folder, <code>~/codex-level-3/week-7/</code>. Don't start anything new. This weekend, finish your musts, and make what you have solid.</p>
+      <p><strong>Due:</strong> Sunday night. The exact time is in Moodle.</p>
+      <p>The next step is the list your project is checked against. Read it first, then build.</p>
+    </section>
+
+    <section class="step" id="done" data-kind="Checklist" data-title="What Counts as Done">
+      <h2>What Counts as Done</h2>
+      <p>Every line is something someone else can check by running your project or opening your repo. Tick each one when it's true. Your ticks are saved in this browser.</p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> At least two tests draw one of your own components, and find things with <code>getByRole</code>, <code>getByLabelText</code> or <code>getByText</code>. <em>(Day 1)</em></label></li>
+        <li><label><input type="checkbox"> At least one test clicks or types with <code>user-event</code>, and one checks a prop with <code>vi.fn()</code>. <em>(Day 2)</em></label></li>
+        <li><label><input type="checkbox"> <code>README.md</code> has your idea in one sentence, your user flow, and your must, should and could lists. <em>(Day 3)</em></label></li>
+        <li><label><input type="checkbox"> Every screen in your plan has a route, and a wrong address shows a not-found page. <em>(Day 4)</em></label></li>
+        <li><label><input type="checkbox"> The repo is public. It has <code>.env.example</code>, and <code>schema.sql</code> if you use Supabase, and <code>.env.local</code> is not on GitHub. <em>(Day 4)</em></label></li>
+        <li><label><input type="checkbox"> The main user flow works from the first step to the last, and its changes are still there after a refresh. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> Every screen in the flow says something when it's loading, and when it fails. <em>(Day 5)</em></label></li>
+        <li><label><input type="checkbox"> <code>npx vitest run</code> passes, and <code>npm run build</code> finishes with no errors.</label></li>
+        <li><label><input type="checkbox"> The README says how to run it, and what works now, what doesn't yet, and what's next.</label></li>
+      </ul>
+      <p>The points are in the rubric in Moodle.</p>
+    </section>
+
+    <section class="step" id="musts" data-kind="Do This" data-title="Finish Your Musts">
+      <h2>Finish Your Musts</h2>
+      <p>Look at what you wrote down on Friday, when you walked the flow.</p>
+      <div class="goal"><span class="label">Goal</span><p>Every must in your plan says <code>(done)</code>.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Fix anything that broke when you walked the flow.</li>
+          <li>Build the musts that aren't done yet, one at a time. Check each one in the browser before you start the next.</li>
+          <li>Commit after each one that works.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You can do the whole flow, out loud, without anything going wrong.</p></div>
+      <p>Not going to finish a must this weekend? That's fine for a checkpoint. Say so in the README, and finish it next week. Don't start a should until every must is done.</p>
+    </section>
+
+    <section class="step" id="tests" data-kind="Do This" data-title="Tests for What Matters">
+      <h2>Tests for What Matters</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your tests cover the parts of your flow that would hurt most if they broke.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Find the components in your flow with an <code>if</code> or a <code>?</code>, and the ones that call a prop. Give each one a test.</li>
+          <li>If your form has a rule, test it with an empty form, like <a href="../week-7/day-2.html#form">Day 2</a>.</li>
+          <li>Make every test fail once, on purpose. Then fix it.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><code>npx vitest run</code> shows at least two test files, and everything passes.</p></div>
+      <details class="show-me"><summary>A test fails, and I don't know why</summary>
+        <p>Read the page it printed. Add <code>screen.debug();</code> before the line that fails, to see the page at that moment. Check that every <code>user.</code> line has <code>await</code>, and that links are inside <code>MemoryRouter</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="fresh" data-kind="Break It" data-title="Try It Like a Stranger">
+      <h2>Try It Like a Stranger</h2>
+      <p>Your project works on your computer. Will it work for your instructor? Find out by being someone new.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your project runs from a fresh copy of your repo, using only your README.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Push your work. Then make a fresh copy of your repo in a new folder. Use your own repo's address:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-7
+git clone https://github.com/your-username/thirsty-plants.git fresh-copy
+cd fresh-copy</pre></div>
+        <ol start="2">
+          <li>Follow your README's <strong>Run it</strong> steps, exactly as written. Don't do anything it doesn't say.</li>
+          <li>Run <code>npx vitest run</code> and <code>npm run build</code> too.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The site runs, and the tests pass. If you had to do something the README didn't say, add it to the README.</p></div>
+      <p>The most common things people forget: <code>npm install</code>, making <code>.env.local</code>, and a file that's on your computer but was never committed.</p>
+      <p class="break-note"><strong>When you're done:</strong> delete the <code>fresh-copy</code> folder, so you don't work in the wrong one.</p>
+    </section>
+
+    <section class="step" id="readme" data-kind="Do This" data-title="Where It&#x27;s At">
+      <h2>Where It's At</h2>
+      <div class="goal"><span class="label">Goal</span><p>Someone opening your repo knows in ten seconds what it does, and how far along it is.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Check that your README has all of these: the idea, <strong>Run it</strong>, the user flow, the lists, and <strong>Where it's at</strong>.</li>
+          <li>Update <strong>Where it's at</strong>, and the <code>(done)</code> marks on your musts.</li>
+          <li>Add a picture of your main screen, like in Week 6, in a <code>screenshots</code> folder.</li>
+          <li>Commit and push:</li>
+        </ol>
+        <div class="code"><pre>git add .
+git commit -m &quot;Week 7 checkpoint&quot;
+git push</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>On GitHub, your README shows the picture, and every part. You do <strong>not</strong> see <code>.env.local</code>, <code>node_modules</code> or <code>dist</code>.</p></div>
+    </section>
+
+    <section class="step" id="hand-in" data-kind="Hand In" data-title="Hand In">
+      <h2>Hand In</h2>
+      <p>Go back to <a href="#done">What Counts as Done</a> and check every line one last time.</p>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 7 Project: Capstone Checkpoint</strong>. Paste these, and submit:</p>
+        <ol>
+          <li>Your GitHub repo link, like <code>https://github.com/your-username/thirsty-plants</code></li>
+          <li>If you use Supabase: the two lines from your <code>.env.local</code></li>
+          <li>If your app has a login: a login you made for your instructor</li>
+        </ol>
+        <p>Never hand in a <strong>secret</strong> key, your database password, or your own login.</p>
+      </div>
+      <p>Keep your Supabase project awake until your capstone is graded. A free project is paused after about a week with nobody using it, so open your site now and then.</p>
+      <p>Finished early? Pick one <em>should</em> from your plan, and build it. Walk the whole flow again afterward. It's optional.</p>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

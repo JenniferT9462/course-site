@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7, Day 1 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 7 <span aria-hidden="true">&rsaquo;</span> Day 1</p>
+
+  <div class="lesson" data-lesson="w7-d1.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 7, Day 1: Tests for Components</h1>
+      <p class="lede">Happy Paws has grown for five weeks. Every time you changed something, you clicked around to see if the rest still worked. Today you'll write code that does the clicking and looking for you, in about a second.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how to add <strong>Vitest</strong> to a Vite project. It's Jest from Week 1, made for Vite</li>
+        <li>how <strong>React Testing Library</strong> draws a component where nobody can see it, and looks inside</li>
+        <li>how to find things the way a person does: by their role and their name</li>
+        <li>how to read a test that fails</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>regression</strong>: something that used to work, and stopped. Usually it breaks because of a change somewhere else. Tests catch regressions, because they check the old things every time.</li>
+      </ul>
+      <p>The rest of the week: tests that click and type on Day 2, then your capstone. You'll plan it on Day 3, build its skeleton on Day 4, and make it work from start to finish on Day 5.</p>
+      <p>There are 13 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Where Does It Draw?">
+      <h2>Where Does It Draw?</h2>
+      <p>A test runs in the terminal, with Node, like your Week 1 Jest tests. There's no browser window. But a React component needs a page to draw on.</p>
+      <p><strong>Predict:</strong> where does a test draw your <code>PetCard</code>?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">It opens a browser for a moment, and closes it</button>
+        <button type="button" class="choice">It can't. You can only test plain functions, not components</button>
+        <button type="button" class="choice">On a pretend page, made of JavaScript, that lives only in memory</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The pretend page comes from a package called <strong>jsdom</strong>. It has <code>document</code>, elements and clicks, but it never shows anything on a screen. That's why tests are fast.</p>
+      </div>
+    </section>
+
+    <section class="step" id="install" data-kind="Do This" data-title="Add the Testing Tools">
+      <h2>Add the Testing Tools</h2>
+      <div class="goal"><span class="label">Goal</span><p>Happy Paws has everything it needs to run tests.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Start your project, and install five packages. Make sure your Week 6 work is committed first:</li></ol>
+        <div class="code"><pre>cd ~/codex-level-3/week-2/happy-paws
+git status
+code .
+npm install -D vitest jsdom @testing-library/jest-dom
+npm install -D @testing-library/react @testing-library/user-event</pre></div>
+        <ol start="2"><li>In <code>package.json</code>, add a <code>test</code> line to <code>"scripts"</code>. Put a comma at the end of the line above it:</li></ol>
+        <div class="code"><pre>&quot;test&quot;: &quot;vitest&quot;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>In <code>package.json</code>, all five are in <code>"devDependencies"</code>, and <code>"scripts"</code> has <code>"test": "vitest"</code>.</p></div>
+      <div class="tbl"><table><thead><tr><th>Package</th><th>Its job</th></tr></thead><tbody><tr><td><code>vitest</code></td><td>Runs the tests. It understands JSX and your Vite settings</td></tr><tr><td><code>jsdom</code></td><td>The pretend page</td></tr><tr><td><code>@testing-library/react</code></td><td>Draws a component, and finds things in it</td></tr><tr><td><code>@testing-library/user-event</code></td><td>Clicks and types like a person. You'll use it tomorrow</td></tr><tr><td><code>@testing-library/jest-dom</code></td><td>Extra checks, like <code>toBeInTheDocument</code></td></tr></tbody></table></div>
+      <p><code>-D</code> means "only for building it". Visitors to your site never download these.</p>
+    </section>
+
+    <section class="step" id="config" data-kind="Do This" data-title="Tell Vitest About the Page">
+      <h2>Tell Vitest About the Page</h2>
+      <div class="goal"><span class="label">Goal</span><p>Vitest uses jsdom, and knows the extra checks.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add a <code>test</code> part to <code>vite.config.js</code>. Keep your plugins as they are:</li></ol>
+        <div class="code"><pre>import react from &#x27;@vitejs/plugin-react&#x27;
+import tailwindcss from &#x27;@tailwindcss/vite&#x27;
+import { defineConfig } from &#x27;vite&#x27;
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  test: {
+    environment: &#x27;jsdom&#x27;,
+    globals: true,
+    setupFiles: &#x27;./src/setupTests.js&#x27;,
+  },
+})</pre></div>
+        <ol start="2"><li>Make <code>src/setupTests.js</code>, with one line:</li></ol>
+        <div class="code"><pre>import &quot;@testing-library/jest-dom/vitest&quot;;</pre></div>
+        <ol start="3"><li>Run the tests:</li></ol>
+        <div class="code"><pre>npm test</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>It looks for tests, and doesn't find any yet:</p>
+        <pre class="out">No test files found, exiting with code 1</pre>
+        <p>If it keeps running after that, press <kbd>q</kbd>.</p>
+      </div>
+      <ul>
+        <li><code>environment: 'jsdom'</code> gives every test the pretend page.</li>
+        <li><code>globals: true</code> lets you write <code>test</code> and <code>expect</code> without importing them, like in Jest.</li>
+        <li><code>setupFiles</code> runs before every test file. Yours adds the extra checks.</li>
+      </ul>
+      <details class="show-me"><summary>It says <code>Cannot find dependency 'jsdom'</code></summary>
+        <p>The install in the last step missed it. Run <code>npm install -D jsdom</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="first-test" data-kind="Do This" data-title="Your First Component Test">
+      <h2>Your First Component Test</h2>
+      <div class="goal"><span class="label">Goal</span><p>A test draws a <code>PetCard</code> for Biscuit, and finds the name.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>src/components</code>, next to <code>PetCard.jsx</code>, make <code>PetCard.test.jsx</code>:</li></ol>
+        <div class="code"><pre>import { render, screen } from &quot;@testing-library/react&quot;;
+import PetCard from &quot;./PetCard.jsx&quot;;
+
+test(&quot;shows the pet&#x27;s name&quot;, () =&gt; {
+  render(&lt;PetCard name=&quot;Biscuit&quot; kind=&quot;Dog&quot; age={3} /&gt;);
+  const heading = screen.getByRole(&quot;heading&quot;, { name: &quot;Biscuit&quot; });
+  expect(heading).toBeInTheDocument();
+});</pre></div>
+        <ol start="2"><li>Run <code>npm test</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Near the bottom, you see:</p>
+        <pre class="out"> Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+ PASS  Waiting for file changes...
+       press h to show help, press q to quit</pre>
+      </div>
+      <p>It's still running. That's <strong>watch mode</strong>: save any file, and the tests run again. Press <kbd>q</kbd> when you want to stop.</p>
+      <div class="tbl"><table><thead><tr><th>Line</th><th>What it does</th></tr></thead><tbody><tr><td><code>render(&lt;PetCard ... /&gt;)</code></td><td>Draws the card on the pretend page, with the props you give it</td></tr><tr><td><code>screen</code></td><td>The pretend page. You look for things on it</td></tr><tr><td><code>getByRole("heading", ...)</code></td><td>Finds a heading, like <code>&lt;h2&gt;</code>, named Biscuit, and keeps it in <code>heading</code></td></tr><tr><td><code>expect(heading).toBeInTheDocument()</code></td><td>Passes if it's on the page</td></tr></tbody></table></div>
+      <p>The file name matters: Vitest runs every file that ends in <code>.test.jsx</code> or <code>.test.js</code>.</p>
+      <details class="show-me"><summary>It says <code>Invalid Chai property: toBeInTheDocument</code></summary>
+        <p>The extra checks didn't load. Check that <code>src/setupTests.js</code> exists, and that the path in <code>vite.config.js</code> is spelled the same.</p>
+      </details>
+    </section>
+
+    <section class="step" id="roles" data-kind="Do This" data-title="Find It Like a Person">
+      <h2>Find It Like a Person</h2>
+      <p>You didn't look for <code>h2</code>, or for a class name. You asked for "a heading called Biscuit". That's how a person finds it, and it's also what a screen reader hears.</p>
+      <div class="goal"><span class="label">Goal</span><p>You know which way to find things, first to last.</p></div>
+      <div class="tbl"><table><thead><tr><th>Try this first</th><th>It finds</th><th>For example</th></tr></thead><tbody><tr><td><code>getByRole</code></td><td>A button, link, heading, checkbox, box to type in...</td><td><code>getByRole("button", { name: "Remove Biscuit" })</code></td></tr><tr><td><code>getByLabelText</code></td><td>The box that goes with a label</td><td><code>getByLabelText("Name")</code></td></tr><tr><td><code>getByText</code></td><td>Text that isn't a button or heading</td><td><code>getByText("Adopted!")</code></td></tr><tr><td><code>getByAltText</code></td><td>A picture, by its <code>alt</code></td><td><code>getByAltText("Biscuit the Dog")</code></td></tr></tbody></table></div>
+      <ul>
+        <li>The <strong>name</strong> of a button is what a screen reader says. Last week you gave yours an <code>aria-label</code>, so that's its name now.</li>
+        <li>If <code>getByRole</code> can't find something, people with a screen reader may not find it either. Your tests check your accessibility for free.</li>
+        <li>Class names change. CSS Modules even change them for you. A test that looks for <code>.card</code> would break every time you restyled.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="more" data-kind="Do This" data-title="Test What Can Go Wrong">
+      <h2>Test What Can Go Wrong</h2>
+      <p>Test the parts with an <code>if</code> or a <code>?</code> in them. That's where bugs hide.</p>
+      <div class="goal"><span class="label">Goal</span><p>Three tests pass, and two of them check a condition.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add these under your first test. Save, and watch the terminal:</li></ol>
+        <div class="code"><pre>test(&quot;says year, not years, for a pet who is 1&quot;, () =&gt; {
+  render(&lt;PetCard name=&quot;Mochi&quot; kind=&quot;Cat&quot; age={1} /&gt;);
+  expect(screen.getByText(&quot;Cat, 1 year old&quot;)).toBeInTheDocument();
+});
+
+test(&quot;shows the badge for adopted pets&quot;, () =&gt; {
+  render(&lt;PetCard name=&quot;Luna&quot; kind=&quot;Cat&quot; age={2} adopted /&gt;);
+  expect(screen.getByText(&quot;Adopted!&quot;)).toBeInTheDocument();
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><pre class="out"> Test Files  1 passed (1)
+      Tests  3 passed (3)</pre></div>
+      <ul>
+        <li>Each test draws its own card, with its own props. One test can't change another.</li>
+        <li>Just <code>adopted</code>, with no <code>=</code>, is the same as <code>adopted={true}</code>.</li>
+        <li>You don't need the real pets from Supabase. You give the card any props you want. That's why components that get their data from props are easy to test.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-it" data-kind="Break It" data-title="Break It on Purpose: One Small Change">
+      <h2>Break It on Purpose: One Small Change</h2>
+      <p>Pretend a teammate "cleans up" your code.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can read a failing test, and find the problem from it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PetCard.jsx</code>, change the line with the age to always say years:</li></ol>
+        <div class="code"><pre>&lt;p&gt;{kind}, {age} years old&lt;/p&gt;</pre></div>
+        <ol start="2"><li>Save. Look at the terminal. Don't open the browser.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>One test fails. Here's the important part of what it prints:</p>
+        <pre class="out"> FAIL  src/components/PetCard.test.jsx &gt; says year, not years, for a
+pet who is 1
+TestingLibraryElementError: Unable to find an element with the text: Cat,
+1 year old.
+
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;_card_352bd4&quot;
+      style=&quot;border-color: rgb(124, 58, 237);&quot;
+    &gt;
+      &lt;h2&gt;
+        Mochi
+      &lt;/h2&gt;
+      &lt;p&gt;
+        Cat
+        , 
+        1
+         years old
+      &lt;/p&gt;
+      ...
+
+ ❯ src/components/PetCard.test.jsx:12:17
+
+      Tests  1 failed | 2 passed (3)</pre>
+      </div>
+      <p>Your letters in <code>class</code> will be different. Read it from the top. It says <strong>which test</strong>, <strong>what it looked for</strong>, and then it <strong>shows the page</strong> it saw, with <code>years</code> where you expected <code>year</code>. The line number points to your test.</p>
+      <p>That's a regression, caught in a second, on a page nobody had open.</p>
+      <p class="break-note"><strong>Now fix it:</strong> put the <code>?</code> back: <code>{age === 1 ? "year" : "years"}</code>. Save. All three pass.</p>
+    </section>
+
+    <section class="step" id="not" data-kind="Do This" data-title="Test That Something Isn&#x27;t There">
+      <h2>Test That Something Isn't There</h2>
+      <p>Pepper isn't adopted, so Pepper's card should have no badge. But <code>getBy...</code> fails the test if it finds nothing.</p>
+      <div class="goal"><span class="label">Goal</span><p>A test passes because something is missing.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Add this test:</li></ol>
+        <div class="code"><pre>test(&quot;no badge for a pet who is still waiting&quot;, () =&gt; {
+  render(&lt;PetCard name=&quot;Pepper&quot; kind=&quot;Rabbit&quot; age={2} adopted={false} /&gt;);
+  expect(screen.queryByText(&quot;Adopted!&quot;)).not.toBeInTheDocument();
+});</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Four tests pass.</p></div>
+      <div class="tbl"><table><thead><tr><th>Use</th><th>When it finds nothing</th></tr></thead><tbody><tr><td><code>getBy...</code></td><td>The test fails right there. Use it when the thing should be there</td></tr><tr><td><code>queryBy...</code></td><td>It gives back <code>null</code>. Use it with <code>.not</code>, when the thing should be missing</td></tr></tbody></table></div>
+      <details class="show-me"><summary>How do I know the test really works?</summary>
+        <p>Make it fail once. Change <code>adopted={false}</code> to <code>adopted</code>, and save: it fails. Change it back. A test you've never seen fail might be checking nothing.</p>
+      </details>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Year or Years">
+      <h2>Practice: Year or Years</h2>
+      <p>The bug you made on purpose is easy to make by accident. Write the little function that gets it right.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>ageText(age)</code> gives back <code>"1 year old"</code> for 1, and <code>"3 years old"</code> for 3.</p></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;ageText(1)&quot;, &quot;show&quot;: &quot;\&quot;1 year old\&quot;&quot;, &quot;want&quot;: &quot;1 year old&quot;}, {&quot;call&quot;: &quot;ageText(3)&quot;, &quot;show&quot;: &quot;\&quot;3 years old\&quot;&quot;, &quot;want&quot;: &quot;3 years old&quot;}, {&quot;call&quot;: &quot;ageText(0)&quot;, &quot;show&quot;: &quot;\&quot;0 years old\&quot;&quot;, &quot;want&quot;: &quot;0 years old&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off">const ageText = (age) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Use a template literal, with a <code>?</code> inside it: <code>`${age} ${age === 1 ? "year" : "years"} old`</code>. Remember to <code>return</code> it.</p>
+      </details>
+      <p>The page checked your function three ways. That's three tests, with someone else's <code>expect</code>.</p>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Test in Order">
+      <h2>Puzzle: A Test in Order</h2>
+      <p>These lines test that Sprout's card shows Sprout's fee. The imports are already at the top of the file. Put the test in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>test("shows the fee", () =&gt; {</code></li>
+        <li><code>  render(&lt;PetCard name="Sprout" kind="Guinea pig" age={1} fee={40} /&gt;);</code></li>
+        <li><code>  const fee = screen.getByText("Adoption fee: $40.00");</code></li>
+        <li><code>  expect(fee).toBeInTheDocument();</code></li>
+        <li><code>});</code></li>
+      </ol>
+      <details class="show-me"><summary>A hint</summary>
+        <p>You have to draw the card before you can find anything on it, and find the fee before you can check it.</p>
+      </details>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: Test Another Component">
+      <h2>Challenge: Test Another Component</h2>
+      <p>Pick another component that gets everything from props, and test it.</p>
+      <div class="goal"><span class="label">Goal</span><p>A second test file, with at least two passing tests.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li><code>Card</code> is a good one: does it show its <code>title</code> as a heading? Does it show its <code>children</code>?</li>
+          <li><code>Button</code> is another: is it a real button? Does a <code>look</code> add a class? Look up <code>toHaveClass</code>.</li>
+          <li>Make each test fail once, on purpose, to be sure it checks something.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The terminal says <strong>Test Files 2 passed</strong>.</p></div>
+      <details class="show-me"><summary>A hint for <code>children</code></summary>
+        <div class="code"><pre>render(&lt;Card title=&quot;Hours&quot;&gt;&lt;p&gt;Open every day&lt;/p&gt;&lt;/Card&gt;);
+expect(screen.getByText(&quot;Open every day&quot;)).toBeInTheDocument();</pre></div>
+      </details>
+      <details class="show-me"><summary>Why not test <code>App</code>?</summary>
+        <p><code>App</code> loads the pets from Supabase as soon as it's drawn. A test would talk to your real database: slow, and it could change your real rows. Testing the components that get props is faster and safer. There are ways to test <code>App</code> with a pretend Supabase, but that's for another day.</p>
+      </details>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>Happy Paws can check itself now. Every test you write keeps checking, every time you save, for as long as the project lives.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>npm test</code> runs Vitest, and you can stop it with <kbd>q</kbd>.</label></li>
+        <li><label><input type="checkbox"> <code>PetCard.test.jsx</code> has at least four passing tests.</label></li>
+        <li><label><input type="checkbox"> You saw a test fail, read it, and fixed the code.</label></li>
+        <li><label><input type="checkbox"> You can say when to use <code>getBy</code>, and when <code>queryBy</code>.</label></li>
+        <li><label><input type="checkbox"> Your work is committed: <code>git add .</code> and <code>git commit -m "Add tests for PetCard"</code>.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 7 Check-ins</strong>. It's graded on completion: it counts when you hand it in. Hand it in before you leave. If you miss a class, you can still hand it in until Sunday night.</p>
+        <ol>
+          <li>Run your tests once, without watch mode:</li>
+        </ol>
+        <div class="code"><pre>npx vitest run</pre></div>
+        <ol start="2">
+          <li>Copy everything from <code>RUN</code> to the <code>Duration</code> line, and paste it into the Moodle answer box. It should look something like this:</li>
+        </ol>
+        <pre class="out"> RUN  v5.1.2 /Users/ana/codex-level-3/week-2/happy-paws
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:42:10
+   Duration  2.02s</pre>
+      </div>
+      <p><strong>Quick self-check.</strong> Say your answer out loud first, then open it.</p>
+      <details class="show-me"><summary>What's a regression?</summary><p>Something that used to work, and broke because of a change. Tests catch them, because they check the old things every time.</p></details>
+      <details class="show-me"><summary>Why find a button by its role and name, and not its class?</summary><p>It's how people and screen readers find it. Class names change when you restyle, so the test would break for no reason.</p></details>
+      <details class="show-me"><summary>Where does <code>render</code> draw?</summary><p>On a pretend page from jsdom, in memory. Nothing shows on the screen.</p></details>
+      <p><strong>Tomorrow:</strong> tests that click buttons and type in forms, and a pretend function that tells you if it was called.</p>
+      <div class="links">
+        <a class="lk" href="https://testing-library.com/docs/react-testing-library/intro/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">React Testing Library</span><span class="lk-host">testing-library.com</span></span><p class="lk-desc">The official introduction</p></a>
+        <a class="lk" href="https://testing-library.com/docs/queries/about/#priority" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Which query should I use?</span><span class="lk-host">testing-library.com</span></span><p class="lk-desc">The order to try them in, and why</p></a>
+        <a class="lk" href="https://github.com/testing-library/jest-dom#custom-matchers" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">The extra checks</span><span class="lk-host">github.com</span></span><p class="lk-desc">toBeInTheDocument, toHaveValue, toHaveClass and the rest</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
