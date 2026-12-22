@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8, Day 3 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 8 <span aria-hidden="true">&rsaquo;</span> Day 3</p>
+
+  <div class="lesson" data-lesson="w8-d3.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 8, Day 3: Code You Can Explain</h1>
+      <p class="lede">On Demo Day, someone will point at a line of your code and ask what it does. Today you make every file easy to read, and easy to explain. Your app won't do anything new. It'll just be clearer.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how a <strong>linter</strong> finds problems before you run anything</li>
+        <li>what to clean out before anyone reads your code</li>
+        <li>how to change a name safely, with your tests watching</li>
+        <li>how to write a README that someone new can follow</li>
+        <li>how to check that no secret was ever pushed</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>refactoring</strong>: changing how code is written, without changing what it does. Your tests are what let you do it without fear. If they pass before and after, you didn't break anything.</li>
+      </ul>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Which Is Easier to Explain?">
+      <h2>Which Is Easier to Explain?</h2>
+      <p>Both of these lines do the same thing.</p>
+      <div class="code"><pre>const t = d &gt;= w;
+const thirsty = days &gt;= waterEvery;</pre></div>
+      <p><strong>Predict:</strong> someone asks you what the line does. Which one can you explain without looking anywhere else?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">The first one, because it's shorter</button>
+        <button type="button" class="choice">The second one, because the names say what they are</button>
+        <button type="button" class="choice">Neither, without comments</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Good names explain the code for you: a plant is thirsty when the days since watering are at least how often it needs water. The first line needs you to remember what <code>t</code>, <code>d</code> and <code>w</code> were.</p>
+      </div>
+    </section>
+
+    <section class="step" id="lint" data-kind="Do This" data-title="Ask the Linter">
+      <h2>Ask the Linter</h2>
+      <p>A <strong>linter</strong> reads your code without running it, and points out mistakes and leftovers. Your Vite project came with one, called <strong>Oxlint</strong>.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>npm run lint</code> finds 0 warnings and 0 errors.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Run it:</li></ol>
+        <div class="code"><pre>npm run lint</pre></div>
+        <ol start="2"><li>For each problem, open the file and line it names, and fix it. Run it again.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The last lines say:</p>
+        <pre class="out">Found 0 warnings and 0 errors.</pre>
+      </div>
+      <p>Here's what one problem looks like. Yours may be drawn with different lines. Thirsty Plants had a <code>useState</code> import left over from an idea that didn't work out:</p>
+      <pre class="out">  ! eslint(no-unused-vars): Identifier &#x27;useState&#x27; is imported but never
+  used.
+   ,-[src/components/PlantCard.jsx:3:10]
+ 2 | import { daysSince } from &quot;../lib/days.js&quot;;
+ 3 | import { useState } from &quot;react&quot;;
+   :          ^^^^|^^^
+   :              `-- &#x27;useState&#x27; is imported here
+ 4 |
+   `----
+  help: Consider removing this import.
+
+Found 1 warning and 0 errors.</pre>
+      <p>VS Code can show the same problems as you type. Install the <strong>Oxc</strong> extension, and they're underlined in your code.</p>
+    </section>
+
+    <section class="step" id="clean" data-kind="Do This" data-title="Clean Out the Leftovers">
+      <h2>Clean Out the Leftovers</h2>
+      <div class="goal"><span class="label">Goal</span><p>Everything in your repo is something you use, and something you can explain.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Search your <code>src</code> folder for <code>console.log</code>, with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> (Mac: <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>). Delete the ones you used to look at things. Keep the <code>console.error</code> lines in your error checks.</li>
+          <li>Delete code you turned into comments, and don't use anymore. Git remembers it, if you ever need it back.</li>
+          <li>Look for files from the Vite starter that you don't use, like <code>App.css</code>, <code>src/assets/react.svg</code> or <code>public/icons.svg</code>. Search for each name first. If nothing uses it, delete it.</li>
+          <li>In <code>index.html</code>, change the <code>&lt;title&gt;</code> to your app's real name, like <code>Thirsty Plants</code>. It's what the browser tab says.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><code>npm run lint</code>, <code>npx vitest run</code> and <code>npm run build</code> all still pass.</p></div>
+    </section>
+
+    <section class="step" id="rename" data-kind="Do This" data-title="A Name That Says What It Is">
+      <h2>A Name That Says What It Is</h2>
+      <div class="goal"><span class="label">Goal</span><p>Every name in your code says what it holds, or what it does.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Read each file in <code>src</code>. Look for names like <code>data2</code>, <code>x</code>, <code>stuff</code> or <code>handleClick</code> on a page with three buttons.</li>
+          <li>To rename one, click on it and press <kbd>F2</kbd>. Type the new name, and press Enter. VS Code changes it everywhere it's used in that file.</li>
+          <li>Is it a prop? Then it's in other files too. Search for it with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>, and change every one.</li>
+          <li>Run your tests after every rename.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your tests pass, and you can say what every name means.</p></div>
+      <p>Keep the names that follow a pattern, like <code>setPlants</code> for <code>plants</code>, and <code>onAdd</code> for a prop that's a function.</p>
+    </section>
+
+    <section class="step" id="break-it" data-kind="Break It" data-title="Break It on Purpose: Half a Rename">
+      <h2>Break It on Purpose: Half a Rename</h2>
+      <p>The most common rename bug is changing a name in one place, and missing another.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your tests catch a rename you didn't finish.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PlantCard.jsx</code>, change <code>waterEvery</code> to <code>waterEveryDays</code> on line 6 only. Don't change it in the props on line 4. Save.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Three tests fail, and they all point at line 6:</p>
+        <pre class="out"> ❯ src/components/PlantCard.test.jsx (2 tests | 2 failed) 28ms
+   × a plant that&#x27;s past its day needs water 23ms
+   × the name links to the plant&#x27;s page 2ms
+ ❯ src/components/PlantList.test.jsx (4 tests | 1 failed) 125ms
+   × shows every plant 9ms
+
+ReferenceError: waterEveryDays is not defined
+ ❯ PlantCard src/components/PlantCard.jsx:6:27
+      4| function PlantCard({ id, name, waterEvery, lastWatered }) {
+      5|   const days = daysSince(lastWatered);
+      6|   const thirsty = days &gt;= waterEveryDays;
+       |                           ^
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  3 failed | 5 passed (8)</pre>
+      </div>
+      <p>Every test that draws a <code>PlantCard</code> failed, even the one in <code>PlantList.test.jsx</code>. Change it back, and all 8 pass.</p>
+      <p>Without tests, you'd find this bug the next time you opened a page. Maybe on Demo Day.</p>
+    </section>
+
+    <section class="step" id="comments" data-kind="Do This" data-title="Comments That Say Why">
+      <h2>Comments That Say Why</h2>
+      <p>Your code already says <em>what</em> it does. A comment is for what the code can't say: <em>why</em>.</p>
+      <div class="goal"><span class="label">Goal</span><p>The surprising parts of your code have a comment that explains them.</p></div>
+      <div class="code"><pre>// Adds 1 to count.
+count = count + 1;
+
+// The oldest first, so the thirstiest plants are at the top.
+.order(&quot;last_watered&quot;)</pre></div>
+      <p>The first comment says what the line already says. The second says something you couldn't tell from the code.</p>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Find the two or three places in your code that took you longest to get right. Add a comment above each one, that says why it's written that way.</li>
+          <li>Delete comments that only repeat the code.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Every comment you have says something the code doesn't.</p></div>
+    </section>
+
+    <section class="step" id="files" data-kind="Do This" data-title="Can You Explain Every File?">
+      <h2>Can You Explain Every File?</h2>
+      <p>This is what you'll do on Demo Day, so practice it now.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can say what each file in <code>src</code> does, in one sentence.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open each file in <code>src</code>, one at a time. Say out loud what it does, in one sentence.</li>
+          <li>Write each sentence down. They go in your README in the next step.</li>
+          <li>Can't explain a line? Read it again, look it up in the docs, or ask. Don't leave code in your capstone that you don't understand.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You have one sentence for every file, and none of them is "I'm not sure".</p></div>
+    </section>
+
+    <section class="step" id="readme" data-kind="Do This" data-title="The Final README">
+      <h2>The Final README</h2>
+      <p>Your README is the front door of your project. Someone new should be able to use it, run it and understand it, without asking you anything.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your README has every part, and every part is up to date.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Here's the final README for Thirsty Plants. Make yours with the same parts, in the same order:</li></ol>
+        <div class="code"><pre># Thirsty Plants
+
+Thirsty Plants helps me remember which plants need water.
+
+**Live site:** https://your-project.vercel.app
+
+![The My plants page](screenshots/plants.png)
+
+## How to use it
+
+1. Open the site. Your plants are listed, the thirstiest first.
+2. Add a plant: type its name, pick how often it needs water, and
+   click &quot;Add plant&quot;.
+3. Click a plant&#x27;s name to open its page.
+4. Click &quot;I watered it&quot;. It says &quot;Thanks! Saved.&quot;
+5. Go back to your plants. That plant isn&#x27;t thirsty anymore.
+
+## Run it
+
+You need Node v24 or higher, and a Supabase project.
+
+1. Run `schema.sql` in Supabase&#x27;s SQL Editor.
+2. Copy `.env.example` to `.env.local`, and fill in your values.
+3. Run `npm install`, then `npm run dev`.
+4. Run the tests with `npm test`.
+
+## How it&#x27;s built
+
+React, made with Vite, with React Router for the pages. The data is
+in Supabase, in one table called `plants`. The tests use Vitest and
+React Testing Library. The live site is on Vercel.
+
+- `src/pages/PlantsPage.jsx`: loads the plants, and adds new ones
+- `src/pages/PlantPage.jsx`: one plant, and the &quot;I watered it&quot; button
+- `src/pages/NotFoundPage.jsx`: for an address that doesn&#x27;t exist
+- `src/components/PlantList.jsx`: loading, error, empty, or the list
+- `src/components/PlantCard.jsx`: one plant, and if it needs water
+- `src/components/AddPlantForm.jsx`: the form, and its messages
+- `src/components/NavBar.jsx`: the menu
+- `src/lib/supabaseClient.js`: connects to Supabase
+- `src/lib/days.js`: how many days ago a date was
+
+## The plan
+
+Must have:
+
+- A list of my plants, from Supabase (done)
+- A form to add a plant (done)
+- A page for each plant (done)
+- An &quot;I watered it&quot; button that saves (done)
+
+Should have:
+
+- Loading and error messages on every page (done)
+- Only I can change my plants, with a login
+
+Could have:
+
+- A photo of each plant
+- Remove a plant
+
+## Where it&#x27;s at
+
+Working now:
+
+- The whole flow, on the live site
+- 8 tests, for the list, the card, the form and the menu
+
+Not working yet:
+
+- Anyone with the link can add and water plants
+
+Next:
+
+- A login, so only I can change my plants</pre></div>
+        <ol start="2">
+          <li>Take a new picture of your main screen for <code>screenshots</code>, if it changed.</li>
+          <li>Commit and push.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>On GitHub, the README shows the picture, the live link works, and each part is true today.</p></div>
+      <ul>
+        <li><strong>How to use it</strong> is your user flow, written for someone using the site.</li>
+        <li><strong>How it's built</strong> is your sentences from the last step.</li>
+        <li><strong>Not working yet</strong> is honest. It's fine to have things there. It's not fine to hide them.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="secrets" data-kind="Do This" data-title="No Secrets, Ever">
+      <h2>No Secrets, Ever</h2>
+      <p>Your repo is public. A secret key that was <em>ever</em> committed is still in your history, even if you deleted it later.</p>
+      <div class="goal"><span class="label">Goal</span><p>No commit in your history has a secret key.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Search every change you ever committed:</li></ol>
+        <div class="code"><pre>git log -p | grep -i -c -E &quot;sb_secret|service_role&quot;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>It prints:</p>
+        <pre class="out">0</pre>
+      </div>
+      <details class="show-me"><summary>It printed a number bigger than 0</summary>
+        <p>Tell your instructor today. Deleting the line isn't enough, because the history is public. In Supabase, the fix is to make a new secret key and delete the old one, under <strong>Project Settings</strong>, then <strong>API Keys</strong>.</p>
+      </details>
+      <p>Your <strong>publishable</strong> key, the one that starts with <code>sb_publishable_</code>, isn't a secret. It's fine if it's in your history.</p>
+    </section>
+
+    <section class="step" id="review" data-kind="Quiz" data-title="Quick Review">
+      <h2>Quick Review</h2>
+      <p>You rename a prop in two files. Your tests pass, the lint is clean, and the build works. What did your tests just prove?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">The parts they test still work the same as before</button>
+        <button type="button" class="choice">The whole app has no bugs</button>
+        <button type="button" class="choice">Nothing, because you didn't add a test</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>That's refactoring: the code changed, and what it does didn't. Tests only cover what they test, so still click through your flow. But they caught the half rename in seconds.</p>
+      </div>
+      <details class="show-me"><summary>What's the difference between the linter and the tests?</summary><p>The linter reads your code without running it, and finds mistakes and leftovers, like an unused import. Tests run your components, and check what they do.</p></details>
+      <details class="show-me"><summary>Why delete commented-out code?</summary><p>Someone reading it can't tell if it matters. Git keeps every old version, so you never lose it.</p></details>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Refactor It">
+      <h2>Practice: Refactor It</h2>
+      <p>This function works, but nobody can explain it:</p>
+      <div class="code"><pre>const f = (a) =&gt; {
+  let x = 0;
+  for (let i = 0; i &lt; a.length; i++) {
+    if (a[i].daysSince &gt;= a[i].waterEvery) {
+      x = x + 1;
+    }
+  }
+  return x;
+};</pre></div>
+      <div class="goal"><span class="label">Goal</span><p>Write <code>thirstyCount(plants)</code>. It does the same thing, with names that say what they are.</p></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;thirstyCount([])&quot;, &quot;show&quot;: &quot;0&quot;, &quot;want&quot;: 0}, {&quot;call&quot;: &quot;thirstyCount([{ name: \&quot;Fern\&quot;, daysSince: 3, waterEvery: 2 }, { name: \&quot;Cactus\&quot;, daysSince: 3, waterEvery: 14 }])&quot;, &quot;show&quot;: &quot;1&quot;, &quot;want&quot;: 1}, {&quot;call&quot;: &quot;thirstyCount([{ name: \&quot;Fern\&quot;, daysSince: 2, waterEvery: 2 }, { name: \&quot;Basil\&quot;, daysSince: 5, waterEvery: 1 }])&quot;, &quot;show&quot;: &quot;2&quot;, &quot;want&quot;: 2}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">const thirstyCount = (plants) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Keep only the thirsty ones with <code>plants.filter((plant) =&gt; ...)</code>, then count them with <code>.length</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: PlantCard, With a Comment">
+      <h2>Puzzle: PlantCard, With a Comment</h2>
+      <p>Put <code>PlantCard</code> back together. The comment goes right above the line it explains, and the name comes before the message.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>function PlantCard({ id, name, waterEvery, lastWatered }) {</code></li>
+        <li><code>  const days = daysSince(lastWatered);</code></li>
+        <li><code>  // On the day it's due, it's already thirsty.</code></li>
+        <li><code>  const thirsty = days &gt;= waterEvery;</code></li>
+        <li><code>  return (</code></li>
+        <li><code>    &lt;li&gt;</code></li>
+        <li><code>      &lt;Link to={`/plants/${id}`}&gt;{name}&lt;/Link&gt;</code></li>
+        <li><code>      &lt;p&gt;{thirsty ? "Needs water!" : `Watered ${days} days ago`}&lt;/p&gt;</code></li>
+        <li><code>    &lt;/li&gt;</code></li>
+        <li><code>  );</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: One More Should">
+      <h2>Challenge: One More Should</h2>
+      <p>Is your code clean, and your README done? Pick one more <em>should</em> from your plan.</p>
+      <div class="goal"><span class="label">Goal</span><p>One more should works, with a test, and the flow still works too.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make an issue for it first, so you know exactly what done means.</li>
+          <li>Build it. Test it. Walk the whole flow again, on the live site.</li>
+          <li>Close the issue with your commit, and move it to <strong>(done)</strong> in your README.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The should works on the live site, and nothing else broke.</p></div>
+      <p><strong>Stop adding things tomorrow night.</strong> A new feature on the morning of your demo is the most likely thing to break.</p>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Day 3. Your code is clean, your README is done, and you can explain every file.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> <code>npm run lint</code> finds 0 warnings and 0 errors.</label></li>
+        <li><label><input type="checkbox"> There are no leftover <code>console.log</code>s, commented-out code or starter files.</label></li>
+        <li><label><input type="checkbox"> You can say what every file in <code>src</code> does.</label></li>
+        <li><label><input type="checkbox"> Your README has every part, and it's true today.</label></li>
+        <li><label><input type="checkbox"> The secret search prints <code>0</code>.</label></li>
+        <li><label><input type="checkbox"> Your tests and build pass, and it's all pushed.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 8 Check-ins</strong>, and click <strong>Edit submission</strong>. Add <strong>Day 3</strong> under yesterday's answer. Hand it in before you leave. If you miss a class, you can still add it later this week.</p>
+        <ol>
+          <li>Paste the last two lines of <code>npm run lint</code>.</li>
+          <li>Paste your <strong>How it's built</strong> list from your README.</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> tomorrow, you practice your demo, and hand in your capstone.</p>
+      <div class="links">
+        <a class="lk" href="https://oxc.rs/docs/guide/usage/linter.html" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Oxlint</span><span class="lk-host">oxc.rs</span></span><p class="lk-desc">What the linter checks</p></a>
+        <a class="lk" href="https://code.visualstudio.com/docs/editing/refactoring" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Refactoring in VS Code</span><span class="lk-host">code.visualstudio.com</span></span><p class="lk-desc">Rename with F2, and more</p></a>
+        <a class="lk" href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">About READMEs</span><span class="lk-host">docs.github.com</span></span><p class="lk-desc">What goes in one, and why</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

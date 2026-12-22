@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8, Day 4 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 8 <span aria-hidden="true">&rsaquo;</span> Day 4</p>
+
+  <div class="lesson" data-lesson="w8-d4.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 8, Day 4: Practice the Demo</h1>
+      <p class="lede">Tomorrow you show your capstone. Today you practice, out loud, until it's easy. Then you hand it in.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>the order your demo goes in</li>
+        <li>how to trace one value through your app, from the input to the screen</li>
+        <li>how to answer questions about your own code</li>
+        <li>what to do when something goes wrong, live</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>abstraction</strong>: talking about what something does, without every detail of how. "PlantList picks the right ending" is an abstraction. You start your demo at that level, and go into the details only when someone asks.</li>
+      </ul>
+      <p><strong>Stop adding features today.</strong> From now on, only fix things.</p>
+      <p>There are 14 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="What Comes First?">
+      <h2>What Comes First?</h2>
+      <p>You have about five minutes to show your capstone.</p>
+      <p><strong>Predict:</strong> what should you show first?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">Your code, starting with <code>main.jsx</code></button>
+        <button type="button" class="choice">Every feature, as fast as you can</button>
+        <button type="button" class="choice">Who it's for, and the problem it solves</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>If people know the problem, the rest of your demo makes sense. One sentence is enough: "This app helps ___ do ___." Then show it working, and the code after that.</p>
+      </div>
+    </section>
+
+    <section class="step" id="order" data-kind="Do This" data-title="The Order">
+      <h2>The Order</h2>
+      <p>Every capstone demo goes in this order. It's the same order your instructor uses to grade it.</p>
+      <div class="tbl"><table><thead><tr><th></th><th>Show</th><th>Say</th></tr></thead><tbody><tr><td>1</td><td>Your live site</td><td>Who it's for, and the problem: "This app helps ___ do ___."</td></tr><tr><td>2</td><td>Your whole user flow</td><td>What you're doing, one step at a time</td></tr><tr><td>3</td><td>Your components, in VS Code</td><td>What each one does, and which one owns the state</td></tr><tr><td>4</td><td>One value, from start to end</td><td>Where it's typed, where it's kept, where it's saved, where it shows up</td></tr><tr><td>5</td><td>One bad day</td><td>What your app does when it fails, or there's nothing to show</td></tr><tr><td>6</td><td>Your README</td><td>One thing you decided, and why. What you'd build next</td></tr></tbody></table></div>
+      <div class="goal"><span class="label">Goal</span><p>You know what you'll show and say in each part.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>For each of the six parts, decide exactly what you'll click, and which file you'll open.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You can say the six parts from memory, in order.</p></div>
+      <p>After your demo come questions about your code. There's no live coding. The badge interviews already covered that.</p>
+    </section>
+
+    <section class="step" id="notes" data-kind="Do This" data-title="Notes, Not a Script">
+      <h2>Notes, Not a Script</h2>
+      <p>Don't write out what you'll say, word for word. A script makes you sound like you're reading, and if you lose your place, you're stuck. Write short notes instead.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your demo fits on one page of notes.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In <code>~/codex-level-3</code>, make a folder called <code>week-8</code>, and make <code>demo-notes.md</code> in it. It's for you, not for your repo.</li>
+          <li>Write one or two lines for each part. Here are the notes for Thirsty Plants:</li>
+        </ol>
+        <div class="code"><pre>Thirsty Plants: my demo notes
+
+1. Who and why: people who forget to water their plants.
+   &quot;This app helps me remember which plants need water.&quot;
+2. The flow: add Basil (every 2 days). Open Fern. &quot;I watered it&quot;.
+   Back: Fern moved to the end.
+3. The parts: PlantsPage loads, PlantList picks an ending,
+   PlantCard shows one plant. Open src/components.
+4. Trace: the name &quot;Basil&quot; from the form to the screen.
+5. On a bad day: Offline, refresh: the error message.
+6. Next: a login, so only I can change my plants.</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your notes have all six parts, and real names from your app: the item you'll add, the files you'll open.</p></div>
+      <p>Pick your demo data now. "Basil" is easier to follow than "test123".</p>
+    </section>
+
+    <section class="step" id="trace" data-kind="Do This" data-title="Trace One Value">
+      <h2>Trace One Value</h2>
+      <p>This is the part people find hardest, so practice it most. Pick one thing someone types, and follow it all the way to the screen.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can follow one value through input, state, data and screen, and open each file as you go.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Here's the trace for Thirsty Plants:</li>
+        </ol>
+        <pre class="out">1. Input:  I type &quot;Basil&quot; in AddPlantForm&#x27;s input.
+           onChange calls setName, so name is &quot;Basil&quot;.
+2. State:  I click &quot;Add plant&quot;. handleSubmit calls
+           onAdd({ name: &quot;Basil&quot;, water_every: 2 }).
+3. Data:   onAdd is handleAdd in PlantsPage. It inserts the row
+           in Supabase, and gets it back with its id.
+4. Screen: handleAdd calls setPlants([...plants, data]).
+           PlantList draws a new PlantCard for Basil.</pre>
+        <ol start="2">
+          <li>Write the four lines for your own app, in your notes.</li>
+          <li>Say it out loud, and open each file as you get to it. Point at the line.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You can do the whole trace in under a minute, without your notes.</p></div>
+      <details class="show-me"><summary>My app uses an API, and nothing is saved</summary>
+        <p>Trace a search word instead. 1: typed into an input. 2: kept in state. 3: sent to the API in <code>fetch</code>, in a <code>useEffect</code> that runs when it changes. 4: the results go in state, and the list draws them.</p>
+      </details>
+    </section>
+
+    <section class="step" id="questions" data-kind="Do This" data-title="Practice the Questions">
+      <h2>Practice the Questions</h2>
+      <p>The questions after your demo are about <em>your</em> code. Nobody expects you to know everything. They expect you to find things in your code, and explain them.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've answered every practice question out loud, with your code open.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open the <a href="../week-8/project.html#questions">practice questions</a> on the capstone page.</li>
+          <li>For each one, open the file in your app, and answer out loud. Then open the answer for Thirsty Plants, and compare.</li>
+          <li>Any you couldn't answer? Read that code again, or ask now. Better today than tomorrow.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You can answer every question by pointing at your own code.</p></div>
+      <p>It's fine to say "Let me find that," and look. It's also fine to say "I'm not sure, but I think..." and then reason it out. That counts.</p>
+    </section>
+
+    <section class="step" id="break-it" data-kind="Break It" data-title="Break It on Purpose: The Demo Goes Wrong">
+      <h2>Break It on Purpose: The Demo Goes Wrong</h2>
+      <p>Live demos go wrong, even for professionals. What matters is what you do next.</p>
+      <div class="goal"><span class="label">Goal</span><p>You have a plan for each thing that could go wrong.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Practice part 5 of your demo: turn on <strong>Offline</strong> in DevTools, refresh, and explain your error message. Turn it off again.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your error message shows, and you can say which line of code put it there.</p></div>
+      <div class="tbl"><table><thead><tr><th>If this happens</th><th>Do this</th></tr></thead><tbody><tr><td>The live site is blank, or the data won't load</td><td>Your Supabase project may be paused. Open Supabase the day before, and click <strong>Restore</strong> if you see it.</td></tr><tr><td>The internet is slow</td><td>Run it on your computer instead, with <code>npm run dev</code>. Have a terminal open in your project, ready.</td></tr><tr><td>Something breaks in the middle</td><td>Say what you think went wrong, and what you'd check. That's real debugging, and it counts.</td></tr><tr><td>You forget what's next</td><td>Look at your notes. That's what they're for.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="partner" data-kind="Do This" data-title="Practice With a Partner">
+      <h2>Practice With a Partner</h2>
+      <p>In your breakout room, take turns. Share your screen, the same way you will tomorrow.</p>
+      <div class="goal"><span class="label">Goal</span><p>You've done your whole demo once for someone else, and answered their questions.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>One person does their whole demo. The other one times it, and stays quiet until the end.</li>
+          <li>The listener asks two questions from the <a href="../week-8/project.html#questions">practice questions</a>.</li>
+          <li>The listener says one thing that was clear, and one thing that was confusing.</li>
+          <li>Swap.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your demo took about five minutes, and you fixed the part that was confusing.</p></div>
+    </section>
+
+    <section class="step" id="screen" data-kind="Do This" data-title="Ready to Share Your Screen">
+      <h2>Ready to Share Your Screen</h2>
+      <div class="goal"><span class="label">Goal</span><p>Everyone watching can read your screen, and nothing gets in the way.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make the text bigger in VS Code: <kbd>Ctrl</kbd> + <kbd>=</kbd> (Mac: <kbd>Cmd</kbd> + <kbd>=</kbd>) two or three times. Do the same in the browser.</li>
+          <li>Close tabs and apps you don't need. Turn on <strong>Do Not Disturb</strong>, so no messages pop up.</li>
+          <li>Open these, and leave them open: your live site, your repo on GitHub, VS Code with your project, and a terminal in your project.</li>
+          <li>Close <code>.env.local</code> if it's open in VS Code. You don't need to show it.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your partner can read your code easily, on the screen you share.</p></div>
+    </section>
+
+    <section class="step" id="hand-in" data-kind="Hand In" data-title="Hand In Your Capstone">
+      <h2>Hand In Your Capstone</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your capstone is handed in, and you have a time to show it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Go through <a href="../week-8/project.html#done">What Counts as Done</a> on the capstone page, one line at a time.</li>
+          <li>Hand it in, the way the capstone page's <a href="../week-8/project.html#hand-in">Hand In</a> step says.</li>
+          <li>In Moodle, open <strong>Capstone presentation: pick your time</strong>, and pick a time.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Moodle shows your capstone as submitted, and your time is picked.</p></div>
+      <p>After you hand it in, only fix things. Don't add anything new.</p>
+    </section>
+
+    <section class="step" id="review" data-kind="Quiz" data-title="Quick Review">
+      <h2>Quick Review</h2>
+      <p>Someone asks "Where does your list's state live?" What's the best answer?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">"In React."</button>
+        <button type="button" class="choice">You open <code>PlantsPage.jsx</code>, point at <code>useState</code>, and say why the page owns it</button>
+        <button type="button" class="choice">"In Supabase."</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Show, then explain. The page owns <code>plants</code> because it loads them and adds to them. <code>PlantList</code> and <code>PlantCard</code> only show them, so they get them as props. Supabase keeps the rows, but the state is the copy React draws from.</p>
+      </div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Will It Fit?">
+      <h2>Practice: Will It Fit?</h2>
+      <p>Your notes have a guess at how long each part takes. Add them up.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>demoMinutes(parts)</code> gives back the total minutes of all the parts.</p></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;demoMinutes([])&quot;, &quot;show&quot;: &quot;0&quot;, &quot;want&quot;: 0}, {&quot;call&quot;: &quot;demoMinutes([{ name: \&quot;Who and why\&quot;, minutes: 0.5 }, { name: \&quot;The flow\&quot;, minutes: 1.5 }])&quot;, &quot;show&quot;: &quot;2&quot;, &quot;want&quot;: 2}, {&quot;call&quot;: &quot;demoMinutes([{ name: \&quot;Who and why\&quot;, minutes: 0.5 }, { name: \&quot;The flow\&quot;, minutes: 1.5 }, { name: \&quot;The parts\&quot;, minutes: 1 }, { name: \&quot;Trace\&quot;, minutes: 1 }, { name: \&quot;Bad day\&quot;, minutes: 0.5 }, { name: \&quot;Next\&quot;, minutes: 0.5 }])&quot;, &quot;show&quot;: &quot;5&quot;, &quot;want&quot;: 5}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">const demoMinutes = (parts) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p><code>parts.reduce((total, part) =&gt; total + part.minutes, 0)</code>. The <code>0</code> is where the total starts, so an empty list gives back <code>0</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: The Demo Order">
+      <h2>Puzzle: The Demo Order</h2>
+      <p>Put the six parts of a capstone demo in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>Who it's for, and the problem it solves</code></li>
+        <li><code>The whole user flow, on the live site</code></li>
+        <li><code>The components, in VS Code</code></li>
+        <li><code>One value, from the input to the screen</code></li>
+        <li><code>What happens on a bad day</code></li>
+        <li><code>One decision, and what's next</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Day 4. You've practiced, your capstone is handed in, and you know when you're showing it.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> You have demo notes with all six parts.</label></li>
+        <li><label><input type="checkbox"> You can trace one value through your app, without your notes.</label></li>
+        <li><label><input type="checkbox"> You've done your demo for a partner, and answered two questions.</label></li>
+        <li><label><input type="checkbox"> Your capstone is handed in, in Moodle.</label></li>
+        <li><label><input type="checkbox"> Your presentation time is picked.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 8 Check-ins</strong>, and click <strong>Edit submission</strong>. Add <strong>Day 4</strong> under yesterday's answer. Hand it in before you leave. If you miss a class, you can still add it later this week.</p>
+        <ol>
+          <li>Write your one sentence: "This app helps ___ do ___."</li>
+          <li>Write the time you picked for your presentation.</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> tomorrow is Demo Day. Open Supabase tonight, so your project is awake.</p>
+      <div class="links">
+        <a class="lk" href="https://react.dev/learn/thinking-in-react" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Thinking in React</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Components, state, and who owns it</p></a>
+        <a class="lk" href="https://react.dev/learn/sharing-state-between-components" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Sharing state</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Why a parent owns the state</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

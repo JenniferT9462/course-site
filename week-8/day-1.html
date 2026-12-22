@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8, Day 1 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 8 <span aria-hidden="true">&rsaquo;</span> Day 1</p>
+
+  <div class="lesson" data-lesson="w8-d1.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 8, Day 1: Feedback and the Four Endings</h1>
+      <p class="lede">This is the last week. Your capstone works when everything goes right. Today you make it work when things go wrong: when it's slow, when it fails, and when there's nothing to show yet.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>how to turn feedback into a to-do list, with GitHub Issues</li>
+        <li>the four endings every screen with data needs</li>
+        <li>how to move those endings into one small component</li>
+        <li>how to test them all, without a database</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>edge case</strong>: a case at the edge of normal. A list with zero rows, a network that's down, a name that's very long. Most bugs live at the edges, because that's where nobody looked.</li>
+      </ul>
+      <p>Keep working in your capstone's folder, in <code>~/codex-level-3/week-7/</code>. There's nothing new to set up this week.</p>
+      <p>There are 13 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="What Shows While It Loads?">
+      <h2>What Shows While It Loads?</h2>
+      <p>When the plants page opens, <code>plants</code> starts as <code>[]</code>, and <code>loading</code> is <code>true</code>. Here's a list that checks for an empty list first:</p>
+      <div class="code"><pre>if (plants.length === 0) {
+  return &lt;p&gt;No plants yet. Add your first one!&lt;/p&gt;;
+}
+if (loading) {
+  return &lt;p&gt;Loading your plants...&lt;/p&gt;;
+}</pre></div>
+      <p><strong>Predict:</strong> what does someone see for the first second?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Loading your plants...</button>
+        <button type="button" class="choice">No plants yet. Add your first one!</button>
+        <button type="button" class="choice">Nothing at all</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The list is empty while it loads, so the first <code>if</code> wins. For a second, the page says you have no plants, and then they appear. The order of the checks matters. You'll see it in a test today.</p>
+      </div>
+    </section>
+
+    <section class="step" id="issues" data-kind="Do This" data-title="Feedback Becomes Issues">
+      <h2>Feedback Becomes Issues</h2>
+      <p>Your Week 7 Project has feedback in Moodle. Don't keep it in your head. Put each fix where you'll see it, next to your code.</p>
+      <div class="goal"><span class="label">Goal</span><p>Every fix you need is a GitHub Issue on your capstone's repo.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In Moodle, open <strong>Week 7 Project: Capstone Checkpoint</strong>, and read the feedback.</li>
+          <li>On GitHub, open your capstone's repo, and click the <strong>Issues</strong> tab.</li>
+          <li>Click <strong>New issue</strong>. Give it a short title that says what's wrong, like <strong>The plant page goes blank for a wrong id</strong>. In the box below, say how to see the problem. Click <strong>Create</strong>.</li>
+          <li>Make one issue for each fix. Add one for anything that broke when you walked your flow, and one for each must that isn't done.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your <strong>Issues</strong> tab lists every fix. Each one has a number, like <strong>#1</strong>.</p></div>
+      <details class="show-me"><summary>I don't see an Issues tab</summary>
+        <p>Click <strong>Settings</strong> on your repo. Under <strong>Features</strong>, check <strong>Issues</strong>.</p>
+      </details>
+      <p>No feedback yet, or no fixes? Make an issue for each of today's four endings that your app is missing. You'll find out in the next step.</p>
+    </section>
+
+    <section class="step" id="endings" data-kind="Do This" data-title="The Four Endings">
+      <h2>The Four Endings</h2>
+      <p>Every time your app asks for data, it ends one of four ways. Each one needs something on the screen.</p>
+      <div class="tbl"><table><thead><tr><th>Ending</th><th>When</th><th>Thirsty Plants shows</th></tr></thead><tbody><tr><td>Loading</td><td>The answer isn't back yet</td><td>Loading your plants...</td></tr><tr><td>Error</td><td>The request failed</td><td>Sorry, your plants didn't load.</td></tr><tr><td>Empty</td><td>It worked, but there's nothing</td><td>No plants yet. Add your first one!</td></tr><tr><td>Success</td><td>It worked, and there's data</td><td>The list of plants</td></tr></tbody></table></div>
+      <div class="goal"><span class="label">Goal</span><p>You know which endings each screen in your flow is missing.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open DevTools, then the <strong>Network</strong> tab. Set it to <strong>Slow 4G</strong>, and open each screen in your flow. Do you see a loading message?</li>
+          <li>Set it to <strong>Offline</strong>, and refresh each screen. Do you see an error message, or a blank page?</li>
+          <li>Set it back to <strong>No throttling</strong>.</li>
+          <li>Look at your code for each list. What would it show with zero rows?</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You've made an issue for each missing ending.</p></div>
+      <p>The empty ending is the hardest to see in the browser, because you'd have to delete all your data. That's what tests are for. You'll test it in a few steps.</p>
+    </section>
+
+    <section class="step" id="list" data-kind="Do This" data-title="One Component for the Endings">
+      <h2>One Component for the Endings</h2>
+      <p>Right now, <code>PlantsPage</code> loads the plants and also decides what to show. Split the jobs. The page loads. A new <code>PlantList</code> shows.</p>
+      <div class="goal"><span class="label">Goal</span><p>A list component that gets everything from props, and shows the right ending.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>src/components/PlantList.jsx</code>:</li></ol>
+        <div class="code"><pre>import PlantCard from &quot;./PlantCard.jsx&quot;;
+
+function PlantList({ plants, loading, error }) {
+  if (loading) {
+    return &lt;p&gt;Loading your plants...&lt;/p&gt;;
+  }
+  if (error) {
+    return &lt;p role=&quot;alert&quot;&gt;{error}&lt;/p&gt;;
+  }
+  if (plants.length === 0) {
+    return &lt;p&gt;No plants yet. Add your first one!&lt;/p&gt;;
+  }
+  return (
+    &lt;ul&gt;
+      {plants.map((plant) =&gt; (
+        &lt;PlantCard
+          key={plant.id}
+          id={plant.id}
+          name={plant.name}
+          waterEvery={plant.water_every}
+          lastWatered={plant.last_watered}
+        /&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+
+export default PlantList;</pre></div>
+        <ol start="2"><li>In <code>PlantsPage.jsx</code>, import <code>PlantList</code> instead of <code>PlantCard</code>. Delete the three messages and the <code>&lt;ul&gt;</code>, and use <code>PlantList</code> in their place:</li></ol>
+        <div class="code"><pre>      &lt;h1&gt;My plants&lt;/h1&gt;
+      &lt;AddPlantForm onAdd={handleAdd} /&gt;
+      &lt;PlantList plants={plants} loading={loading} error={loadError} /&gt;</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The page looks the same as before. On <strong>Slow 4G</strong>, you still see the loading message. <strong>Offline</strong>, you still see the error.</p></div>
+      <ul>
+        <li>Each <code>if</code> ends with a <code>return</code>, so only one ending is ever drawn. It's called an <strong>early return</strong>. The <code>if</code>s don't need <code>&amp;&amp;</code> and <code>!loading</code>, because by the time React gets to the empty check, it already knows it isn't loading and didn't fail.</li>
+        <li>The order is loading, error, empty, success. You saw why in the Predict.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="tests" data-kind="Do This" data-title="Test All Four">
+      <h2>Test All Four</h2>
+      <div class="goal"><span class="label">Goal</span><p>One test for each ending, with no database.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>src/components/PlantList.test.jsx</code>:</li></ol>
+        <div class="code"><pre>import { render, screen } from &quot;@testing-library/react&quot;;
+import { MemoryRouter } from &quot;react-router&quot;;
+import PlantList from &quot;./PlantList.jsx&quot;;
+
+const now = new Date().toISOString();
+
+test(&quot;says when it&#x27;s loading&quot;, () =&gt; {
+  render(&lt;PlantList plants={[]} loading={true} error={null} /&gt;);
+  expect(screen.getByText(&quot;Loading your plants...&quot;)).toBeInTheDocument();
+});
+
+test(&quot;says when it fails&quot;, () =&gt; {
+  render(&lt;PlantList plants={[]} loading={false} error=&quot;It broke.&quot; /&gt;);
+  expect(screen.getByRole(&quot;alert&quot;)).toHaveTextContent(&quot;It broke.&quot;);
+});
+
+test(&quot;says when there are no plants&quot;, () =&gt; {
+  render(&lt;PlantList plants={[]} loading={false} error={null} /&gt;);
+  const empty = screen.getByText(&quot;No plants yet. Add your first one!&quot;);
+  expect(empty).toBeInTheDocument();
+});
+
+test(&quot;shows every plant&quot;, () =&gt; {
+  const plants = [
+    { id: 1, name: &quot;Fern&quot;, water_every: 7, last_watered: now },
+    { id: 2, name: &quot;Cactus&quot;, water_every: 14, last_watered: now },
+  ];
+  render(
+    &lt;MemoryRouter&gt;
+      &lt;PlantList plants={plants} loading={false} error={null} /&gt;
+    &lt;/MemoryRouter&gt;
+  );
+  expect(screen.getAllByRole(&quot;listitem&quot;)).toHaveLength(2);
+});</pre></div>
+        <ol start="2"><li>Run <code>npm test</code>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p><strong>Tests 8 passed</strong>: your four new ones, and the four from last week.</p></div>
+      <ul>
+        <li>Only the last test needs <code>MemoryRouter</code>, because only the last test draws <code>PlantCard</code>s, which have links.</li>
+        <li><code>getAllByRole</code> finds every match, and gives back a list. <code>toHaveLength(2)</code> checks how many there are.</li>
+        <li>Because <code>PlantList</code> gets everything from props, a test can give it any ending it wants. That's why the page loads, and the list only shows.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="break-it" data-kind="Break It" data-title="Break It on Purpose: Empty Goes First">
+      <h2>Break It on Purpose: Empty Goes First</h2>
+      <div class="goal"><span class="label">Goal</span><p>A test catches the bug from the Predict.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>In <code>PlantList.jsx</code>, move the whole <code>if (plants.length === 0)</code> check up, so it's the first one. Save. Your tests run again.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>Two tests fail. The page it printed says <strong>No plants yet</strong>, when it should say <strong>Loading</strong>:</p>
+        <pre class="out"> ❯ src/components/PlantList.test.jsx (4 tests | 2 failed) 140ms
+   × says when it&#x27;s loading 28ms
+   × says when it fails 89ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/PlantList.test.jsx &gt; says when it&#x27;s loading
+TestingLibraryElementError: Unable to find an element with the text:
+Loading your plants....
+
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;p&gt;
+      No plants yet. Add your first one!
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</pre>
+      </div>
+      <p>The error test fails too, for the same reason: while there's an error, the list is also empty. Move the check back to third. All 8 pass again.</p>
+      <p>In the browser, this bug only shows for a second. A test catches it every time.</p>
+    </section>
+
+    <section class="step" id="yours" data-kind="Do This" data-title="Your Own Endings">
+      <h2>Your Own Endings</h2>
+      <div class="goal"><span class="label">Goal</span><p>Every screen in your flow has all four endings, and your main list has tests for them.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Make a list component like <code>PlantList</code> for your own main list, and test its four endings.</li>
+          <li>On a page that shows one thing, like a plant's page, the empty ending means <strong>not found</strong>. Try a wrong id in the address, like you did on Friday.</li>
+          <li>Does your app search an API? Empty means <strong>no results</strong>. Search for a word like <code>zzzz</code>, and say something kind, like <strong>No shows found. Try another word.</strong></li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>No screen in your flow is ever blank, or wrong for a second, on <strong>Slow 4G</strong> or <strong>Offline</strong>.</p></div>
+    </section>
+
+    <section class="step" id="close" data-kind="Do This" data-title="Close Your Issues">
+      <h2>Close Your Issues</h2>
+      <p>Work through your issues, one at a time. When one is fixed, the commit can close it for you.</p>
+      <div class="goal"><span class="label">Goal</span><p>A commit message closes an issue on GitHub.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Fix one issue. Check it in the browser. Then commit, with <code>Fixes</code> and the issue's number in the message:</li></ol>
+        <div class="code"><pre>git add .
+git commit -m &quot;Show all four endings on the plants page. Fixes #1&quot;
+git push</pre></div>
+        <ol start="2"><li>Open the <strong>Issues</strong> tab on GitHub.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Issue #1 is closed, and it links to your commit.</p></div>
+      <p>GitHub reads <code>Fixes #1</code>, <code>Closes #1</code> or <code>Resolves #1</code>, when the commit is pushed to <code>main</code>. Real teams work this way: every change says which problem it fixed.</p>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Which Ending?">
+      <h2>Practice: Which Ending?</h2>
+      <p>Write the rule from today as a plain function, with the checks in the right order.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>endingFor(loading, error, items)</code> gives back <code>"loading"</code>, <code>"error"</code>, <code>"empty"</code> or <code>"success"</code>.</p></div>
+      <div class="tbl"><table><thead><tr><th>You call</th><th>Gives back</th></tr></thead><tbody><tr><td><code>endingFor(true, null, [])</code></td><td><code>"loading"</code></td></tr><tr><td><code>endingFor(false, "Oops", [])</code></td><td><code>"error"</code></td></tr><tr><td><code>endingFor(false, null, [])</code></td><td><code>"empty"</code></td></tr><tr><td><code>endingFor(false, null, ["Fern"])</code></td><td><code>"success"</code></td></tr></tbody></table></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;endingFor(true, null, [])&quot;, &quot;show&quot;: &quot;\&quot;loading\&quot;&quot;, &quot;want&quot;: &quot;loading&quot;}, {&quot;call&quot;: &quot;endingFor(false, \&quot;Oops\&quot;, [])&quot;, &quot;show&quot;: &quot;\&quot;error\&quot;&quot;, &quot;want&quot;: &quot;error&quot;}, {&quot;call&quot;: &quot;endingFor(false, null, [])&quot;, &quot;show&quot;: &quot;\&quot;empty\&quot;&quot;, &quot;want&quot;: &quot;empty&quot;}, {&quot;call&quot;: &quot;endingFor(false, null, [\&quot;Fern\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;success\&quot;&quot;, &quot;want&quot;: &quot;success&quot;}, {&quot;call&quot;: &quot;endingFor(true, null, [\&quot;Fern\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;loading\&quot;&quot;, &quot;want&quot;: &quot;loading&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">const endingFor = (loading, error, items) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>Three <code>if</code>s, each with a <code>return</code>, in the same order as <code>PlantList</code>. Then one last <code>return "success";</code>.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Search With Four Endings">
+      <h2>Puzzle: A Search With Four Endings</h2>
+      <p>This component is from an app that searches TV shows. Put its lines in order. Remember what you found in Break It.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>function ShowList({ shows, loading, error }) {</code></li>
+        <li><code>  if (loading) {</code></li>
+        <li><code>    return &lt;p&gt;Looking for shows...&lt;/p&gt;;</code></li>
+        <li><code>  }</code></li>
+        <li><code>  if (error) {</code></li>
+        <li><code>    return &lt;p role="alert"&gt;{error}&lt;/p&gt;;</code></li>
+        <li><code>  }</code></li>
+        <li><code>  if (shows.length === 0) {</code></li>
+        <li><code>    return &lt;p&gt;No shows found. Try another word.&lt;/p&gt;;</code></li>
+        <li><code>  }</code></li>
+        <li><code>  return &lt;p&gt;Found {shows.length} shows.&lt;/p&gt;;</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: A Very Long Name">
+      <h2>Challenge: A Very Long Name</h2>
+      <p>Here's another edge case. What happens when someone types a name that's much longer than you planned for?</p>
+      <div class="goal"><span class="label">Goal</span><p>A 60-letter name doesn't break your layout, on a laptop or a phone.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Add an item with a very long name, with no spaces, like <code>Supercalifragilisticexpialidociousplantwithaverylongname</code>.</li>
+          <li>Look at it at 375 pixels wide, in the device toolbar.</li>
+          <li>If it runs off the side, add <code>overflow-wrap: anywhere;</code> to the style for the name. If you use Tailwind, the class is <code>wrap-anywhere</code>.</li>
+          <li>Is it too long to be a real name? Add a rule to your form, like <strong>Names can be up to 40 letters.</strong>, and test it, like the empty-name test.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Nothing goes off the side of the screen. Then delete the long item.</p></div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Day 1. Your capstone now works on a bad day, as well as a good one.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> Every fix from your feedback is a GitHub Issue.</label></li>
+        <li><label><input type="checkbox"> Every screen in your flow shows loading, error, empty and success.</label></li>
+        <li><label><input type="checkbox"> Your main list has a test for each of its four endings, and they pass.</label></li>
+        <li><label><input type="checkbox"> At least one issue is closed by a commit, and it's pushed.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 8 Check-ins</strong>. It shows your instructor how your capstone is going. Hand it in before you leave. If you miss a class, you can still hand it in later this week.</p>
+        <ol>
+          <li>Run <code>npx vitest run</code>, and paste everything from <code>RUN</code> to the <code>Duration</code> line.</li>
+          <li>Paste the link to one issue you closed today.</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> tomorrow, your capstone goes online, at an address anyone can open.</p>
+      <div class="links">
+        <a class="lk" href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/quickstart" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">GitHub Issues</span><span class="lk-host">docs.github.com</span></span><p class="lk-desc">Make, label and close issues</p></a>
+        <a class="lk" href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Closing issues with keywords</span><span class="lk-host">docs.github.com</span></span><p class="lk-desc">Fixes, Closes and Resolves</p></a>
+        <a class="lk" href="https://react.dev/learn/conditional-rendering" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Conditional rendering</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Early returns, &amp;&amp; and ?</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

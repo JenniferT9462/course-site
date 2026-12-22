@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8, Day 2 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 8 <span aria-hidden="true">&rsaquo;</span> Day 2</p>
+
+  <div class="lesson" data-lesson="w8-d2.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 8, Day 2: Put It Online</h1>
+      <p class="lede">So far, your capstone only runs on your computer. Today it gets a real address that anyone can open, on a laptop or a phone. And every time you push, it updates by itself.</p>
+      <p><strong>Today you'll learn:</strong></p>
+      <ul>
+        <li>what <code>npm run build</code> makes, and how to try it first</li>
+        <li>how to put a Vite app on <strong>Vercel</strong>, straight from GitHub</li>
+        <li>how the live site gets your <code>VITE_</code> values, without putting them on GitHub</li>
+        <li>why refreshing a page can give a 404, and the one file that fixes it</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>build time</strong> and <strong>run time</strong>. Build time is when <code>npm run build</code> turns your code into the files in <code>dist</code>. Run time is when someone opens the site. Your <code>VITE_</code> values are written into the files at build time. So the computer that builds your site needs them, before it builds.</li>
+      </ul>
+      <p>Vercel's free <strong>Hobby</strong> plan is all you need. You sign in with GitHub, so there's no new password.</p>
+      <p>There are 15 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Does the Live Site Get Your Keys?">
+      <h2>Does the Live Site Get Your Keys?</h2>
+      <p>Vercel builds your site from your GitHub repo. Your Supabase address and key are in <code>.env.local</code>, on your computer.</p>
+      <p><strong>Predict:</strong> when Vercel builds your site, does it have them?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Yes, it copies them from your computer</button>
+        <button type="button" class="choice">No, because <code>.env.local</code> isn't on GitHub</button>
+        <button type="button" class="choice">Yes, Supabase sends them to Vercel</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Vercel only sees what's on GitHub, and you kept <code>.env.local</code> off GitHub on purpose. You'll type the values into Vercel yourself. First, you'll see what happens when you forget.</p>
+      </div>
+    </section>
+
+    <section class="step" id="build" data-kind="Do This" data-title="Build It Yourself First">
+      <h2>Build It Yourself First</h2>
+      <p>Vercel runs <code>npm run build</code>. If it fails on your computer, it fails there too. Find out now.</p>
+      <div class="goal"><span class="label">Goal</span><p>The built site works on your computer.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Build it, and open the built files:</li></ol>
+        <div class="code"><pre>npm run build
+npm run preview</pre></div>
+        <ol start="2"><li>Open the address it shows, <code>http://localhost:4173</code>. Do your whole flow.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>The build says <strong>built in</strong>, with no errors. The flow works at <code>localhost:4173</code>. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop it.</p></div>
+      <p><code>npm run dev</code> is for building: it updates as you type. <code>npm run preview</code> shows the finished files in <code>dist</code>, the same files Vercel will put online.</p>
+      <p>Push everything, so GitHub has your newest code.</p>
+    </section>
+
+    <section class="step" id="import" data-kind="Do This" data-title="Your Repo on Vercel">
+      <h2>Your Repo on Vercel</h2>
+      <div class="goal"><span class="label">Goal</span><p>Vercel builds your site from GitHub, and gives it an address.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Go to <a href="https://vercel.com/signup" target="_blank" rel="noopener">vercel.com/signup</a>. Pick <strong>Hobby</strong>, type your name, and click <strong>Continue with GitHub</strong>.</li>
+          <li>On your Vercel dashboard, start a <strong>New Project</strong>. Under <strong>Import Git Repository</strong>, find your capstone's repo, and click <strong>Import</strong>. If you don't see it, click the link to change which repos Vercel can see, and pick it.</li>
+          <li>Vercel finds Vite by itself: <strong>Framework Preset</strong> says <strong>Vite</strong>. Leave everything else as it is.</li>
+          <li>Don't open <strong>Environment Variables</strong> yet. Click <strong>Deploy</strong>.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>After a minute, Vercel says it's done, and shows a picture of your site. Click it to open your live site. Its address ends in <code>.vercel.app</code>.</p></div>
+    </section>
+
+    <section class="step" id="break-keys" data-kind="Break It" data-title="Break It on Purpose: No Keys">
+      <h2>Break It on Purpose: No Keys</h2>
+      <p>You just did it. If your app uses Supabase, your live site is blank.</p>
+      <div class="goal"><span class="label">Goal</span><p>You can tell a missing value from other problems.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>On your live site, open DevTools, then the <strong>Console</strong>.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span>
+        <p>The page is blank, and the console says:</p>
+        <pre class="out">Uncaught Error: supabaseUrl is required.</pre>
+      </div>
+      <p>At build time, <code>import.meta.env.VITE_SUPABASE_URL</code> was <code>undefined</code>, because Vercel had no <code>.env.local</code>. So <code>createClient</code> stopped the whole app.</p>
+      <details class="show-me"><summary>My live site works already</summary>
+        <p>Does your app use an API with no key, and no Supabase? Then there's nothing to add. Skip the next step.</p>
+      </details>
+    </section>
+
+    <section class="step" id="env" data-kind="Do This" data-title="Give Vercel Your Values">
+      <h2>Give Vercel Your Values</h2>
+      <div class="goal"><span class="label">Goal</span><p>The live site connects to your Supabase project.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>In VS Code, open <code>.env.local</code>.</li>
+          <li>In Vercel, open your project. Click <strong>Settings</strong>, then <strong>Environment Variables</strong>.</li>
+          <li>Add <code>VITE_SUPABASE_URL</code> as the name, and paste its value from <code>.env.local</code>. Add <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> the same way. Check that the names are exactly the same as in <code>.env.local</code>. Click <strong>Save</strong>.</li>
+          <li>New values only go into a new build. Click <strong>Deployments</strong>, then the <strong>...</strong> menu next to the top one, then <strong>Redeploy</strong>, and <strong>Redeploy</strong> again.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>When it's done, open your live site. Your data is there. Do your whole flow on it. A change you make on the live site shows up on <code>localhost</code> too, because they share one database.</p></div>
+      <p>Your publishable key is fine to put in Vercel. It ends up in your site's code anyway, where anyone can see it, and your policies decide what it can do. Never put a <strong>secret</strong> key there.</p>
+    </section>
+
+    <section class="step" id="break-404" data-kind="Break It" data-title="Break It on Purpose: Refresh">
+      <h2>Break It on Purpose: Refresh</h2>
+      <div class="goal"><span class="label">Goal</span><p>You know why a page that works can give a 404.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>On your live site, click your way to a page that isn't the home page, like a plant's page.</li>
+          <li>Refresh.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Vercel's own 404 page: <strong>404: NOT_FOUND</strong>. It's not your not-found page.</p></div>
+      <p>Your app has only one real page, <code>index.html</code>. When you click a link, React Router changes the address without asking for a new page. But a refresh asks Vercel for a file called <code>plants/1</code>, and there isn't one.</p>
+      <p><code>npm run preview</code> didn't have this problem, because Vite sends <code>index.html</code> for every address. Vercel needs to be told.</p>
+    </section>
+
+    <section class="step" id="rewrite" data-kind="Do This" data-title="Every Address Gets the App">
+      <h2>Every Address Gets the App</h2>
+      <div class="goal"><span class="label">Goal</span><p>Every address on your live site opens your app, and React Router decides what to show.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make <code>vercel.json</code> in the top folder of your project, next to <code>package.json</code>:</li></ol>
+        <div class="code"><pre>{
+  &quot;$schema&quot;: &quot;https://openapi.vercel.sh/vercel.json&quot;,
+  &quot;rewrites&quot;: [
+    { &quot;source&quot;: &quot;/(.*)&quot;, &quot;destination&quot;: &quot;/index.html&quot; }
+  ]
+}</pre></div>
+        <ol start="2"><li>Commit and push. That's all:</li></ol>
+        <div class="code"><pre>git add vercel.json
+git commit -m &quot;Every address opens the app&quot;
+git push</pre></div>
+        <ol start="3"><li>In Vercel, click <strong>Deployments</strong>. A new one started by itself.</li></ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>When it's done, refresh a plant's page on your live site: it works. Type a wrong address, like <code>/nope</code>: you see <strong>your</strong> not-found page now.</p></div>
+      <ul>
+        <li>A <strong>rewrite</strong> sends a different file, but keeps the address. <code>/(.*)</code> means any address at all. Your files in <code>assets</code> still load, because Vercel sends a file that's really there before it rewrites.</li>
+        <li>From now on, every push to <code>main</code> updates your live site. You don't need to open Vercel again.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="stranger" data-kind="Do This" data-title="Open It Like a Stranger">
+      <h2>Open It Like a Stranger</h2>
+      <div class="goal"><span class="label">Goal</span><p>Your live site works for someone who isn't you.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open your live site in a private window, where you're not logged in to anything.</li>
+          <li>Open it on your phone, if you have one.</li>
+          <li>Paste your link in the class chat. Open two classmates' links, and try their flows. Tell them one thing that works well, and one thing that didn't.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your whole flow works in the private window, and someone else could do it without help.</p></div>
+      <details class="show-me"><summary>It works for me, but not for a classmate</summary>
+        <p>Is your Supabase project paused? A free project pauses after about a week with nobody using it, and the site stops loading. Open Supabase, and click <strong>Restore</strong> if you see it. If you have a login, did you give them the instructor login, or ask them to try only the parts that don't need it?</p>
+      </details>
+    </section>
+
+    <section class="step" id="links" data-kind="Do This" data-title="Put the Address Everywhere">
+      <h2>Put the Address Everywhere</h2>
+      <div class="goal"><span class="label">Goal</span><p>Anyone who finds your repo can find your live site in one click.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Near the top of <code>README.md</code>, under your idea, add your address:</li>
+        </ol>
+        <div class="code"><pre>**Live site:** https://your-project.vercel.app</pre></div>
+        <ol start="2">
+          <li>On your repo's page on GitHub, click the gear next to <strong>About</strong>. Paste your address into <strong>Website</strong>, and click <strong>Save changes</strong>.</li>
+          <li>Commit and push the README.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your repo's front page shows the address on the right, and in the README. Both links open your live site.</p></div>
+    </section>
+
+    <section class="step" id="review" data-kind="Quiz" data-title="Quick Review">
+      <h2>Quick Review</h2>
+      <p>You change <code>VITE_SUPABASE_URL</code> in Vercel's <strong>Environment Variables</strong>, and click <strong>Save</strong>. The live site still uses the old one. Why?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">Vercel takes an hour to save</button>
+        <button type="button" class="choice">The browser saved the old one</button>
+        <button type="button" class="choice">The value is written in at build time, so it needs a new build</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The live site is the files from the last build, and the old value is written in them. Redeploy, or push a commit, to build again.</p>
+      </div>
+      <details class="show-me"><summary>What does <code>npm run preview</code> show?</summary><p>The finished files in <code>dist</code>, the ones <code>npm run build</code> made. It's the closest you can get to the live site, on your computer.</p></details>
+      <details class="show-me"><summary>Why does <code>vercel.json</code> fix the 404?</summary><p>It sends <code>index.html</code> for every address. Then React Router reads the address, and shows the right page.</p></details>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: What&#x27;s Missing?">
+      <h2>Practice: What's Missing?</h2>
+      <p>A blank page is hard to figure out. A list of what's missing is easy. Write a function that checks your values.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>missingKeys(env)</code> gives back the names in <code>needed</code> that are missing or empty in <code>env</code>.</p></div>
+      <div class="tbl"><table><thead><tr><th>env</th><th>Gives back</th></tr></thead><tbody><tr><td><code>{ VITE_SUPABASE_URL: "https://a.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_a" }</code></td><td><code>[]</code></td></tr><tr><td><code>{}</code></td><td><code>["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"]</code></td></tr><tr><td><code>{ VITE_SUPABASE_URL: "https://a.supabase.co", VITE_SUPABASE_PUBLISHABLE_KEY: "" }</code></td><td><code>["VITE_SUPABASE_PUBLISHABLE_KEY"]</code></td></tr></tbody></table></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;missingKeys({ VITE_SUPABASE_URL: \&quot;https://a.supabase.co\&quot;, VITE_SUPABASE_PUBLISHABLE_KEY: \&quot;sb_publishable_a\&quot; })&quot;, &quot;show&quot;: &quot;[]&quot;, &quot;want&quot;: []}, {&quot;call&quot;: &quot;missingKeys({})&quot;, &quot;show&quot;: &quot;[\&quot;VITE_SUPABASE_URL\&quot;, \&quot;VITE_SUPABASE_PUBLISHABLE_KEY\&quot;]&quot;, &quot;want&quot;: [&quot;VITE_SUPABASE_URL&quot;, &quot;VITE_SUPABASE_PUBLISHABLE_KEY&quot;]}, {&quot;call&quot;: &quot;missingKeys({ VITE_SUPABASE_URL: \&quot;https://a.supabase.co\&quot;, VITE_SUPABASE_PUBLISHABLE_KEY: \&quot;\&quot; })&quot;, &quot;show&quot;: &quot;[\&quot;VITE_SUPABASE_PUBLISHABLE_KEY\&quot;]&quot;, &quot;want&quot;: [&quot;VITE_SUPABASE_PUBLISHABLE_KEY&quot;]}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">const missingKeys = (env) =&gt; {
+  const needed = ["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"];
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p><code>needed.filter(...)</code> keeps the names where <code>!env[name]</code> is true. An empty string and <code>undefined</code> are both falsy.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: vercel.json">
+      <h2>Puzzle: vercel.json</h2>
+      <p>Put today's file back together, without looking.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>{</code></li>
+        <li><code>  "$schema": "https://openapi.vercel.sh/vercel.json",</code></li>
+        <li><code>  "rewrites": [</code></li>
+        <li><code>    { "source": "/(.*)", "destination": "/index.html" }</code></li>
+        <li><code>  ]</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="challenge" data-kind="Challenge" data-title="Challenge: A Preview First">
+      <h2>Challenge: A Preview First</h2>
+      <p>Pushing to <code>main</code> changes your live site right away. For a bigger change, try it at a separate address first.</p>
+      <div class="goal"><span class="label">Goal</span><p>A change on a branch gets its own preview address, and only goes live when you merge it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol><li>Make a branch, change something you can see, and push the branch:</li></ol>
+        <div class="code"><pre>git switch -c new-look
+git add .
+git commit -m &quot;Try a new look&quot;
+git push -u origin new-look</pre></div>
+        <ol start="2">
+          <li>In Vercel, under <strong>Deployments</strong>, open the new <strong>Preview</strong> one. Your change is there, at a different address. Your live site hasn't changed.</li>
+          <li>Like it? On GitHub, open a pull request for <code>new-look</code>, and merge it. Then go back to <code>main</code> on your computer:</li>
+        </ol>
+        <div class="code"><pre>git switch main
+git pull</pre></div>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>After the merge, your live site has the change.</p></div>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Day 2. Your capstone is on the internet, and it updates every time you push.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> Your live site opens at an address that ends in <code>.vercel.app</code>.</label></li>
+        <li><label><input type="checkbox"> Your whole flow works on the live site, in a private window.</label></li>
+        <li><label><input type="checkbox"> Refreshing any page works, and a wrong address shows your not-found page.</label></li>
+        <li><label><input type="checkbox"> Your README and your repo's <strong>About</strong> both link to the live site.</label></li>
+        <li><label><input type="checkbox"> <code>.env.local</code> is still not on GitHub.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 8 Check-ins</strong>, and click <strong>Edit submission</strong>. Add <strong>Day 2</strong> under yesterday's answer. Hand it in before you leave. If you miss a class, you can still add it later this week.</p>
+        <ol>
+          <li>Paste your live site's address.</li>
+          <li>Write one sentence: why did your live site need the values in Vercel, if they're already in <code>.env.local</code>?</li>
+        </ol>
+      </div>
+      <p><strong>Next:</strong> tomorrow, you make your code easy to read, and easy to explain.</p>
+      <div class="links">
+        <a class="lk" href="https://vercel.com/docs/frameworks/frontend/vite" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Vite on Vercel</span><span class="lk-host">vercel.com</span></span><p class="lk-desc">Deploying, env values and deep links</p></a>
+        <a class="lk" href="https://vercel.com/docs/environment-variables" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Environment variables</span><span class="lk-host">vercel.com</span></span><p class="lk-desc">Adding them, and when they apply</p></a>
+        <a class="lk" href="https://vite.dev/guide/env-and-mode" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Env variables and modes</span><span class="lk-host">vite.dev</span></span><p class="lk-desc">Why the names start with VITE_</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8, Day 5 | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 8 <span aria-hidden="true">&rsaquo;</span> Day 5</p>
+
+  <div class="lesson" data-lesson="w8-d5.html">
+
+    <section class="step" id="start" data-kind="Start" data-title="Start">
+      <h1>Week 8, Day 5: Demo Day</h1>
+      <p class="lede">Today you show what you built. Eight weeks ago, you ran your first file with Node. Now you have a tested React app, with a real database, on the internet.</p>
+      <p><strong>Today you'll:</strong></p>
+      <ul>
+        <li>get ready, the hour before your time</li>
+        <li>show your capstone, and answer questions about it</li>
+        <li>watch your classmates' demos, and tell them what works</li>
+        <li>look back at everything in Level 3, and ahead to Level 4</li>
+      </ul>
+      <p><strong>Today's computer science idea:</strong></p>
+      <ul>
+        <li><strong>iteration</strong>: building in small rounds, where every round ends with something that works. You did it all week: a plan, a skeleton, one flow, the endings, the live site. Big software is built the same way.</li>
+      </ul>
+      <p>Is your time on another day? Do this lesson today anyway, and read <a href="#later">Showing Another Day</a>.</p>
+      <p>There are 12 short steps. Click <strong>Next</strong> to begin.</p>
+    </section>
+
+    <section class="step" id="predict" data-kind="Predict" data-title="Something Breaks">
+      <h2>Something Breaks</h2>
+      <p>You're in the middle of your demo. You click <strong>Add</strong>, and nothing happens.</p>
+      <p><strong>Predict:</strong> what's the best thing to do?</p>
+      <div class="quiz" data-answer="2">
+        <button type="button" class="choice">Say "it worked this morning", and skip it</button>
+        <button type="button" class="choice">Start your whole demo over</button>
+        <button type="button" class="choice">Open the console, read the error out loud, and say what you'd check</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Reading an error and making a plan is exactly what a developer does. It shows you understand your code. Then move on to the next part. Nobody expects a perfect demo.</p>
+      </div>
+    </section>
+
+    <section class="step" id="ready" data-kind="Do This" data-title="The Hour Before">
+      <h2>The Hour Before</h2>
+      <div class="goal"><span class="label">Goal</span><p>When it's your turn, you click <strong>Share screen</strong>, and start.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Open your live site, and do your whole flow once. This also wakes up your Supabase project.</li>
+          <li>Run <code>npx vitest run</code> once. Leave the terminal open.</li>
+          <li>Open your live site, your repo, VS Code and your demo notes. Close everything else.</li>
+          <li>Make the text big in VS Code and the browser, and turn on <strong>Do Not Disturb</strong>.</li>
+          <li>Read your notes one more time. Then stop changing things.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your flow worked a few minutes ago, on the live site, and everything you need is open.</p></div>
+    </section>
+
+    <section class="step" id="your-turn" data-kind="Do This" data-title="Your Turn">
+      <h2>Your Turn</h2>
+      <div class="goal"><span class="label">Goal</span><p>You show all six parts, and answer the questions with your code open.</p></div>
+      <div class="tbl"><table><thead><tr><th></th><th>Show</th></tr></thead><tbody><tr><td>1</td><td>Who it's for, and the problem it solves</td></tr><tr><td>2</td><td>Your whole user flow, on the live site</td></tr><tr><td>3</td><td>Your components, in VS Code</td></tr><tr><td>4</td><td>One value, from the input to the screen</td></tr><tr><td>5</td><td>What happens on a bad day</td></tr><tr><td>6</td><td>One decision, and what's next</td></tr></tbody></table></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Share your screen. Say your one sentence: "This app helps ___ do ___."</li>
+          <li>Go through the six parts. Look at your notes when you need to.</li>
+          <li>Answer the questions. Open the file first, then answer.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You showed every part, and you breathed.</p></div>
+      <p>Talk a little slower than feels normal. When you click something, say what you're clicking.</p>
+    </section>
+
+    <section class="step" id="watch" data-kind="Do This" data-title="Watching Your Classmates">
+      <h2>Watching Your Classmates</h2>
+      <p>Everyone in this class built something real. Help them feel it.</p>
+      <div class="goal"><span class="label">Goal</span><p>Every classmate hears one specific thing that works well.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Keep your camera on if you can, and your microphone off.</li>
+          <li>After each demo, write one thing in the chat that works well. Be specific: not "cool", but "the empty message is friendly" or "I like how the list puts the thirstiest first".</li>
+          <li>If there's time for questions from the class, ask one about how they built something.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You wrote something specific for every demo you watched.</p></div>
+    </section>
+
+    <section class="step" id="later" data-kind="Do This" data-title="Showing Another Day">
+      <h2>Showing Another Day</h2>
+      <p>If your time is after today, you have a few more days. Use them well.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your capstone is as good on your day as it is today, or better.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>Only fix things. Work on your open issues, and your <strong>Not working yet</strong> list.</li>
+          <li>Practice your demo once more, out loud, the day before.</li>
+          <li>Open your live site every day or two, so Supabase doesn't pause it.</li>
+          <li>Be there a few minutes early, with everything open.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>You know your time, and you've put it in your calendar.</p></div>
+    </section>
+
+    <section class="step" id="review" data-kind="Quiz" data-title="Level 3 in Review">
+      <h2>Level 3 in Review</h2>
+      <p>Here's everything you learned in eight weeks.</p>
+      <div class="tbl"><table><thead><tr><th>Week</th><th>You learned</th><th>In your capstone</th></tr></thead><tbody><tr><td>1</td><td>Node, npm, modules, and your first test</td><td><code>package.json</code>, <code>import</code> and <code>export</code></td></tr><tr><td>2</td><td>Vite, components, JSX and props</td><td>Every component, and every prop</td></tr><tr><td>3</td><td>State, events and forms</td><td><code>useState</code>, and your form</td></tr><tr><td>4</td><td>Effects, APIs and React Router</td><td><code>useEffect</code>, and every page</td></tr><tr><td>5</td><td>Supabase: SQL, insert, update, delete and policies</td><td>Your table, and saving your data</td></tr><tr><td>6</td><td>Styling: CSS Modules, SASS, Tailwind, a component library</td><td>How it looks, on a phone too</td></tr><tr><td>7</td><td>Testing, and planning a project you can finish</td><td>Your tests, your plan and your flow</td></tr><tr><td>8</td><td>The four endings, going live, clean code, and showing it</td><td>Your live site, README and demo</td></tr></tbody></table></div>
+      <p><strong>Quiz:</strong> which part of your app runs when someone opens your live site?</p>
+      <div class="quiz" data-answer="1">
+        <button type="button" class="choice">Your <code>src</code> folder, as you wrote it</button>
+        <button type="button" class="choice">The files in <code>dist</code> that <code>npm run build</code> made</button>
+        <button type="button" class="choice">Your tests</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>The browser can't read JSX. Vite turned your code into plain JavaScript in <code>dist</code>, back in Week 2's idea of <strong>bundling</strong>. Vercel runs the build, and puts <code>dist</code> online.</p>
+      </div>
+      <p><strong>One more:</strong> who decides what your publishable key can do?</p>
+      <div class="quiz" data-answer="0">
+        <button type="button" class="choice">Your policies in Supabase, with Row Level Security</button>
+        <button type="button" class="choice">Nobody, because it's public</button>
+        <button type="button" class="choice">Vercel</button>
+        <p class="result" role="status"></p>
+        <p class="why" hidden>Anyone can find a publishable key in your site's code. That's fine, because the policies you wrote in Week 5 decide what it may see and change.</p>
+      </div>
+    </section>
+
+    <section class="step" id="keep" data-kind="Do This" data-title="Keep It Alive">
+      <h2>Keep It Alive</h2>
+      <p>Your capstone is the best thing to show someone what you can do. Keep it working, and easy to find.</p>
+      <div class="goal"><span class="label">Goal</span><p>Your capstone keeps working after today, and people can find it.</p></div>
+      <div class="do"><span class="label">Do this</span>
+        <ol>
+          <li>On your GitHub profile, click <strong>Customize your pins</strong>, and pin your capstone, so it's the first thing people see.</li>
+          <li>Keep your Supabase project awake until your capstone is graded. After that, if it pauses, you can click <strong>Restore</strong> whenever you want to show it.</li>
+          <li>Your Vercel site stays up, and keeps updating every time you push.</li>
+          <li>Want to keep going? Your <strong>Could have</strong> list is your to-do list.</li>
+        </ol>
+      </div>
+      <div class="verify"><span class="label">Check</span><p>Your capstone is pinned on your GitHub profile.</p></div>
+    </section>
+
+    <section class="step" id="next" data-kind="Do This" data-title="What&#x27;s Next">
+      <h2>What's Next</h2>
+      <p>In Level 3, you built the part of an app that people see: the front end. Supabase was your back end, and somebody else wrote it.</p>
+      <p>In <strong>Level 4</strong>, you write your own back end. You learn <strong>Python</strong>, and use it to build a server with <strong>Flask</strong>. Then your React apps talk to it, and you put both online.</p>
+      <div class="goal"><span class="label">Goal</span><p>You know which of today's skills you'll use again.</p></div>
+      <div class="tbl"><table><thead><tr><th>From Level 3</th><th>In Level 4</th></tr></thead><tbody><tr><td><code>fetch</code> and loading, error and empty</td><td>React asks your own Flask server, instead of Supabase</td></tr><tr><td>SQL tables and rows</td><td>Your server reads and writes them</td></tr><tr><td><code>.env.local</code>, and keys that stay secret</td><td>Your server keeps the real secrets</td></tr><tr><td>Putting a site online</td><td>Putting a server online too</td></tr></tbody></table></div>
+      <div class="verify"><span class="label">Check</span><p>You can name one thing from Level 3 that you'll use in Level 4.</p></div>
+    </section>
+
+    <section class="step" id="practice" data-kind="Practice" data-title="Practice: Thank Everyone">
+      <h2>Practice: Thank Everyone</h2>
+      <p>One last function, for the end of class.</p>
+      <div class="goal"><span class="label">Goal</span><p><code>thanks(names)</code> thanks everyone, with commas, and <strong>and</strong> before the last name.</p></div>
+      <div class="tbl"><table><thead><tr><th>names</th><th>Gives back</th></tr></thead><tbody><tr><td><code>["Ana"]</code></td><td><code>"Thanks, Ana!"</code></td></tr><tr><td><code>["Ana", "Ben"]</code></td><td><code>"Thanks, Ana and Ben!"</code></td></tr><tr><td><code>["Ana", "Ben", "Cy"]</code></td><td><code>"Thanks, Ana, Ben and Cy!"</code></td></tr></tbody></table></div>
+      <div class="try" data-tests="[{&quot;call&quot;: &quot;thanks([\&quot;Ana\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;Thanks, Ana!\&quot;&quot;, &quot;want&quot;: &quot;Thanks, Ana!&quot;}, {&quot;call&quot;: &quot;thanks([\&quot;Ana\&quot;, \&quot;Ben\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;Thanks, Ana and Ben!\&quot;&quot;, &quot;want&quot;: &quot;Thanks, Ana and Ben!&quot;}, {&quot;call&quot;: &quot;thanks([\&quot;Ana\&quot;, \&quot;Ben\&quot;, \&quot;Cy\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;Thanks, Ana, Ben and Cy!\&quot;&quot;, &quot;want&quot;: &quot;Thanks, Ana, Ben and Cy!&quot;}, {&quot;call&quot;: &quot;thanks([\&quot;Ana\&quot;, \&quot;Ben\&quot;, \&quot;Cy\&quot;, \&quot;Dee\&quot;])&quot;, &quot;show&quot;: &quot;\&quot;Thanks, Ana, Ben, Cy and Dee!\&quot;&quot;, &quot;want&quot;: &quot;Thanks, Ana, Ben, Cy and Dee!&quot;}]">
+        <label>Type your code here:
+          <textarea class="editor" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">const thanks = (names) =&gt; {
+
+};</textarea>
+        </label>
+        <button type="button" class="btn main check">Check my code</button>
+        <p class="result" role="status"></p>
+      </div>
+      <details class="show-me"><summary>A hint</summary>
+        <p>If there's one name, return it right away. Otherwise, <code>names.slice(0, -1).join(", ")</code> is every name but the last, and <code>names.at(-1)</code> is the last one.</p>
+      </details>
+    </section>
+
+    <section class="step" id="puzzle" data-kind="Puzzle" data-title="Puzzle: A Thank-You List">
+      <h2>Puzzle: A Thank-You List</h2>
+      <p>One last component: a list that thanks every classmate. Put its lines in order.</p>
+      <p>Move the lines with the Up and Down buttons. Then click Check.</p>
+      <ol class="puzzle">
+        <li><code>function ThankYouList({ names }) {</code></li>
+        <li><code>  return (</code></li>
+        <li><code>    &lt;ul&gt;</code></li>
+        <li><code>      {names.map((name) =&gt; (</code></li>
+        <li><code>        &lt;li key={name}&gt;Thanks, {name}!&lt;/li&gt;</code></li>
+        <li><code>      ))}</code></li>
+        <li><code>    &lt;/ul&gt;</code></li>
+        <li><code>  );</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </section>
+
+    <section class="step" id="completion" data-kind="Done" data-title="Completion">
+      <h2>Completion</h2>
+      <p>That's Level 3. You can build a React app, connect it to a database, test it, put it online, and explain how it works. Well done.</p>
+      <p><strong>Before you leave, all of this should be true:</strong></p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> You showed your capstone, or you know your time.</label></li>
+        <li><label><input type="checkbox"> You wrote something specific for every classmate's demo you watched.</label></li>
+        <li><label><input type="checkbox"> Your capstone is pinned on your GitHub profile.</label></li>
+      </ul>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Week 8 Check-ins</strong>, and click <strong>Edit submission</strong>. Add <strong>Day 5</strong> under yesterday's answer.</p>
+        <ol>
+          <li>Write one sentence: what part of your capstone are you proudest of, and why?</li>
+          <li>Write one sentence: what would you tell someone starting Level 3?</li>
+        </ol>
+      </div>
+      <div class="links">
+        <a class="lk" href="https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Pin items to your profile</span><span class="lk-host">docs.github.com</span></span><p class="lk-desc">Put your best repos first</p></a>
+        <a class="lk" href="https://react.dev/learn" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">React Learn</span><span class="lk-host">react.dev</span></span><p class="lk-desc">Keep learning React</p></a>
+        <a class="lk" href="https://flask.palletsprojects.com/" target="_blank" rel="noopener"><span class="lk-top"><span class="lk-name">Flask</span><span class="lk-host">flask.palletsprojects.com</span></span><p class="lk-desc">A sneak peek at Level 4</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

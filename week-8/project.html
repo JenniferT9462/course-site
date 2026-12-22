@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 3 Capstone | CodeX Level 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/codex-logo.png" alt="CodeX"> <span>Level 3<span class="tagline">React and Supabase, one step at a time.</span></span></a>
+    <nav class="topnav" aria-label="Site"><a href="../index.html" aria-current="page">Lessons</a><a href="../playground.html">Playground</a></nav>
+  </header>
+
+  <p class="crumbs"><a href="../index.html">Lessons</a> <span aria-hidden="true">&rsaquo;</span> Week 8 <span aria-hidden="true">&rsaquo;</span> Capstone</p>
+
+  <div class="lesson" data-lesson="w8-project.html">
+
+    <section class="step" id="start" data-kind="Project" data-title="Start">
+      <h1>Level 3 Capstone</h1>
+      <p class="lede">Your capstone is a React app you planned, built, tested and put online yourself. This week you finish it, hand it in, and show it.</p>
+      <p>Keep working in the capstone you started in Week 7, in <code>~/codex-level-3/week-7/</code>. Each day this week adds one thing to it:</p>
+      <div class="tbl"><table><thead><tr><th>Day</th><th>What it adds</th></tr></thead><tbody><tr><td>Day 1</td><td>Every screen handles loading, error, empty and success, with tests</td></tr><tr><td>Day 2</td><td>Your app is online, at a <code>.vercel.app</code> address</td></tr><tr><td>Day 3</td><td>Clean code, and a README someone new can follow</td></tr><tr><td>Day 4</td><td>A practiced demo, and your capstone handed in</td></tr><tr><td>Day 5</td><td>Demo Day</td></tr></tbody></table></div>
+      <p><strong>Due:</strong> hand it in before your presentation. The exact time is in Moodle.</p>
+      <p><strong>Presentations:</strong> on Demo Day, Friday, and at more times after it. You pick your time in Moodle.</p>
+      <p>The next step is the list your capstone is checked against.</p>
+    </section>
+
+    <section class="step" id="done" data-kind="Checklist" data-title="What Counts as Done">
+      <h2>What Counts as Done</h2>
+      <p>Every line is something someone else can check, by using your live site, opening your repo or asking you. Tick each one when it's true. Your ticks are saved in this browser.</p>
+      <ul class="leave">
+        <li><label><input type="checkbox"> It's a React app made with Vite, with at least two components of your own that get props. <em>(Week 2)</em></label></li>
+        <li><label><input type="checkbox"> It has state that changes what's on the screen, and a form or input that uses it. <em>(Week 3)</em></label></li>
+        <li><label><input type="checkbox"> It gets data from an API or Supabase, and has a page for each screen in your plan. <em>(Weeks 4 and 5)</em></label></li>
+        <li><label><input type="checkbox"> The main user flow works from the first step to the last, on the live site, and its changes are still there after a refresh. <em>(Week 7)</em></label></li>
+        <li><label><input type="checkbox"> <code>npx vitest run</code> passes, with tests for at least two of your own components. <em>(Week 7)</em></label></li>
+        <li><label><input type="checkbox"> Every screen in the flow shows loading, error, empty and success. <em>(Week 8, Day 1)</em></label></li>
+        <li><label><input type="checkbox"> It's live on Vercel. Refreshing any page works, and a wrong address shows your not-found page. <em>(Week 8, Day 2)</em></label></li>
+        <li><label><input type="checkbox"> <code>npm run lint</code> finds 0 errors, and there are no leftovers. <em>(Week 8, Day 3)</em></label></li>
+        <li><label><input type="checkbox"> The README has your idea, the live link, a picture, <strong>How to use it</strong>, <strong>Run it</strong>, <strong>How it's built</strong>, the plan and <strong>Where it's at</strong>. <em>(Week 8, Day 3)</em></label></li>
+        <li><label><input type="checkbox"> The repo is public, with <code>.env.example</code>, and <code>schema.sql</code> if you use Supabase. No secret key is in it, or in its history. <em>(Week 8, Day 3)</em></label></li>
+        <li><label><input type="checkbox"> You can say what every file in <code>src</code> does, and trace one value from the input to the screen. <em>(Week 8, Day 4)</em></label></li>
+      </ul>
+      <p>A small app that works, and that you can explain, is better than a big one that's half done. The points are in the rubric in Moodle.</p>
+    </section>
+
+    <section class="step" id="present" data-kind="Presentation" data-title="The Presentation">
+      <h2>The Presentation</h2>
+      <p>You share your screen, and show your capstone in this order. It takes about five minutes. Then come questions about your code.</p>
+      <div class="tbl"><table><thead><tr><th></th><th>Show</th><th>Say</th></tr></thead><tbody><tr><td>1</td><td>Your live site</td><td>Who it's for, and the problem: "This app helps ___ do ___."</td></tr><tr><td>2</td><td>Your whole user flow</td><td>What you're doing, one step at a time</td></tr><tr><td>3</td><td>Your components, in VS Code</td><td>What each one does, and which one owns the state</td></tr><tr><td>4</td><td>One value, from start to end</td><td>Where it's typed, kept, saved and shown</td></tr><tr><td>5</td><td>One bad day</td><td>What your app does when it fails, or there's nothing to show</td></tr><tr><td>6</td><td>Your README</td><td>One thing you decided, and why. What you'd build next</td></tr></tbody></table></div>
+      <p>There's no live coding. Your instructor wants to see your app work, and hear you explain it.</p>
+      <p><strong>Have these open:</strong> your live site, your repo on GitHub, VS Code with your project, a terminal in your project, and your notes.</p>
+      <p><a href="../week-8/day-4.html">Week 8, Day 4</a> has the steps to practice it.</p>
+    </section>
+
+    <section class="step" id="questions" data-kind="Practice" data-title="Practice Questions">
+      <h2>Practice Questions</h2>
+      <p>These are the kinds of questions you'll get. Answer each one out loud, with your own code open. Then open the answer for Thirsty Plants, and compare.</p>
+      <details class="show-me"><summary>What does your app do, and who is it for?</summary><p>Thirsty Plants helps people who forget to water their plants. It lists them, the thirstiest first, and remembers when each one was watered.</p></details>
+      <details class="show-me"><summary>Which component owns your main list's state, and why that one?</summary><p><code>PlantsPage</code>. It loads the plants, and it adds new ones, so it needs to change them. <code>PlantList</code> and <code>PlantCard</code> only show plants, so they get them as props.</p></details>
+      <details class="show-me"><summary>Show me a prop. Where does its value come from?</summary><p><code>name</code> in <code>PlantCard</code>. <code>PlantList</code> passes <code>plant.name</code>, from the <code>plants</code> it got from <code>PlantsPage</code>, which loaded them from Supabase.</p></details>
+      <details class="show-me"><summary>What does your <code>useEffect</code> do, and when does it run?</summary><p>In <code>PlantsPage</code>, it loads the plants once, when the page opens, because its list is <code>[]</code>. In <code>PlantPage</code>, the list is <code>[id]</code>, so it loads again if the address changes to a different plant.</p></details>
+      <details class="show-me"><summary>What happens, step by step, when someone submits your form?</summary><p><code>handleSubmit</code> stops the page from reloading, and checks the name. It calls <code>onAdd</code>, which is <code>handleAdd</code> in <code>PlantsPage</code>. That inserts the row in Supabase, and adds the saved plant to <code>plants</code> with <code>setPlants</code>. Then React draws the new card.</p></details>
+      <details class="show-me"><summary>What does your app show if the data doesn't load? Show me the code.</summary><p><code>loadError</code> is set when Supabase gives back an <code>error</code>. <code>PlantList</code> checks it second, after loading, and shows it in a <code>role="alert"</code> paragraph.</p></details>
+      <details class="show-me"><summary>Show me one test. What would make it fail?</summary><p><code>says when it's loading</code> draws <code>PlantList</code> with <code>loading={true}</code>, and looks for the loading message. It fails if the empty check comes first, because then the empty message shows instead.</p></details>
+      <details class="show-me"><summary>What does the <code>*</code> route do?</summary><p>It matches any address the other routes don't, and shows <code>NotFoundPage</code>. Without it, a wrong address shows an empty page.</p></details>
+      <details class="show-me"><summary>Why isn't <code>.env.local</code> on GitHub? How does the live site get the values?</summary><p>It's in <code>.gitignore</code>, so it stays on my computer. Vercel gets the same two values in its Environment Variables, and writes them into the code when it builds.</p></details>
+      <details class="show-me"><summary>Why did your live site need <code>vercel.json</code>?</summary><p>A refresh on <code>/plants/1</code> asks Vercel for a file that isn't there. The rewrite sends <code>index.html</code> for every address, and React Router shows the right page.</p></details>
+      <details class="show-me"><summary>Who can change your data, and how do you know?</summary><p>Right now, anyone with the link can add and water plants, because the policies allow <code>anon</code>. It's in <strong>Not working yet</strong>. A login, with policies for <code>authenticated</code> only, is next.</p></details>
+      <details class="show-me"><summary>What would you build next, and why?</summary><p>A login, so only I can change my plants. It's the most important should, because right now anyone can.</p></details>
+      <p>It's fine to say "Let me find that," and look. Finding things in your own code is part of the answer.</p>
+    </section>
+
+    <section class="step" id="hand-in" data-kind="Hand In" data-title="Hand In">
+      <h2>Hand In</h2>
+      <p>Go back to <a href="#done">What Counts as Done</a> and check every line one last time.</p>
+      <div class="handin"><span class="label">Hand in</span>
+        <p>In Moodle, open <strong>Level 3 Capstone Project</strong>. Paste these, and submit:</p>
+        <ol>
+          <li>Your GitHub repo link, like <code>https://github.com/your-username/thirsty-plants</code></li>
+          <li>Your live site, like <code>https://your-project.vercel.app</code></li>
+          <li>If your app has a login: a login you made for your instructor</li>
+        </ol>
+        <p>Never hand in a <strong>secret</strong> key, your database password, or your own login.</p>
+      </div>
+      <p>Then, in Moodle, open <strong>Capstone presentation: pick your time</strong>, and pick one.</p>
+      <p>Keep your Supabase project awake until your capstone is graded. A free project is paused after about a week with nobody using it, so open your live site every day or two.</p>
+    </section>
+
+  </div>
+
+  <footer><span>Your progress is saved in this browser only.</span></footer>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
